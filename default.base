@@ -834,14 +834,14 @@
 
 
 
-❕Group❕⚡Power❕🪛Active power scheme ☆ ◁Array1.S▷❕Normal❕Power related settings❗Choose the active power scheme❕
+❕Group❕⚡Power❕🪛Active power scheme ☆ ◁String1.S▷❕Normal❕Power related settings❗Choose the active power scheme❕🔋🔌
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❕Registry❕String❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕381b4222-f694-41f0-9685-ff5bb260df2e❗◁Routine1.S▷❕🔋🔌
-❕📜Routine❕@,❗reg query "◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes\◁Array1.S▷" /v "FriendlyName"❗2❗%SystemRoot%\system32\powrprof.dll❕Command❕4❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕Unavailable❗◁Routine1.S▷❕
+❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕381b4222-f694-41f0-9685-ff5bb260df2e❗◁Routine1.S▷❕
+❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes\◁Array1.S▷❗FriendlyName❕Registry❕String❕
+❕📜String❕@,❗◁Routine1.S▷❕Split❕3❕
 ❕Choice❕Select an option❕🔋Balanced❗🍃️Power Saver❗🏍️High Performance❗🚀Ultimate Performance❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❗3❗4❕381b4222-f694-41f0-9685-ff5bb260df2e❗a1841308-3541-4fab-bc81-f71556f20b4a❗8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c❗e9a42b02-d5df-448d-aa00-03f14749eb61❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❗◁Array1.S▷❗String❕Create❗RAS❕DX❕
+❕String❕381b4222-f694-41f0-9685-ff5bb260df2e❗a1841308-3541-4fab-bc81-f71556f20b4a❗8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c❗e9a42b02-d5df-448d-aa00-03f14749eb61❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❗◁String1.S▷❗String❕Create❗RAS❕DX❕
 ❕TextHost❕🪛Active power scheme ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
 
 ❕Group❕⚡Power❕🪛Connected standby ☆ ◁Array1.S▷❕Normal❕Power related settings❗Enable or disable connected standby❕

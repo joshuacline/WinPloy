@@ -1,4 +1,4 @@
-:: <# Windows Deployment Image Customization Kit v 1233 github.com/joshuacline
+:: <# Windows Deployment Image Customization Kit v 1233.1 github.com/joshuacline
 :: Build, administrate and backup your Windows in a native WinPE recovery environment © Joshua Cline
 @ECHO OFF&&SETLOCAL ENABLEDELAYEDEXPANSION&&SET "ARGS=%*"
 FOR %%1 in (0 1 2 3 4 5 6 7 8 9) DO (CALL SET "ARG%%1=%%%%1%%")
@@ -256,169 +256,311 @@ ECHO.
 EXIT /B
 :BASE_EXAMPLE
 ECHO.MENU-SCRIPT
-ECHO.❗* Builder Execution Interactive List Items *❗
 ECHO.
-ECHO.❕Table❕📢: Adds announcement to Execution item upon execution / 📜: List viewer Reference item❕
-ECHO.❕Note❕List items without a '📜' prefix are processed as execution.❕
+ECHO.# '📢' Adds announcement to item during execution // '📜' List viewer Reference item
+ECHO.# List items without a '📜' prefix are processed later during execution.
+ECHO.# Variable subvalues - ◁Variable1.?▷ - '.I' = Selected Index // '.S' = Selected String // '.1-9' = String Index / Also used for conditional execution
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder interactive items❕🪛Choice item❕Normal❕Example list❗Opens a choice menu❕
-ECHO.❕Note❕Choice Item: Choice1-9 are valid. Up to 9 choices seperated by '❗'.❕
+ECHO.
+ECHO.#❕Column 1 -(Item Name) - 'Choice' or 'Choice1-9'❕Column 2 (Choice Message) - 'Any text'❕Column 3 (Choice Names) - 'A❗B❗C'❕Column 4 (Saved Choice Index) - 'Automatically saved value'❕
+ECHO.# Choice Names - Up to 9 choices seperated by '❗'.
 ECHO.❕Choice❕Select an option❕A❗B❗C❕VolaTILE❕
-ECHO.❕TextHost❕Choice1.I:◁Choice1.I▷ Choice1.S:◁Choice1.S▷ Choice1.1:◁Choice1.1▷ Choice1.2:◁Choice1.2▷ Choice1.3:◁Choice1.3▷❕Screen❕DX❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Choice Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Choice1 ~ Index: ◁Choice1.I▷, String: ◁Choice1.S▷, CondExec1: ◁Choice1.1▷, CondExec2: ◁Choice1.2▷, CondExec3: ◁Choice1.3▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder interactive items❕🪛Prompt item❕Normal❕Example list❗Opens a prompt menu❕
-ECHO.❕Note❕Prompt Item: Prompt1-9 are valid. Prompt filter 'Number', 'Letter', 'Alpha', 'Menu', 'Most', and 'None' are usable options. Minimum and maximum character limit are optional.❕
+ECHO.
+ECHO.#❕Column 1 -(Item Name) - 'Prompt' or 'Prompt1-9'❕Column 2 (Prompt Message) - 'Any text'❕Column 3 (Prompt Filter) - 'A❗B❗C'❕Column 4 (Saved Prompt String) - 'Automatically saved value'❕
+ECHO.# Prompt Filters 'Number', 'Letter', 'Alpha', 'Menu', 'Most', and 'None' are usable options. Minimum and maximum character limit are optional i.e 'Alpha❗3-20'.
 ECHO.❕Prompt❕Enter text❕Alpha❗3-20❕VolaTILE❕
-ECHO.❕TextHost❕Prompt1.I:◁Prompt1.I▷ Prompt1.S:◁Prompt1.S▷ Prompt1.1:◁Prompt1.1▷❕Screen❕DX❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Prompt Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Prompt1 ~ Index: ◁Prompt1.I▷, String: ◁Prompt1.S▷, CondExec1: ◁Prompt1.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder interactive items❕🪛Picker item❕Normal❕Example list❗Opens a file picker menu❕
-ECHO.❕Note❕Picker Item: Picker1-9 are valid. '◁ImageFolder▷', '◁ListFolder▷', '◁PackFolder▷', '◁CacheFolder▷', and '◁ProgFolder▷' are suggested options.❕
+ECHO.
+ECHO.#❕Column 1 -(Item Name) - 'Picker' or 'Picker1-9'❕Column 2 (Picker Message) - 'Any text'❕Column 3 (Folder/Extension Filter) - '◁ProgFolder▷❗*.*'❕Column 4 (Saved Picker String) - 'Automatically saved value'❕
+ECHO.# Folder /Extension Filters '◁ImageFolder▷', '◁ListFolder▷', '◁PackFolder▷', '◁CacheFolder▷', and '◁ProgFolder▷' are suggested options. File extension is seperated by '❗' i.e. '◁ProgFolder▷❗*.*'.
 ECHO.❕Picker❕Select a file❕◁ImageFolder▷❗*.wim❕VolaTILE❕
-ECHO.❕TextHost❕Picker1.I:◁Picker1.I▷ Picker1.S:◁Picker1.S▷ Picker1.1:◁Picker1.1▷❕Screen❕DX❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Picker Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Picker1 ~ Index: ◁Picker1.I▷, String: ◁Picker1.S▷, CondExec1: ◁Picker1.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder interactive items❕🪛Info item❕Normal❕Example list❗Opens an info box menu❕
-ECHO.❕Note❕Info Item: Info1 is valid. 'Small' and 'Large' are usable options.❕
-ECHO.❕Info❕✅InfoBox Item Header❕✅InfoBox message goes here.❕Large❕
+ECHO.
+ECHO.# Info Item - Info1 is valid. 'Small' and 'Large' are usable options.
+ECHO.#❕Column 1 -(Item Name) - 'Info1'❕Column 2 (Info Header) - 'Any text'❕Column 3 (Info Message) - 'Any text'❕Column 4 (InfoBox Size) - 'Small' or 'Large'❕
+ECHO.❕Info❕✅InfoBox Item Header goes here❕✅InfoBox Message goes here.❕Large❕
 ECHO.
 ECHO.
 ECHO.
-ECHO.❗* Builder Execution Non-Interactive List Items *❗
+ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder non-interactive items❕🪛Condit item❕Normal❕Example list❗Item that assigns values upon condition❕
-ECHO.❕Note❕Condit Item: Condit1-9 are valid. 'Defined', 'Ndefined', 'Exist', 'Nexist', 'EQ', 'NE', 'GE', 'LE', 'LT', and 'GT' are usable options. Enter ◁Null▷ into the 4th column if 'else' is not needed.❕
-ECHO.❕String❕TestString❕String❕1❕
-ECHO.❕Condit❕◁WinTar▷❗Exist❕WinTar Exists❕◁Null▷❕
-ECHO.❕Condit2❕◁String1.I▷❗EQ❗1❕String1 equals 'TestString'❕String1 does not equal 'TestString'❕
-ECHO.❕TextHost❕Condit1.I:◁Condit1.I▷ Condit1.S:◁Condit1.S▷ Condit1.1:◁Condit1.1▷ Condit1.2:◁Condit1.2▷❕Screen❕DX❕
-ECHO.❕TextHost❕Condit2.I:◁Condit2.I▷ Condit2.S:◁Condit2.S▷ Condit2.1:◁Condit2.1▷ Condit2.2:◁Condit2.2▷❕Screen❕DX❕
+ECHO.
+ECHO.# Prompt item to set comparator values
+ECHO.❕Prompt❕Enter text compare 1❕Alpha❗1-20❕VolaTILE❕
+ECHO.❕Prompt2❕Enter text compare 2❕Alpha❗1-20❕VolaTILE❕
+ECHO.
+ECHO.#❕Column 1 -(Item Name) - 'Condit' or 'Condit1-9'❕Column 2 (Comparator + Values) - '1❗EQ❗1' or 'WinTar▷❗Exist'❕Column 3 (String output value if condition is 'true') - 'Any text' or '◁Null▷'❕Column 4 (String output value if condition is 'false') - 'Any text' or '◁Null▷'❕
+ECHO.# Condit Item - Comparator 'Defined', 'Ndefined', 'Exist', 'Nexist', 'EQ', 'NE', 'GE', 'LE', 'LT', and 'GT' are usable options. String value output can be used for conditional execution i.e. '◁Condit1.1▷' or '◁Condit1.2▷'.
+ECHO.❕Condit❕◁Prompt1.S▷❗EQ❗◁Prompt2.S▷❕'◁Prompt1.S▷' equals '◁Prompt2.S▷'❕'◁Prompt1.S▷' does not equal '◁Prompt2.S▷'❕
+ECHO.❕Condit2❕◁WinTar▷❗Exist❕Folder '◁WinTar▷' exists❕Folder '◁WinTar▷' does not exist❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Condit Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Condit1 ~ Index: ◁Condit1.I▷, String: ◁Condit1.S▷, CondExec1: ◁Condit1.1▷, CondExec2: ◁Condit1.2▷❕Screen❕DX❕
+ECHO.❕TextHost❕Condit2 ~ Index: ◁Condit2.I▷, String: ◁Condit2.S▷, CondExec1: ◁Condit2.1▷, CondExec2: ◁Condit2.2▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder non-interactive items❕🪛Array item❕Normal❕Example list❗Item that assigns values from an array upon if-equals condition❕
-ECHO.❕Note❕Array Item: Array1-9 are valid. Similar to a condit item except the condition is always 'EQ'. An array of if EQ's, optional '◁Else▷' needs to be placed last.❕
+
+ECHO.
+ECHO.# Choice item to set comparator values
 ECHO.❕Choice❕Select an option❕A❗B❗C❗Z❕VolaTILE❕
+ECHO.
+ECHO.# An array item is similar to a condit item with the condition being 'EQ'. Essentially an array of 'if EQ then do'. Optional '◁Null▷' can be used in the array to match when Value 1 returns null. Optional '◁Else▷' can be used in the array to match when none of the array values match, but needs to be placed last in the array.
+ECHO.# Array Item - Value 1, array of values, and string value outputs. String value output for a matched array can be used for conditional execution i.e. '◁Array1.1▷', '◁Array1.2▷', '◁Array1.3▷', or '◁Array1.4▷' etc.
+ECHO.#❕Column 1 -(Item Name) - 'Condit' or 'Condit1-9'❕Column 2 (Value 1) - Value i.e '1' or 'word'❕Column 3 (Array of values seperated by '❗') -  '◁Null▷❗1❗2❗3❗◁Else▷'❕Column 4 (String output value if Value 1 matches a value in the array) - '✅1.1 matched❗✅1.2 matched❗✅1.3 matched❗✅1.4 matched❗✅1.5 matched'❕
+
+ECHO.# Array item doing compare via string
 ECHO.❕Array❕◁Choice1.S▷❕A❗B❗C❗◁Else▷❕✅Array1.1 selected❗✅Array1.2 selected❗✅Array1.3 selected❗✅Array1.4 selected❕
+ECHO.# Array item doing compare via index
 ECHO.❕Array2❕◁Choice1.I▷❕1❗2❗3❗◁Else▷❕✅Array2.1 selected❗✅Array2.2 selected❗✅Array2.3 selected❗✅Array2.4 selected❕
-ECHO.❕TextHost❕Array1.I:◁Array1.I▷ Array1.S:◁Array1.S▷ Array1.1:◁Array1.1▷ Array1.2:◁Array1.2▷ Array1.3:◁Array1.3▷ Array1.4:◁Array1.4▷❕Screen❕DX❕
-ECHO.❕TextHost❕Array2.I:◁Array2.I▷ Array2.S:◁Array2.S▷ Array2.1:◁Array2.1▷ Array2.2:◁Array2.2▷ Array2.3:◁Array2.3▷ Array2.4:◁Array2.4▷❕Screen❕DX❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Array Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Array1 ~ Index: ◁Array1.I▷, String: ◁Array1.S▷, CondExec1: ◁Array1.1▷, CondExec2: ◁Array1.2▷, CondExec3: ◁Array1.3▷, CondExec4: ◁Array1.4▷❕Screen❕DX❕
+ECHO.❕TextHost❕Array2 ~ Index: ◁Array2.I▷, String: ◁Array2.S▷, CondExec1: ◁Array2.1▷, CondExec2: ◁Array2.2▷, CondExec3: ◁Array2.3▷, CondExec4: ◁Array2.4▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder non-interactive items❕🪛Math item❕Normal❕Example list❗Item that assigns values for math❕
-ECHO.❕Note❕Math item: MATH1-9 are valid. '+', '-', '/', and '*' are usable options.❕
-ECHO.❕Math❕1❕*❕5❕
-ECHO.❕TextHost❕Math1.I:◁Math1.I▷ Math1.S:◁Math1.S▷ Math1.1:◁Math1.1▷❕Screen❕DX❕
+ECHO.
+ECHO.# Prompt item to set math value 1
+ECHO.❕Prompt❕Enter a number between 1-100 for value 1❕Number❗1-100❕VolaTILE❕
+ECHO.
+ECHO.# Choice item to set comparator values
+ECHO.❕Choice❕Select an option❕+❗-❗*❗/❕VolaTILE❕
+ECHO.
+ECHO.# Prompt item to set math value 2
+ECHO.❕Prompt2❕Enter a number between 1-100 for value 2❕Number❗1-100❕VolaTILE❕
+ECHO.
+ECHO.# Math item - MATH1-9 are valid. '+', '-', '/', and '*' are usable options.
+ECHO.❕Math❕◁Prompt1.S▷❕◁Choice1.S▷❕◁Prompt2.S▷❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕Math Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕◁Prompt1.S▷ ◁Choice1.S▷ ◁Prompt2.S▷ = ◁Math1.S▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder non-interactive items❕🪛String item❕Normal❕
-ECHO.❕Note❕String item: String1-9 are valid. 'String' and 'Integer' are usable options.❕
-ECHO.❕Choice❕Select an option❕A❗B❗C❗D❗E❕VolaTILE❕
-ECHO.❕String❕10❗20❗30❗40❗50❕Integer❕◁Choice1.I▷❕
-ECHO.❕String2❕V❗W❗X❗Y❗Z❕String❕◁Choice1.I▷❕
-ECHO.❕TextHost❕String1.I:◁String1.I▷ String1.S:◁String1.S▷ String1.1:◁String1.1▷ String1.2:◁String1.2▷ String1.3:◁String1.3▷ String1.4:◁String1.4▷ String1.5:◁String1.5▷❕Screen❕DX❕
-ECHO.❕TextHost❕String2.I:◁String2.I▷ String2.S:◁String2.S▷ String2.1:◁String2.1▷ String2.2:◁String2.2▷ String2.3:◁String2.3▷ String2.4:◁String2.4▷ String2.5:◁String2.5▷❕Screen❕DX❕
+ECHO.
+ECHO.# String item - String1-9 are valid. 'String', 'Integer', and 'Split' are usable options.
+ECHO.❕Choice❕Select an option❕0001❗0002❗0003❗0004❗0005❕VolaTILE❕
+ECHO.❕String❕0001❗0002❗0003❗0004❗0005❕Integer❕◁Choice1.I▷❕
+ECHO.❕String2❕0001❗0002❗0003❗0004❗0005❕String❕◁Choice1.I▷❕
+ECHO.❕String3❕:❗S:P:L:I:T❕Split❕◁Choice1.I▷❕
+ECHO.
+ECHO.# TextHost item to display current values
+ECHO.❕TextHost❕String Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕String1 ~ Index: ◁String1.I▷, String: ◁String1.S▷, String1.1: ◁String1.1▷, String1.2: ◁String1.2▷, String1.3: ◁String1.3▷, String1.4: ◁String1.4▷, String1.5: ◁String1.5▷❕Screen❕DX❕
+ECHO.❕TextHost❕String2 ~ Index: ◁String2.I▷, String: ◁String2.S▷, String2.1: ◁String2.1▷, String2.2: ◁String2.2▷, String2.3: ◁String2.3▷, String2.4: ◁String2.4▷, String2.5: ◁String2.5▷❕Screen❕DX❕
+ECHO.❕TextHost❕String3 ~ Index: ◁String3.I▷, String: ◁String3.S▷, String3.1: ◁String3.1▷, String3.2: ◁String3.2▷, String3.3: ◁String3.3▷, String3.4: ◁String3.4▷, String3.5: ◁String3.5▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Builder non-interactive items❕🪛Routine item❕Normal❕Example list❗Item that assigns values upon output of routine❕
-ECHO.❕Note❕Routine item: Routine1-9 are valid. 'Command', 'Split', and 'Registry' are usable options. Optional column number match seperated by '❗'. For 'Command' routines an asterisk can be used in column 4 as a tokens modifier eg '3*'.❕
+ECHO.
+ECHO.# Routine item - Routine1-9 are valid. 'Command' and 'Registry' are usable options.
+ECHO.
+ECHO.# For Routine 'Registry' items, 'String' and 'Integer' are usable options in column 4.
 ECHO.❕Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Integer❕
-ECHO.❕Routine2❕^<^>:❗DIR /B C:\❗1❗Program Files❕Command❕1❕
-ECHO.❕Note❕Routine examples 3-5 listed below are not currently implemented as dynamic menu reference items '📜', only execution ''.❕
-ECHO.❕Routine3❕^<^>:❗DIR /B C:\❕Command❕1❕
-ECHO.❕Routine4❕:❗A:B:C❗3❗C❕Split❕2❕
-ECHO.❕Routine5❕:❗A:B:C❕Split❕2❕
-ECHO.❕Note❕For Routine Registry items 'String' and 'Integer' are usable options.❕
-ECHO.❕TextHost❕Routine1.I:◁Routine1.I▷ Routine1.S:◁Routine1.S▷ Routine1.1:◁Routine1.1▷ Routine1.2:◁Routine1.2▷ Routine1.3:◁Routine1.3▷ ❕Screen❕DX❕
-ECHO.❕TextHost❕Routine2.I:◁Routine2.I▷ Routine2.S:◁Routine2.S▷ Routine2.1:◁Routine2.1▷ Routine2.2:◁Routine2.2▷ Routine2.3:◁Routine2.3▷❕Screen❕DX❕
-ECHO.❕TextHost❕Routine3.I:◁Routine3.I▷ Routine3.S:◁Routine3.S▷ Routine3.1:◁Routine3.1▷ Routine3.2:◁Routine3.2▷ Routine3.3:◁Routine3.3▷❕Screen❕DX❕
-ECHO.❕TextHost❕Routine4.I:◁Routine4.I▷ Routine4.S:◁Routine4.S▷ Routine4.1:◁Routine4.1▷ Routine4.2:◁Routine4.2▷ Routine4.3:◁Routine4.3▷❕Screen❕DX❕
-ECHO.❕TextHost❕Routine5.I:◁Routine5.I▷ Routine5.S:◁Routine5.S▷ Routine5.1:◁Routine5.1▷ Routine5.2:◁Routine5.2▷ Routine5.3:◁Routine5.3▷❕Screen❕DX❕
+ECHO.
+ECHO.# For Routine 'Command' items, an asterisk can be used in column 4 as a tokens modifier eg '3*'.Optional column number match seperated by '❗'.
+ECHO.❕Routine2❕^<^>:❗DIR /B C:\❕Command❕1❕
+ECHO.❕Routine3❕^<^>:❗DIR /B C:\❗1❗Program Files❕Command❕1❕
+ECHO.
+ECHO.❕TextHost❕Routine Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Routine1 ~ Index: ◁Routine1.I▷, String: ◁Routine1.S▷, Routine1.1:◁Routine1.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕Routine2 ~ Index: ◁Routine2.I▷, String: ◁Routine2.S▷, Routine2.1:◁Routine2.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕Routine3 ~ Index: ◁Routine3.I▷, String: ◁Routine3.S▷, Routine3.1:◁Routine3.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
 ECHO.
-ECHO.❗* Builder Reference List Items Example *❗
 ECHO.
-ECHO.❕Group❕🎨Reference Example❕🎨Theme ☆ ◁Array1.S▷❕Normal❕Change appearance settings❗Choose Light or Dark theme❕
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛Command item❕Normal❕Example list❗Item that executes a cmd.exe command❕
+ECHO.
+ECHO.❕TextHost❕Command Item Output❕Screen❕DX❕
+ECHO.# Command item - 'Normal', 'NoMount', 'Normal❗RAU', 'Normal❗RAS', 'Normal❗RATI', 'NoMount❗RAU', 'NoMount❗RAS', or 'NoMount❗RATI' are usable options in column 3.
+ECHO.❕Command❕echo.testing 1 2 3.❕Normal❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛PowerShell item❕Normal❕Example list❗Item that executes a powershell command❕
+ECHO.
+ECHO.❕TextHost❕PowerShell Item Output❕Screen❕DX❕
+ECHO.# PowerShell Command item - 'Normal' or 'NoMount' are usable options in column 3.
+ECHO.❕PowerShell❕Get-ItemProperty -Path "Registry::◁HiveUser▷\Control Panel" ^| ForEach-Object {Write-Host "($_)"}❕Normal❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛Registry item❕Normal❕Example list❗Item that modifies registry values❕
+ECHO.
+ECHO.# Prompt item to set the value
+ECHO.❕Prompt❕Enter a number 1-10 for the test value❕Number❗1-10❕VolaTILE❕
+ECHO.# Registry item - 'Create', 'Delete', 'Create❗RAU', 'Create❗RAS', 'Create❗RATI', 'Delete❗RAU', 'Delete❗RAS', or 'Delete❗RATI' are usable options. 'Dword', 'Qword', 'Binary', 'String', 'Expand', and 'Multi' are usable options.
+ECHO.
+ECHO.❕TextHost❕Registry Item Output❕Screen❕DX❕
+ECHO.# Registry item create key.
+ECHO.❕Registry❕◁HiveUser▷\Test❕Create❕DX❕
+ECHO.
+ECHO.# Registry item create value.
+ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Prompt1.S▷❗Dword❕Create❕DX❕
+ECHO.❕Routine❕◁HiveUser▷\Test❗TestValue❕Registry❕Integer❕
+ECHO.❕Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕DX❗DX❕
+ECHO.❕TextHost❕Unable to create value "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.1▷❕
+ECHO.❕TextHost❕Value created "TestValue": ◁Routine1.S▷ at "◁HiveUser▷\Test"❕Screen❕◁Array1.2▷❕
+ECHO.
+ECHO.# Registry item create value with empty value and data. Inactive, remove '###'.
+ECHO.###❕Registry❕◁HiveUser▷\Test❗◁Null▷❗TestData❗String❕Create❕DX❕
+ECHO.###❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Null▷❗String❕Create❕DX❕
+ECHO.
+ECHO.# Registry item delete value.
+ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❕Delete❕DX❕
+ECHO.❕Routine❕◁HiveUser▷\Test❗TestValue❕Registry❕Integer❕
+ECHO.❕Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕DX❗DX❕
+ECHO.❕TextHost❕Value deleted "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.1▷❕
+ECHO.❕TextHost❕Unable to delete value "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.2▷❕
+ECHO.
+ECHO.# Registry item delete key.
+ECHO.❕Registry❕◁HiveUser▷\Test❕Delete❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛FileOper item❕Normal❕Example list❗Item that performs file operations❕
+ECHO.
+ECHO.# FileOper item - 'Create', 'Delete', 'Rename', 'Copy', 'Move', and 'Takeown' are usable options.
+ECHO.
+ECHO.❕TextHost❕FileOper Item Output❕Screen❕DX❕
+ECHO.# FileOper item create folder.
+ECHO.❕TextHost❕test❕File❗◁ProgFolder▷\test.txt❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\test.txt❗Exist❕DX❕◁Null▷❕
+ECHO.❕TextHost❕◁ProgFolder▷\test.txt has been created.❕Screen❕◁Condit1.1▷❕
+ECHO.❕FileOper❕◁ProgFolder▷\testfolder❕Create❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\testfolder❗Exist❕DX❕◁Null▷❕
+ECHO.❕TextHost❕◁ProgFolder▷\testfolder has been created.❕Screen❕◁Condit1.1▷❕
+ECHO.
+ECHO.# FileOper item move.
+ECHO.❕FileOper❕◁ProgFolder▷\test.txt❗◁ProgFolder▷\testfolder❕Move❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\testfolder\test.txt❗Exist❕DX❕◁Null▷❕
+ECHO.❕TextHost❕◁ProgFolder▷\test.txt has been moved into ◁ProgFolder▷\testfolder.❕Screen❕◁Condit1.1▷❕
+ECHO.
+ECHO.# FileOper item rename folder.
+ECHO.❕FileOper❕◁ProgFolder▷\testfolder❗testfolder2❕Rename❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\testfolder2❗Exist❕DX❕◁Null▷❕
+ECHO.❕TextHost❕◁ProgFolder▷\testfolder has been renamed to ◁ProgFolder▷\testfolder2.❕Screen❕◁Condit1.1▷❕
+ECHO.
+ECHO.# FileOper item delete folder.
+ECHO.❕FileOper❕◁ProgFolder▷\testfolder2❕Delete❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\testfolder2❗Exist❕DX❕DX❕
+ECHO.❕TextHost❕◁ProgFolder▷\testfolder2 has been deleted.❕Screen❕◁Condit1.2▷❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛Session item❕Normal❕Example list❗Item that starts a new winploy session❕
+ECHO.
+ECHO.# TextHost items below are used to generate a new list on-the-fly and to indicate progress. - 'Screen' and 'File' are usable options. When outputting to a file, using the '◁U00▷' and '◁U01▷' variables will create white '❕' and red '❗' columns. Using '◁U0L▷' and '◁U0R▷' creates '◁' and '▷' symbols which can be used for later expansion.
+ECHO.❕TextHost❕Session Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Windows Folder: "◁WinTar▷", Registry User: "◁HiveUser▷"❕Screen❕DX❕
+ECHO.❕TextHost❕MENU-SCRIPT❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Start of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Windows Folder: "◁U0L▷WinTar◁U0R▷", Registry User: "◁U0L▷HiveUser◁U0R▷"◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷End of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.
+ECHO.# Session item - Using the '-PATH "◁DrvTar▷"' parameter during an active session will reuse the active session's target. Parameters '-VHDX "x.vhdx"' or '-LIVE' are also usable options.
+ECHO.❕Session❕-imagemgr -run -list "testlist.list" -path "◁DrvTar▷"❕New❕DX❕
+ECHO.❕FileOper❕◁ListFolder▷\testlist.list❕Delete❕DX❕
+ECHO.❕TextHost❕Session Item End❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
+ECHO.
+ECHO.
+ECHO.
+ECHO.❕Group❕🪟Miscellaneous Examples❕🎨Theme ☆ ◁Array1.S▷❕Normal❕Example list❗Choose Light or Dark theme❕
 ECHO.❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Integer❕
 ECHO.❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕
 ECHO.❕Choice❕Select an option❕🌕Light theme❗🌑Dark theme❕VolaTILE❕
 ECHO.❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
 ECHO.
-ECHO.❕Note❕Halt item❕
+ECHO.# Halt modifier - Halts all execution when 'HALT' is used in column 4
 ECHO.❕Choice2❕Select an option❕Halt❗Don't Halt❕VolaTILE❕
 ECHO.❕Array2❕◁Choice2.I▷❕1❗2❕HALT❗DX❕
+ECHO.❕TextHost❕Theme Item Output❕Screen❕DX❕
 ECHO.❕TextHost❕Halt skipped.❕Screen❕◁Array2.S▷❕
 ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
 ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
 ECHO.❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.❗* Execution List Items *❗
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Command item❕Normal❕Example list❗Item that executes a cmd.exe command❕
-ECHO.❕Note❕Command item: 'Normal', 'NoMount', 'Normal❗RAU', 'Normal❗RAS', 'Normal❗RATI', 'NoMount❗RAU', 'NoMount❗RAS', or 'NoMount❗RATI' are usable options.❕
-ECHO.❕Command❕echo.testing 1 2 3.❕Normal❕DX❕
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛PowerShell item❕Normal❕Example list❗Item that executes a powershell command❕
-ECHO.❕Note❕PowerShell Command item: 'Normal' or 'NoMount' are usable options.❕
-ECHO.❕PowerShell❕Get-ItemProperty -Path "Registry::◁HiveUser▷\Control Panel" ^| ForEach-Object {Write-Host "($_)"}❕Normal❕DX❕
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Registry create item❕Normal❕Example list❗Item that modifies registry values❕
-ECHO.❕Note❕Registry item: 'Create', 'Delete', 'Create❗RAU', 'Create❗RAS', 'Create❗RATI', 'Delete❗RAU', 'Delete❗RAS', or 'Delete❗RATI' are usable options. 'Dword', 'Qword', 'Binary', 'String', 'Expand', and 'Multi' are usable options.❕
-ECHO.
-ECHO.❕Note❕Registry item create key.❕
-ECHO.❕Registry❕◁HiveUser▷\Test❕Create❕DX❕
-ECHO.
-ECHO.❕Note❕Registry item create value with empty value and data.❕
-ECHO.❕Registry❕◁HiveUser▷\Test❗◁Null▷❗TestData❗String❕Create❕DX❕
-ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Null▷❗String❕Create❕DX❕
-ECHO.
-ECHO.❕Note❕Registry item delete value.❕
-ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❕Delete❕DX❕
-ECHO.
-ECHO.❕Note❕Registry item delete key.❕
-ECHO.❕Registry❕◁HiveUser▷\Test❕Delete❕DX❕
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛FileOper item❕Normal❕Example list❗Item that performs file operations❕
-ECHO.❕Note❕FileOper item: 'Create', 'Delete', 'Rename', 'Copy', 'Move', and 'Takeown' are usable options.❕
-ECHO.❕Note❕FileOper item create folder.❕
-ECHO.❕FileOper❕c:\test❕Create❕DX❕
-ECHO.
-ECHO.❕Note❕FileOper item move.❕
-ECHO.❕TextHost❕test❕File❗c:\testmove.txt❕DX❕
-ECHO.❕FileOper❕testmove.txt❗c:\test❕Move❕DX❕
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Session item❕Normal❕Example list❗Item that starts a new winploy session❕
-ECHO.❕Note❕TextHost item: 'Screen' and 'File' are usable options. When outputting to a file, using the '◁U00▷' and '◁U01▷' variables will create white '❕' and red '❗' columns. Using '◁U0L▷' and '◁U0R▷' will create '◁' and '▷' expansion symbols.❕
-ECHO.❕Command❕echo.Target Windows Folder:◁WinTar▷^&^&ECHO.Target Registry User:◁HiveUser▷❕Normal❕DX❕
-ECHO.❕TextHost❕MENU-SCRIPT❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Greetings from session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.❕TextHost❕◁U00▷Command◁U00▷echo.Target Windows Folder:◁U0L▷WinTar◁U0R▷^&^&ECHO.Target Registry User:◁U0L▷HiveUser◁U0R▷◁U00▷Normal◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.❕Note❕Session item. Using the '-PATH "◁DrvTar▷"' parameter during an active session will reuse the active session's target.❕
-ECHO.❕Session❕-imagemgr -run -list "testlist.list" -path "◁DrvTar▷"❕New❕DX❕
-ECHO.❕TextHost❕End of session 1❕Screen❕DX❕
-ECHO.❕FileOper❕◁ListFolder▷\testlist.list❕Delete❕DX❕
 ECHO.
 ECHO.
 ECHO.❕Group❕🪟Miscellaneous Examples❕Conditional execution example❕Normal❕Example list❗Conditional execution example❕
+ECHO.
 ECHO.❕Choice❕Select an option❕🪛Choice A❗🪛Choice B❗🪛Choice C❗❕VolaTILE❕
 ECHO.❕Array❕◁Choice1.I▷❕1❗2❗3❕DX❗DX❗DX❕
+ECHO.❕TextHost❕Conditional Execution Example Item Output❕Screen❕DX❕
 ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.1▷❕
 ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.2▷❕
 ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.3▷❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.
 ECHO.
 ECHO.❕Group❕🪟Miscellaneous Examples❕Driver Install❕Normal❕Example list❗Driver item that checks if driver folder exists with announcement❕
-ECHO.❕Note❕Installs any drivers located in a folder named driver. Announcement enabled via '📢' prefix❕
-ECHO.❕Condit❕◁ProgFolder▷\driver❗Exist❕DX❕◁Null▷❕
+ECHO.
+ECHO.# Installs any drivers located in the folder '◁ProgFolder▷\driver'. Announcement enabled via '📢' prefix.
+ECHO.❕TextHost❕Driver Item Output❕Screen❕DX❕
+ECHO.❕Condit❕◁ProgFolder▷\driver❗Exist❕DX❕DX❕
 ECHO.❕📢Driver❕◁ProgFolder▷\driver❕Install❕◁Condit1.1▷❕
+ECHO.❕TextHost❕Folder '◁ProgFolder▷\driver' does not exist❕Screen❕◁Condit1.2▷❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
 EXIT /B
 :BASE_EXAMPLEQUICK
 ECHO.MENU-SCRIPT QUICK
-ECHO.❗* This is an example of a 'Quick' menu. The 'Reference' is always overridden to the current environment, and the target selection screen is skipped. Useful for launching multiple sessions with individual targets or creating an advanced tools menu *❗
+ECHO.# * This is an example of a 'Quick' menu. The 'Reference' is always overridden to the current environment, and the target selection screen is skipped. Useful for launching multiple sessions with individual targets or creating an advanced tools menu *
+ECHO.
+ECHO.
 ECHO.
 ECHO.❕Group❕🪛QuickMenu Example❕🎨Theme ☆ ◁Array1.S▷❕Normal❕QuickMenu Examples❗Choose Light or Dark theme❕
 ECHO.❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Integer❕
@@ -429,13 +571,16 @@ ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Them
 ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
 ECHO.❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
 ECHO.
+ECHO.
+ECHO.
 ECHO.❕Group❕🪛QuickMenu Example❕🪛MultiSession❕Normal❕QuickMenu Examples❗Run a MultiSession❕
-ECHO.❕Command❕echo.Target Windows Folder:◁WinTar▷^&^&ECHO.Target Registry User:◁HiveUser▷❕Normal❕DX❕
+ECHO.❕TextHost❕Windows Folder: "◁WinTar▷", Registry User: "◁HiveUser▷"❕Screen❕DX❕
 ECHO.❕TextHost❕MENU-SCRIPT❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Greetings from session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.❕TextHost❕◁U00▷Command◁U00▷echo.Target Windows Folder:◁U0L▷WinTar◁U0R▷^&^&ECHO.Target Registry User:◁U0L▷HiveUser◁U0R▷◁U00▷Normal◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Start of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Windows Folder: "◁U0L▷WinTar◁U0R▷", Registry User: "◁U0L▷HiveUser◁U0R▷"◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
+ECHO.❕TextHost❕◁U00▷TextHost◁U00▷End of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
 ECHO.❕Session❕-imagemgr -run -list "testlist.list" -live❕New❕DX❕
-ECHO.❕TextHost❕End of MultiSession❕Screen❕DX❕
+ECHO.❕TextHost❕Session Item End❕Screen❕DX❕
 ECHO.❕FileOper❕◁ListFolder▷\testlist.list❕Delete❕DX❕
 EXIT /B
 :MENU_EXAMPLE_BASE
@@ -472,7 +617,7 @@ ECHO.❕Session❕-imageproc -wim "backup.wim" -index 1 -vhdx "current.vhdx" -si
 ECHO.❕Command❕PAUSE❕Normal❕DX❕
 EXIT /B
 :GET_INIT
-SET "ERROR="&&SET "MENU_EXIT="&&SET "SETS_LOAD="&&SET "GUI_ACTIVE="&&SET "PSEXE="&&CD /D "%~DP0"
+SET "ERROR="&&SET "MENU_EXIT="&&SET "SETS_LOAD="&&SET "GUI_ACTIVE="&&CD /D "%~DP0"
 SET "CMD=CMD.EXE"&&SET "DISM=DISM.EXE"&&SET "REG=REG.EXE"&&SET "BCDEDIT=BCDEDIT.EXE"&&FOR %%G in ("%~f0") DO SET "PATH_TEST=%%~nG%%~xG"
 SET "ORIG_CD=%CD%"&&SET "ProgFolder0=%CD%"&&FOR /F "TOKENS=1-2 DELIMS=:" %%a IN ("%CD%") DO (IF "%%b"=="\" SET "ProgFolder0=%%a:")
 IF EXIST "%ProgFolder0%\$CON" SET "GUI_ACTIVE=1"&DEL /F /Q "%ProgFolder0%\$CON">NUL 2>&1
@@ -484,13 +629,13 @@ IF NOT DEFINED ERROR FOR /F "TOKENS=1-9 DELIMS=\" %%a IN ("%ProgFolder0%") DO (I
 IF /I "%%a\%%b\%%d\%%e\%%f"=="%SystemDrive%\Users\AppData\Local\Temp" SET "ERROR=This should not be run from a temp folder. Extract zip into a new folder, then launch again.")
 IF NOT DEFINED ERROR SET "$ENG="&&FOR /F "TOKENS=4-5 DELIMS= " %%a IN ('DIR') DO (IF "%%a %%b"=="bytes free" SET "$ENG=1")
 IF NOT DEFINED ERROR IF NOT DEFINED $ENG SET "ERROR=Non-english host language/locale."
-IF NOT DEFINED ERROR IF EXIST "%WinDir%\System32\WindowsPowerShell\v1.0\powershell.exe" FOR /F %%a in ('powershell.exe -? 2^>NUL') do (SET "PSEXE=powershell.exe")
+IF NOT DEFINED ERROR IF NOT DEFINED PSEXE IF EXIST "%WinDir%\System32\WindowsPowerShell\v1.0\powershell.exe" FOR /F %%a in ('powershell.exe -? 2^>NUL') do (SET "PSEXE=powershell.exe")
 IF NOT DEFINED ERROR IF NOT DEFINED PSEXE FOR /F %%a in ('pwsh.exe -v 2^>NUL') do (SET "PSEXE=pwsh.exe")
 IF NOT DEFINED ERROR %REG% query "HKU\S-1-5-19\Environment">NUL 2>&1
 IF NOT DEFINED ERROR IF NOT "%ERRORLEVEL%" EQU "0" IF NOT EXIST "$ELEV" IF DEFINED PSEXE ECHO.>"$ELEV"&%CMD% /C %PSEXE% -noprofile -WindowStyle Hidden -executionpolicy bypass -Command "Start-Process -Verb RunAs -FilePath $env:comspec -ArgumentList '/c \"%~f0\" %*'"&DEL /Q /F "$ELEV"&GOTO:QUIT
 IF NOT DEFINED ERROR IF NOT "%ERRORLEVEL%" EQU "0" SET "ERROR=If experiencing user elevation failure, right-click and run as administrator."
 IF EXIST "$ELEV" SET "ERROR=If experiencing user elevation failure, right-click and run as administrator."&DEL /Q /F "$ELEV">NUL 2>&1
-IF NOT DEFINED ERROR FOR /F "TOKENS=2 DELIMS=:" %%a IN ('CHCP') DO (SET "CODEPAGE=%%a")
+IF NOT DEFINED ERROR IF NOT DEFINED CODEPAGE FOR /F "TOKENS=2 DELIMS=:" %%a IN ('CHCP') DO (SET "CODEPAGE=%%a")
 IF NOT DEFINED ERROR SET "VER_GET=%~f0"&&CALL:GET_PROGVER&&CHCP 65001>NUL
 IF DEFINED ERROR ECHO.ERROR: %ERROR%&&SET "TIMER=10"&&CALL:TIMER&&GOTO:QUIT
 IF "%SYSTEMDRIVE%"=="X:" IF EXIST "X:\$\HOST_TARGET" SET "WINPE_BOOT=1"
@@ -1919,16 +2064,16 @@ IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="STRING" SET "$QCLM1$=!$QCLM1$!1"
-FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM2$!") DO (
-IF /I "!$QCLM3$!"=="STRING" IF NOT "%%1"=="" SET "!$QCLM1$!.1=%%1"&&IF NOT "%%2"=="" SET "!$QCLM1$!.2=%%2"&&IF NOT "%%3"=="" SET "!$QCLM1$!.3=%%3"&&IF NOT "%%4"=="" SET "!$QCLM1$!.4=%%4"&&IF NOT "%%5"=="" SET "!$QCLM1$!.5=%%5"&&IF NOT "%%6"=="" SET "!$QCLM1$!.6=%%6"&&IF NOT "%%7"=="" SET "!$QCLM1$!.7=%%7"&&IF NOT "%%8"=="" SET "!$QCLM1$!.8=%%8"&&IF NOT "%%9"=="" SET "!$QCLM1$!.9=%%9"
-IF /I "!$QCLM3$!"=="INTEGER" IF NOT "%%1"=="" SET /A "!$QCLM1$!.1=%%1"&&IF NOT "%%2"=="" SET /A "!$QCLM1$!.2=%%2"&&IF NOT "%%3"=="" SET /A "!$QCLM1$!.3=%%3"&&IF NOT "%%4"=="" SET /A "!$QCLM1$!.4=%%4"&&IF NOT "%%5"=="" SET /A "!$QCLM1$!.5=%%5"&&IF NOT "%%6"=="" SET /A "!$QCLM1$!.6=%%6"&&IF NOT "%%7"=="" SET /A "!$QCLM1$!.7=%%7"&&IF NOT "%%8"=="" SET /A "!$QCLM1$!.8=%%8"&&IF NOT "%%9"=="" SET /A "!$QCLM1$!.9=%%9")
-FOR /F "TOKENS=*" %%○ IN ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=%%○"
-FOR %%◌ in (1 2 3 4 5 6 7 8 9) DO (IF "%%○"=="%%◌" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM2$!") DO (
-IF /I "!$QCLM3$!"=="STRING" SET "!$QCLM1$!.S=%%%$QCLM4$%"
-IF /I "!$QCLM3$!"=="INTEGER" SET /A "!$QCLM1$!.S=%%%$QCLM4$%"
-)))
+SET "$INT="&&SET "$PASS="&&FOR %%□ IN (STRING INTEGER SPLIT) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not STRING, INTEGER, or SPLIT.&&EXIT /B
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
+IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C'&&EXIT /B)
+IF /I "!$QCLM3$!"=="INTEGER" SET "$INT=/A "
+IF /I "!$QCLM3$!"=="SPLIT" SET "DELIMS=!$ROUT1$!"&&SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
+IF NOT "!$ROUT1$!"=="" SET %$INT%"!$QCLM1$!.1=!$ROUT1$!"&&IF NOT "!$ROUT2$!"=="" SET %$INT%"!$QCLM1$!.2=!$ROUT2$!"&&IF NOT "!$ROUT3$!"=="" SET %$INT%"!$QCLM1$!.3=!$ROUT3$!"&&IF NOT "!$ROUT4$!"=="" SET %$INT%"!$QCLM1$!.4=!$ROUT4$!"&&IF NOT "!$ROUT5$!"=="" SET %$INT%"!$QCLM1$!.5=!$ROUT5$!"&&IF NOT "!$ROUT6$!"=="" SET %$INT%"!$QCLM1$!.6=!$ROUT6$!"&&IF NOT "!$ROUT7$!"=="" SET %$INT%"!$QCLM1$!.7=!$ROUT7$!"&&IF NOT "!$ROUT8$!"=="" SET %$INT%"!$QCLM1$!.8=!$ROUT8$!"&&IF NOT "!$ROUT9$!"=="" SET %$INT%"!$QCLM1$!.9=!$ROUT9$!"
+FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="%%○" SET "!$QCLM1$!.I=%%○"&&SET %$INT%"!$QCLM1$!.S=!$ROUT%%○$!")
 FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
-EXIT /B
+SET "$INT="&&EXIT /B
 :EXPANDOFLEX
 IF DEFINED $NO_QUOTE SET "$NO_QUOTE="&&SET "$INPUT=!$INPUT:"=!"
 SET "!$OUTPUT!0=!$INPUT!"&&FOR /F "TOKENS=1-9 DELIMS=%DELIMS%" %%a in ("!$INPUT!") DO (SET "PART1=%%a"&&SET "PART2=%%b"&&SET "PART3=%%c"&&SET "PART4=%%d"&&SET "PART5=%%e"&&SET "PART6=%%f"&&SET "PART7=%%g"&&SET "PART8=%%h"&&SET "PART9=%%i")
@@ -2029,12 +2174,11 @@ IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="ROUTINE" SET "$QCLM1$=!$QCLM1$!1"
-SET "$PASS="&&FOR %%□ IN (SPLIT COMMAND REGISTRY) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
-IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not SPLIT, COMMAND, or REGISTRY.&&EXIT /B
+SET "$PASS="&&FOR %%□ IN (COMMAND REGISTRY) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not COMMAND, or REGISTRY.&&EXIT /B
 SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM3$!"=="REGISTRY" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: 'HKCU❗FontSize'&&EXIT /B)
 IF /I "!$QCLM3$!"=="COMMAND" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: '^<^>❗DIR C:\ /B❗1❗TEST.TXT' or '^<^>❗DIR C:\ /B'&&EXIT /B)
-IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C❗3❗C' or ':❗A:B:C'&&EXIT /B)
 GOTO:ROUTINE_%$QCLM3$%
 :ROUTINE_REGISTRY
 SET "$ROUTX$="&&SET "$INTG="
@@ -2055,13 +2199,6 @@ SET "$TOKENS=9"&&FOR /F "TOKENS=1 DELIMS=*" %%● IN ("!$QCLM4$!") DO (IF NOT "%
 FOR /F "TOKENS=1-%$TOKENS% DELIMS=%$ROUT1$%" %%1 in ('!$ROUT2$! 2^>NUL') DO (
 IF NOT DEFINED $ROUT3$ SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET /A "!$QCLM1$!.I=1"
 IF DEFINED $ROUT3$ IF /I "!$ROUT4$!"=="%%%$ROUT3$%" SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET "!$QCLM1$!.I=1")
-EXIT /B
-:ROUTINE_SPLIT
-SET "$TOKENS=9"&&FOR /F "TOKENS=1 DELIMS=*" %%● IN ("!$QCLM4$!") DO (IF NOT "%%●"=="!$QCLM4$!" SET "$QCLM4$=%%●"&&SET "$TOKENS=%%●"&&SET /A "$TOKENS-=1"&&SET "$TOKENS=!$TOKENS!*")
-FOR /F "TOKENS=1-%$TOKENS% DELIMS=%$ROUT1$%" %%1 in ("!$ROUT2$!") DO (
-IF NOT "%%1"=="" SET "!$QCLM1$!.1=%%1"&&IF NOT "%%2"=="" SET "!$QCLM1$!.2=%%2"&&IF NOT "%%3"=="" SET "!$QCLM1$!.3=%%3"&&IF NOT "%%4"=="" SET "!$QCLM1$!.4=%%4"&&IF NOT "%%5"=="" SET "!$QCLM1$!.5=%%5"&&IF NOT "%%6"=="" SET "!$QCLM1$!.6=%%6"&&IF NOT "%%7"=="" SET "!$QCLM1$!.7=%%7"&&IF NOT "%%8"=="" SET "!$QCLM1$!.8=%%8"&&IF NOT "%%9"=="" SET "!$QCLM1$!.9=%%9"
-IF NOT DEFINED $ROUT3$ SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET /A "!$QCLM1$!.I=!$QCLM4$!"
-IF DEFINED $ROUT3$ IF /I "!$ROUT4$!"=="%%%$ROUT3$%" SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.I=!$QCLM4$!")
 EXIT /B
 :MATH_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item 
@@ -3775,10 +3912,15 @@ if (Test-Path -Path "$PSScriptRootX\pack") {$PackFolder = "$PSScriptRootX\pack"}
 if (Test-Path -Path "$PSScriptRootX\cache") {$CacheFolder = "$PSScriptRootX\cache"} else {$CacheFolder = "$PSScriptRootX"}
 
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
-function Group-View {$ListItem = "";
-if ($partXb -eq "📜Routine") {$ListItem = "Routine";$global:Routine1 = ""}
-if ($partXb -eq "📜Array") {$ListItem = "Array";$global:Array1 = ""}
-if ($ListItem -eq "Array") {$ifX = ""
+function Group-View {$ListItem = "";$ListItemX = "";
+if ($partXb -eq "📜Routine") {$partXb = "📜Routine1"}
+if ($partXb -eq "📜Array") {$partXb = "📜Array1"}
+if ($partXb -eq "📜String") {$partXb = "📜String1"}
+ForEach ($i in @("📜Array1","📜Array2","📜Array3","📜Array4","📜Array5","📜Array6","📜Array7","📜Array8","📜Array9")) {if ($partXb -eq "$i") {$ListItem = "Array";$ListItemX = $i.Replace("📜Array", "")}}
+ForEach ($i in @("📜Routine1","📜Routine2","📜Routine3","📜Routine4","📜Routine5","📜Routine6","📜Routine7","📜Routine8","📜Routine9")) {if ($partXb -eq "$i") {$ListItem = "Routine";$ListItemX = $i.Replace("📜Routine", "")}}
+ForEach ($i in @("📜String1","📜String2","📜String3","📜String4","📜String5","📜String6","📜String7","📜String8","📜String9")) {if ($partXb -eq "$i") {$ListItem = "String";$ListItemX = $i.Replace("📜String", "")}}
+
+if ($ListItem -eq "Array") {$ifX = "";if ($ListItemX -eq "1") {$global:Array1 = ""};if ($ListItemX -eq "2") {$global:Array2 = ""};if ($ListItemX -eq "3") {$global:Array3 = ""};if ($ListItemX -eq "4") {$global:Array4 = ""};if ($ListItemX -eq "5") {$global:Array5 = ""};if ($ListItemX -eq "6") {$global:Array6 = ""};if ($ListItemX -eq "7") {$global:Array7 = ""};if ($ListItemX -eq "8") {$global:Array8 = ""};if ($ListItemX -eq "9") {$global:Array9 = ""}
 if ($partXc) {if ($partXc -ne "◁Null▷") {$stringX1 = $partXc.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$partXc = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($partXc)) {$partXc = "◁Null▷"}}}
 if ($partXd) {$if1, $if2, $if3, $if4, $if5, $if6, $if7, $if8, $if9, $if10 = $partXd -split "[❗]"
 if ($partXe) {$do1, $do2, $do3, $do4, $do5, $do6, $do7, $do8, $do9, $do10 = $partXe -split "[❗]"
@@ -3802,12 +3944,18 @@ if ($if9) {if ($do9) {if ($if9 -ne "◁Null▷") {if ($if9 -ne "◁Else▷") {$s
 if ($do9 -ne "◁Null▷") {$stringX1 = $do9.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do9 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if9") {$ArrayX = $do9;$ifX = 9} else {if ($if9 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do9;$ifX = 9}}}}}}
 }}
 if ($ifX) {
-$global:Array1 = [PSCustomObject]@{
-I = "$ifX"
-S = "$ArrayX"
-$ifX = "$ArrayX"}
+if ($ListItemX -eq "1") {$global:Array1 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "2") {$global:Array2 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "3") {$global:Array3 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "4") {$global:Array4 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "5") {$global:Array5 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "6") {$global:Array6 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "7") {$global:Array7 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "8") {$global:Array8 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "9") {$global:Array9 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
 }}
-if ($ListItem -eq "Routine") {$RoutineX = ""
+
+if ($ListItem -eq "Routine") {$RoutineX = "";if ($ListItemX -eq "1") {$global:Routine1 = ""};if ($ListItemX -eq "2") {$global:Routine2 = ""};if ($ListItemX -eq "3") {$global:Routine3 = ""};if ($ListItemX -eq "4") {$global:Routine4 = ""};if ($ListItemX -eq "5") {$global:Routine5 = ""};if ($ListItemX -eq "6") {$global:Routine6 = ""};if ($ListItemX -eq "7") {$global:Routine7 = ""};if ($ListItemX -eq "8") {$global:Routine8 = ""};if ($ListItemX -eq "9") {$global:Routine9 = ""}
 if ($partXd -eq "Registry") {
 if ($partXc) {$regkeyX, $regvalX = $partXc -split "[❗]"}
 if ($regvalX -eq "◁NULL▷") {$regvalZ = "(Default)";$regvalX = ""} else {$regvalZ = "$regvalX"}
@@ -3825,12 +3973,10 @@ if ($RoutineX) {
 $stringX1 = $RoutineX.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $RoutineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-if ($partXe -eq 'Integer') {$RoutineX = $RoutineX.Replace("0x", "")}}
-$global:Routine1 = [PSCustomObject]@{
-I = "1"
-S = "$RoutineX"
-1 = "$RoutineX"
+if ($partXe -eq 'Integer') {$RoutineX = $RoutineX.Replace("0x", "")}
+#if ($partXe -eq 'Integer') {$RoutineX = $Part1g = [int]($Part1g)}
 }}}
+
 if ($partXd -eq "Command") {
 if ($partXc) {$delims, $command, $columntar, $columnstr = $partXc -split "[❗]"}
 $stringX1 = $command.Replace("◁", "`$(`$")
@@ -3839,7 +3985,6 @@ $command = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
 $scriptblockX = { cmd.exe /c "@ECHO OFF&FOR /F `"TOKENS=1-9 DELIMS=$delims`" %1 in ('$command 2^>NUL') do (echo %1%2%3%4%5%6%7%8%9)" }
 $scriptblockZ = [scriptblock]::create($scriptblockX)
 $commandX = Invoke-command $scriptblockZ
-#if (-not ($waitX)) {$global:waitX = 1;Start-Sleep -Milliseconds 250}
 Foreach ($line in $commandX) {
 $Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $line -split "[]"
 if ($columntar -eq 1) {if ($Part1g -eq $columnstr) {
@@ -3873,12 +4018,63 @@ if ($RoutineX) {
 $stringX1 = $RoutineX.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $RoutineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
-$global:Routine1 = [PSCustomObject]@{
-I = "1"
-S = "$RoutineX"
-1 = "$RoutineX"
-}}}}
+}}
+if ($RoutineX) {
+if ($ListItemX -eq "1") {$global:Routine1 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "2") {$global:Routine2 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "3") {$global:Routine3 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "4") {$global:Routine4 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "5") {$global:Routine5 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "6") {$global:Routine6 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "7") {$global:Routine7 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "8") {$global:Routine8 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "9") {$global:Routine9 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}}
 }
+
+if ($ListItem -eq "String") {$RoutineX = "";if ($ListItemX -eq "1") {$global:String1 = ""};if ($ListItemX -eq "2") {$global:String2 = ""};if ($ListItemX -eq "3") {$global:String3 = ""};if ($ListItemX -eq "4") {$global:String4 = ""};if ($ListItemX -eq "5") {$global:String5 = ""};if ($ListItemX -eq "6") {$global:String6 = ""};if ($ListItemX -eq "7") {$global:String7 = ""};if ($ListItemX -eq "8") {$global:String8 = ""};if ($ListItemX -eq "9") {$global:String9 = ""}
+
+if ($partXd -eq "Split") {
+if ($partXc) {$delims, $command = $partXc -split "[❗]"}
+$stringX1 = $command.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$command = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$scriptblockX = { cmd.exe /c "@ECHO OFF&FOR /F `"TOKENS=1-9 DELIMS=$delims`" %1 in (`"$command`") do (echo %1%2%3%4%5%6%7%8%9)" }
+$scriptblockZ = [scriptblock]::create($scriptblockX)
+$commandX = Invoke-command $scriptblockZ
+Foreach ($line in $commandX) {
+$stringX1 = $line.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"
+if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}
+}}
+
+if ($partXd -ne "Split") {
+$stringX1 = $partXc.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$command = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$scriptblockX = { cmd.exe /c "@ECHO OFF&FOR /F `"TOKENS=1-9 DELIMS=❗`" %1 in (`"$command`") do (echo %1%2%3%4%5%6%7%8%9)" }
+$scriptblockZ = [scriptblock]::create($scriptblockX)
+$commandX = Invoke-command $scriptblockZ
+Foreach ($line in $commandX) {
+$stringX1 = $line.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"
+if ($partXd -eq "Integer") {if ($Part1g) {$Part1g = [int]($Part1g)};if ($Part2g) {$Part2g = [int]($Part2g)};if ($Part3g) {$Part3g = [int]($Part3g)};if ($Part4g) {$Part4g = [int]($Part4g)};if ($Part5g) {$Part5g = [int]($Part5g)};if ($Part6g) {$Part6g = [int]($Part6g)};if ($Part7g) {$Part7g = [int]($Part7g)};if ($Part8g) {$Part8g = [int]($Part8g)};if ($Part3g) {$Part3g = [int]($Part3g)}}
+if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}
+}}
+if ($RoutineX) {
+if ($ListItemX -eq "1") {$global:String1 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "2") {$global:String2 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "3") {$global:String3 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "4") {$global:String4 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "5") {$global:String5 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "6") {$global:String6 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "7") {$global:String7 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "8") {$global:String8 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "9") {$global:String9 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}}
+}}
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 function MOUNT_INT {$global:UsrSid = "";$global:UsrTar = "";
 $global:UsrSid = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Authentication\LogonUI" -Name "LastLoggedOnUserSID" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty LastLoggedOnUserSID -ErrorAction SilentlyContinue
@@ -5460,7 +5656,10 @@ if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.Too
 [void]$ListView1_PageLBWiz.Items.Add($item1)
 }
 $global:GroupLast = $partXc;$global:SubGroupLast = $partXd;$global:ToolTipLast = $partXf}
-$global:Array1 = "";$global:Routine1 = "";$global:Condit1 = ""}
+$global:Array1 = "";$global:Array2 = "";$global:Array3 = "";$global:Array4 = "";$global:Array5 = "";$global:Array6 = "";$global:Array7 = "";$global:Array8 = "";$global:Array9 = "";
+$global:Routine1 = "";$global:Routine2 = "";$global:Routine3 = "";$global:Routine4 = "";$global:Routine5 = "";$global:Routine6 = "";$global:Routine7 = "";$global:Routine8 = "";$global:Routine9 = "";
+$global:String1 = "";$global:String2 = "";$global:String3 = "";$global:String4 = "";$global:String5 = "";$global:String6 = "";$global:String7 = "";$global:String8 = "";$global:String9 = "";
+}
 }}
 if ($SubGroupLast) {$SubGroupLastOG = $SubGroupLast
 $stringX1 = $SubGroupLast.Replace("◁", "`$(`$")
@@ -5470,7 +5669,9 @@ $item1 = New-Object System.Windows.Forms.ListViewItem("$stringX3")
 $item1.SubItems.Add("$SubGroupLastOG")
 if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.ToolTipText = "$ToolTip2"}
 [void]$ListView1_PageLBWiz.Items.Add($item1)}
-$global:Condit1 = "";$global:Array1 = "";$global:Routine1 = ""
+$global:Array1 = "";$global:Array2 = "";$global:Array3 = "";$global:Array4 = "";$global:Array5 = "";$global:Array6 = "";$global:Array7 = "";$global:Array8 = "";$global:Array9 = "";
+$global:Routine1 = "";$global:Routine2 = "";$global:Routine3 = "";$global:Routine4 = "";$global:Routine5 = "";$global:Routine6 = "";$global:Routine7 = "";$global:Routine8 = "";$global:Routine9 = "";
+$global:String1 = "";$global:String2 = "";$global:String3 = "";$global:String4 = "";$global:String5 = "";$global:String6 = "";$global:String7 = "";$global:String8 = "";$global:String9 = "";
 $Label2_PageLBWiz.Text = "$ListViewChoiceS3";
 }
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀

@@ -7,8 +7,7 @@
 ❕Eexecution always applies to the Current Environment.❕
 
 
-
-❕Group❕🍏Fruit❕🍎Apples ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many apples❕
+❕Group❕🍏Fruit❕🍎Apples❗◁Array1.S▷❕Normal❕Fruit group❗How many apples❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Apples❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many apples?❕Number❗1-99❕VolaTILE❕
@@ -18,7 +17,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Apples❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍎Apples added, ◁Math1.S▷ 🍎Apples in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🫐Blueberries ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many blueberries❕
+❕Group❕🍏Fruit❕🫐Blueberries❗◁Array1.S▷❕Normal❕Fruit group❗How many blueberries❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Blueberries❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many blueberries?❕Number❗1-99❕VolaTILE❕
@@ -28,7 +27,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Blueberries❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🫐Blueberries added, ◁Math1.S▷ 🫐Blueberries in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍒Cherries ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many cherries❕
+❕Group❕🍏Fruit❕🍒Cherries❗◁Array1.S▷❕Normal❕Fruit group❗How many cherries❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Cherries❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many cherries?❕Number❗1-99❕VolaTILE❕
@@ -38,7 +37,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Cherries❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍒Cherries added, ◁Math1.S▷ 🍒Cherries in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍇Grapes ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many grapes❕
+❕Group❕🍏Fruit❕🍇Grapes❗◁Array1.S▷❕Normal❕Fruit group❗How many grapes❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Grapes❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many grapes?❕Number❗1-99❕VolaTILE❕
@@ -48,7 +47,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Grapes❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍇Grapes added, ◁Math1.S▷ 🍇Grapes in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍊Oranges ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many oranges❕
+❕Group❕🍏Fruit❕🍊Oranges❗◁Array1.S▷❕Normal❕Fruit group❗How many oranges❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Oranges❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many oranges?❕Number❗1-99❕VolaTILE❕
@@ -58,7 +57,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Oranges❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍊Oranges added, ◁Math1.S▷ 🍊Oranges in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍑Peaches ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many peaches❕
+❕Group❕🍏Fruit❕🍑Peaches❗◁Array1.S▷❕Normal❕Fruit group❗How many peaches❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Peaches❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many peaches?❕Number❗1-99❕VolaTILE❕
@@ -68,7 +67,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Peaches❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍑Peaches added, ◁Math1.S▷ 🍑Peaches in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍐Pears ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many pears❕
+❕Group❕🍏Fruit❕🍐Pears❗◁Array1.S▷❕Normal❕Fruit group❗How many pears❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Pears❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many pears?❕Number❗1-99❕VolaTILE❕
@@ -78,7 +77,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Pears❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍐Pears added, ◁Math1.S▷ 🍐Pears in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍍Pineapples ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many pineapples❕
+❕Group❕🍏Fruit❕🍍Pineapples❗◁Array1.S▷❕Normal❕Fruit group❗How many pineapples❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Pineapples❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many pineapples?❕Number❗1-99❕VolaTILE❕
@@ -88,7 +87,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Pineapples❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍍Pineapples added, ◁Math1.S▷ 🍍Pineapples in total.❕Screen❕DX❕
 
-❕Group❕🍏Fruit❕🍓Strawberries ☆ ◁Array1.S▷❕Normal❕Fruit group❗How many strawberries❕
+❕Group❕🍏Fruit❕🍓Strawberries❗◁Array1.S▷❕Normal❕Fruit group❗How many strawberries❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Strawberries❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many strawberries?❕Number❗1-99❕VolaTILE❕
@@ -111,7 +110,7 @@
 
 
 
-❕Group❕🌿Vegetable❕🥦Broccoli sprouts ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many sprouts of broccoli❕
+❕Group❕🌿Vegetable❕🥦Broccoli sprouts❗◁Array1.S▷❕Normal❕Vegetable group❗How many sprouts of broccoli❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Broccoli❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many sprouts of broccoli?❕Number❗1-99❕VolaTILE❕
@@ -121,7 +120,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Broccoli❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥦Broccoli sprouts added, ◁Math1.S▷ 🥦Broccoli sprouts in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🥕Carrots ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many carrots❕
+❕Group❕🌿Vegetable❕🥕Carrots❗◁Array1.S▷❕Normal❕Vegetable group❗How many carrots❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Carrots❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many carrots?❕Number❗1-99❕VolaTILE❕
@@ -131,7 +130,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Carrots❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥕Carrots added, ◁Math1.S▷ 🥕Carrots in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🌶Chilis ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many chilis❕
+❕Group❕🌿Vegetable❕🌶️Chilis❗◁Array1.S▷❕Normal❕Vegetable group❗How many chilis❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Chilis❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many chilis?❕Number❗1-99❕VolaTILE❕
@@ -139,9 +138,9 @@
 ❕Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Math❕◁Array1.S▷❕+❕◁Prompt1.S▷❕
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Chilis❗◁Math1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕ ◁Prompt1.S▷ 🌶Chilis added, ◁Math1.S▷ 🌶Chilis in total.❕Screen❕DX❕
+❕TextHost❕ ◁Prompt1.S▷ 🌶️Chilis added, ◁Math1.S▷ 🌶Chilis in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🌽Corn cobs ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many cobs of corn❕
+❕Group❕🌿Vegetable❕🌽Corn cobs❗◁Array1.S▷❕Normal❕Vegetable group❗How many cobs of corn❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Corn❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many cobs of corn?❕Number❗1-99❕VolaTILE❕
@@ -151,7 +150,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Corn❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🌽Corn cobs added, ◁Math1.S▷ 🌽Corn cobs in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🥬Lettuce heads ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many heads of lettuce❕
+❕Group❕🌿Vegetable❕🥬Lettuce heads❗◁Array1.S▷❕Normal❕Vegetable group❗How many heads of lettuce❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Lettuce❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many heads of lettuce?❕Number❗1-99❕VolaTILE❕
@@ -161,7 +160,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Lettuce❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥬Lettuce heads added, ◁Math1.S▷ 🥬Lettuce heads in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🍄Mushrooms ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many mushrooms❕
+❕Group❕🌿Vegetable❕🍄Mushrooms❗◁Array1.S▷❕Normal❕Vegetable group❗How many mushrooms❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Mushrooms❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many mushrooms?❕Number❗1-99❕VolaTILE❕
@@ -171,7 +170,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Mushrooms❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍄Mushrooms added, ◁Math1.S▷ 🍄Mushrooms in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🫒Olives ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many olives❕
+❕Group❕🌿Vegetable❕🫒Olives❗◁Array1.S▷❕Normal❕Vegetable group❗How many olives❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Olives❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many olives?❕Number❗1-99❕VolaTILE❕
@@ -181,7 +180,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Olives❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🫒Olives added, ◁Math1.S▷ 🫒Olives in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🧅Onions ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many onions❕
+❕Group❕🌿Vegetable❕🧅Onions❗◁Array1.S▷❕Normal❕Vegetable group❗How many onions❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Onions❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many onions?❕Number❗1-99❕VolaTILE❕
@@ -191,7 +190,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Onions❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🧅Onions added, ◁Math1.S▷ 🧅Onions in total.❕Screen❕DX❕
 
-❕Group❕🌿Vegetable❕🥔Potatos ☆ ◁Array1.S▷❕Normal❕Vegetable group❗How many potatos❕
+❕Group❕🌿Vegetable❕🥔Potatos❗◁Array1.S▷❕Normal❕Vegetable group❗How many potatos❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Potatos❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many potatos?❕Number❗1-99❕VolaTILE❕
@@ -202,7 +201,7 @@
 ❕TextHost❕ ◁Prompt1.S▷ 🥔Potatos added, ◁Math1.S▷ 🥔Potatos in total.❕Screen❕DX❕
 
 ❕Group❕🌿Vegetable❕🌿Compact Menu❕Normal❕Vegetable group❗Choose a vegetable from a choice menu❕
-❕Choice❕Select an option❕🥦Broccoli sprouts❗🥕Carrots❗🌶Chilis❗🌽Corn cobs❗🥬Lettuce heads❗🍄Mushrooms❗🫒Olives❗🧅Onions❗🥔Potatos❕VolaTILE❕
+❕Choice❕Select an option❕🥦Broccoli sprouts❗🥕Carrots❗🌶️Chilis❗🌽Corn cobs❗🥬Lettuce heads❗🍄Mushrooms❗🫒Olives❗🧅Onions❗🥔Potatos❕VolaTILE❕
 ❕Array❕◁Choice1.I▷❕1❗2❗3❗4❗5❗6❗7❗8❗9❕Broccoli❗Carrots❗Chilis❗Corn❗Lettuce❗Mushrooms❗Olives❗Onions❗Potatos❕
 ❕Prompt❕How many?❕Number❗1-99❕VolaTILE❕
 ❕Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗◁Array1.S▷❕Registry❕Auto❕
@@ -213,7 +212,7 @@
 
 
 
-❕Group❕🥖Other❕🥓Bacon packs ☆ ◁Array1.S▷❕Normal❕Other group❗How many packs of bacon❕
+❕Group❕🥖Other❕🥓Bacon packs❗◁Array1.S▷❕Normal❕Other group❗How many packs of bacon❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Bacon❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many packs of bacon?❕Number❗1-99❕VolaTILE❕
@@ -223,7 +222,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Bacon❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥓Bacon packs added, ◁Math1.S▷ 🥓Bacon packs in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🍞Bread loaves ☆ ◁Array1.S▷❕Normal❕Other group❗How many loaves of bread❕
+❕Group❕🥖Other❕🍞Bread loaves❗◁Array1.S▷❕Normal❕Other group❗How many loaves of bread❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Bread❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many loaves of bread?❕Number❗1-99❕VolaTILE❕
@@ -233,7 +232,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Bread❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍞Bread loaves added, ◁Math1.S▷ 🍞Bread loaves in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🧈Butter sticks ☆ ◁Array1.S▷❕Normal❕Other group❗How many sticks of butter❕
+❕Group❕🥖Other❕🧈Butter sticks❗◁Array1.S▷❕Normal❕Other group❗How many sticks of butter❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Butter❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many sticks of butter?❕Number❗1-99❕VolaTILE❕
@@ -243,7 +242,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Butter❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🧈Butter sticks added, ◁Math1.S▷ 🧈Butter sticks in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🧀Cheese blocks ☆ ◁Array1.S▷❕Normal❕Other group❗How many blocks of cheese❕
+❕Group❕🥖Other❕🧀Cheese blocks❗◁Array1.S▷❕Normal❕Other group❗How many blocks of cheese❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Cheese❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many blocks of cheese?❕Number❗1-99❕VolaTILE❕
@@ -253,7 +252,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Cheese❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🧀Cheese blocks added, ◁Math1.S▷ 🧀Cheese blocks in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🍗Chicken pounds ☆ ◁Array1.S▷❕Normal❕Other group❗How many pounds of chicken❕
+❕Group❕🥖Other❕🍗Chicken pounds❗◁Array1.S▷❕Normal❕Other group❗How many pounds of chicken❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Chicken❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many pounds of chicken?❕Number❗1-99❕VolaTILE❕
@@ -263,7 +262,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Chicken❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍗Chicken pounds added, ◁Math1.S▷ 🍗Chicken pounds in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🥚Egg cartons ☆ ◁Array1.S▷❕Normal❕Other group❗How many cartons of eggs❕
+❕Group❕🥖Other❕🥚Egg cartons❗◁Array1.S▷❕Normal❕Other group❗How many cartons of eggs❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Egg❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many cartons of eggs?❕Number❗1-99❕VolaTILE❕
@@ -273,7 +272,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Egg❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥚Egg cartons added, ◁Math1.S▷ 🥚Egg cartons in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🥨Pretzel bags ☆ ◁Array1.S▷❕Normal❕Other group❗How many bags of pretzels❕
+❕Group❕🥖Other❕🥨Pretzel bags❗◁Array1.S▷❕Normal❕Other group❗How many bags of pretzels❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Pretzel❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many bags of pretzels?❕Number❗1-99❕VolaTILE❕
@@ -283,7 +282,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Pretzel❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🥨Pretzel bags added, ◁Math1.S▷ 🥨Pretzel bags in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🍤Shrimp pounds ☆ ◁Array1.S▷❕Normal❕Other group❗How many pounds of shrimp❕
+❕Group❕🥖Other❕🍤Shrimp pounds❗◁Array1.S▷❕Normal❕Other group❗How many pounds of shrimp❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Shrimp❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many pounds of shrimp?❕Number❗1-99❕VolaTILE❕
@@ -293,7 +292,7 @@
 ❕Registry❕◁HiveUser▷\Software\Winploy\Tutorial❗Shrimp❗◁Math1.S▷❗Dword❕Create❕DX❕
 ❕TextHost❕ ◁Prompt1.S▷ 🍤Shrimp pounds added, ◁Math1.S▷ 🍤Shrimp pounds in total.❕Screen❕DX❕
 
-❕Group❕🥖Other❕🥩Steaks ☆ ◁Array1.S▷❕Normal❕Other group❗How many steaks❕
+❕Group❕🥖Other❕🥩Steaks❗◁Array1.S▷❕Normal❕Other group❗How many steaks❕
 ❕📜Routine❕◁HiveUser▷\Software\Winploy\Tutorial❗Steaks❕Registry❕Auto❕
 ❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕0❗◁Routine1.S▷❕
 ❕Prompt❕How many steaks?❕Number❗1-99❕VolaTILE❕

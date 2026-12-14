@@ -1,4 +1,4 @@
-:: <# Windows Deployment Image Customization Kit v 1233.2 github.com/joshuacline
+:: <# Windows Deployment Image Customization Kit v 1233.3 github.com/joshuacline
 :: Build, administrate and backup your Windows in a native WinPE recovery environment © Joshua Cline
 @ECHO OFF&&SETLOCAL ENABLEDELAYEDEXPANSION&&SET "ARGS=%*"
 FOR %%1 in (0 1 2 3 4 5 6 7 8 9) DO (CALL SET "ARG%%1=%%%%1%%")
@@ -260,6 +260,7 @@ ECHO.
 ECHO.# '📢' Adds announcement to item during execution // '📜' List viewer Reference item
 ECHO.# List items without a '📜' prefix are processed later during execution.
 ECHO.# Variable subvalues - ◁Variable1.?▷ - '.I' = Selected Index // '.S' = Selected String // '.1-9' = String Index / Also used for conditional execution
+ECHO.# No "double quotes" in 'Group' items or group contents will appear empty.
 ECHO.
 ECHO.
 ECHO.
@@ -394,7 +395,7 @@ ECHO.❕Group❕🪟Builder non-interactive items❕🪛Routine item❕Normal❕
 ECHO.
 ECHO.# Routine item - Routine1-9 are valid. 'Command' and 'Registry' are usable options.
 ECHO.
-ECHO.# For Routine 'Registry' items 'Auto', 'String', 'Integer', and 'Hex' are usable options in column 4.
+ECHO.# For Routine 'Registry' items 'Auto', 'Dword', 'Qword', 'String', 'Binary', 'Expand', 'Multi', 'Int32', 'Int64', 'Hex32', and 'Hex64' are usable options in column 4.
 ECHO.❕Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
 ECHO.
 ECHO.# For Routine 'Command' items, an asterisk can be used in column 4 as a tokens modifier eg '3*'.Optional column number match seperated by '❗'.
@@ -672,7 +673,7 @@ SET "@1=%@2%"&SET "@2=%@3%"&SET "@3=%@4%"&SET "@4=%@1%"&CALL:TIMER_POINT3&SET /A
 FOR %%a in (1 2 3 4 5 6 7 8 9 B T X) DO (SET "@T%%a="&SET "@X%%a="&SET "@B%%a="&SET "@%%a=")
 CLS&EXIT /B
 :SETS_LIST
-SET SETS_LIST=REFERENCE BOOTLOADER GUI_LAUNCH GUI_RESUME GUI_SCALE GUI_CONFONT GUI_CONFONTSIZE GUI_CONTYPE GUI_CONCONFIRM GUI_FONTSIZE GUI_LVFONTSIZE GUI_TXT_FORE GUI_TXT_BACK GUI_BTN_COLOR GUI_HLT_COLOR GUI_BG_COLOR GUI_PAG_COLOR PAD_BOX PAD_TYPE PAD_SIZE PAD_SEQ TXT_COLOR ACC_COLOR BTN_COLOR COMPRESS SAFE_EXCLUDE HOST_HIDE PE_WALLPAPER BOOT_TIMEOUT VHDX_SLOTX VHDX_SLOT0 VHDX_SLOT1 VHDX_SLOT2 VHDX_SLOT3 VHDX_SLOT4 VHDX_SLOT5 ADDFILE_0 ADDFILE_1 ADDFILE_2 ADDFILE_3 ADDFILE_4 ADDFILE_5 ADDFILE_6 ADDFILE_7 ADDFILE_8 ADDFILE_9 HOTKEY_1 SHORT_1 HOTKEY_2 SHORT_2 HOTKEY_3 SHORT_3 MENU_MODE MENU_LIST APPX_SKIP COMP_SKIP SVC_SKIP SXS_SKIP DEBUG
+SET SETS_LIST=REFERENCE BOOTLOADER GUI_LAUNCH GUI_RESUME GUI_SCALE GUI_CONFONT GUI_CONFONTSIZE GUI_CONTYPE GUI_CONCONFIRM GUI_FONTSIZE GUI_LVFONTSIZE GUI_LVWIDTH GUI_TXT_FORE GUI_TXT_BACK GUI_BTN_COLOR GUI_HLT_COLOR GUI_BG_COLOR GUI_PAG_COLOR PAD_BOX PAD_TYPE PAD_SIZE PAD_SEQ TXT_COLOR ACC_COLOR BTN_COLOR COMPRESS SAFE_EXCLUDE HOST_HIDE PE_WALLPAPER BOOT_TIMEOUT VHDX_SLOTX VHDX_SLOT0 VHDX_SLOT1 VHDX_SLOT2 VHDX_SLOT3 VHDX_SLOT4 VHDX_SLOT5 ADDFILE_0 ADDFILE_1 ADDFILE_2 ADDFILE_3 ADDFILE_4 ADDFILE_5 ADDFILE_6 ADDFILE_7 ADDFILE_8 ADDFILE_9 HOTKEY_1 SHORT_1 HOTKEY_2 SHORT_2 HOTKEY_3 SHORT_3 MENU_MODE MENU_LIST APPX_SKIP COMP_SKIP SVC_SKIP SXS_SKIP DEBUG
 EXIT /B
 :SETS_LOAD
 IF EXIST "winploy.ini" FOR /F "USEBACKQ TOKENS=1-1* DELIMS==" %%a in (winploy.ini) DO (IF NOT "%%a"=="   " SET "%%a=%%b")
@@ -1173,7 +1174,13 @@ IF /I "%%1"=="GROUP" IF "%$LIST_SCOPE%"=="SUBGROUP" IF NOT "%%2"=="%$ONLY2%" SET
 IF /I "%%1"=="GROUP" IF "%$LIST_SCOPE%"=="SUBGROUP" IF "%%2"=="%$ONLY2%" SET "$LIST_FILEX=1"&&IF /I NOT "%REFERENCE%"=="DISABLED" SET "$LIST_FILEZ=1"
 IF DEFINED $LIST_FILEZ IF NOT "%%1"=="" FOR /F "TOKENS=* DELIMS=📜" %%░ IN ("%%1") DO (IF NOT "%%1"=="%%░" SET "$VCLMX=%%░"&&CALL:LIST_FILEX_SKIP)
 IF DEFINED $LIST_FILEX SET "$LIST_FILEX="&&SET "$VCLM1=%%1"&&SET "$VCLM2=%%2"&&SET "$VCLM3=%%3"&&SET "$VCLM4=%%4"&&SET "$VCLM5=%%5"&&SET "$VCLM6=%%6"&&SET "$VCLM7=%%7"&&SET "$VCLM8=%%8"&&SET "$VCLM9=%%9"&&CALL:LIST_FILEX)
-IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=*" %%░ IN ("!$SUBGROUP_LAST!") DO (ECHO. %%░%CT%&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=50"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
+IF "%%B"=="" SET "$LISTP01=%%A"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR
+IF NOT "%%B"=="" SET "$LISTP01=%%A"&SET "$LISTP02=%%B"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
+IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR %%░ in (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNSX) ELSE (SET "$SPACEX=!$SPACEX! "))
+:CHARFNSX
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP02 ECHO. !$LISTP01!!$SPACEX!!$LISTP02!
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP01 IF NOT DEFINED $LISTP02 ECHO. !$LISTP01!
 IF NOT DEFINED $ITEM1 ECHO.&&ECHO.   Empty.&&ECHO.
 IF DEFINED $ITEMSBTM CALL:ITEMSBTM
 :LIST_FILE_SKIP
@@ -1199,7 +1206,13 @@ IF "%$LIST_SCOPE%"=="GROUP" IF DEFINED $VCLM2 FOR /F "TOKENS=*" %%░ IN ("!$VCL
 SET "$VCLM2_LAST=%%░")
 SET /A "$XNT+=1"
 IF "%$LIST_SCOPE%"=="GROUP" IF DEFINED $VCLM2 FOR /F "TOKENS=*" %%░ IN ("!$VCLM2!") DO (ECHO. %CT%^( %CB%%$XNT%%CT% ^) %%░%CT%)
-IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=*" %%░ IN ("!$SUBGROUP_LAST!") DO (ECHO. %%░%CT%&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=50"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
+IF "%%B"=="" SET "$LISTP01=%%A"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR
+IF NOT "%%B"=="" SET "$LISTP01=%%A"&SET "$LISTP02=%%B"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
+IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR %%░ in (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNS) ELSE (SET "$SPACEX=!$SPACEX! "))
+:CHARFNS
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP02 ECHO. !$LISTP01!!$SPACEX!!$LISTP02!
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP01 IF NOT DEFINED $LISTP02 ECHO. !$LISTP01!
 IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $VCLM3 FOR /F "TOKENS=*" %%░ IN ("!$VCLM3!") DO (SET "$SUBGROUP_LAST=%CT%( %CB%%$XNT%%CT% ) %%░%CT%")
 FOR %%░ IN (X) DO (
 IF NOT "%%1"=="" SET "$ITEM%$XNT%=%U00%%%1%U00%"
@@ -2057,21 +2070,6 @@ FOR /F "TOKENS=*" %%○ IN ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=%%○"
 FOR %%◌ in (1 2 3 4 5 6 7 8 9) DO (IF "%%○"=="%%◌" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM3$!") DO (SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.%%◌=%%%$QCLM4$%")))
 FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
 EXIT /B
-:STRING_ITEM
-IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
-IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
-SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
-IF /I "!$QCLM1$!"=="STRING" SET "$QCLM1$=!$QCLM1$!1"
-SET "$INT="&&SET "$PASS="&&FOR %%□ IN (STRING INTEGER SPLIT) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
-IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not STRING, INTEGER, or SPLIT.&&EXIT /B
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
-IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C'&&EXIT /B)
-IF /I "!$QCLM3$!"=="INTEGER" SET "$INT=/A "
-IF /I "!$QCLM3$!"=="SPLIT" SET "DELIMS=!$ROUT1$!"&&SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
-IF NOT "!$ROUT1$!"=="" SET %$INT%"!$QCLM1$!.1=!$ROUT1$!"&&IF NOT "!$ROUT2$!"=="" SET %$INT%"!$QCLM1$!.2=!$ROUT2$!"&&IF NOT "!$ROUT3$!"=="" SET %$INT%"!$QCLM1$!.3=!$ROUT3$!"&&IF NOT "!$ROUT4$!"=="" SET %$INT%"!$QCLM1$!.4=!$ROUT4$!"&&IF NOT "!$ROUT5$!"=="" SET %$INT%"!$QCLM1$!.5=!$ROUT5$!"&&IF NOT "!$ROUT6$!"=="" SET %$INT%"!$QCLM1$!.6=!$ROUT6$!"&&IF NOT "!$ROUT7$!"=="" SET %$INT%"!$QCLM1$!.7=!$ROUT7$!"&&IF NOT "!$ROUT8$!"=="" SET %$INT%"!$QCLM1$!.8=!$ROUT8$!"&&IF NOT "!$ROUT9$!"=="" SET %$INT%"!$QCLM1$!.9=!$ROUT9$!"
-FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="%%○" SET "!$QCLM1$!.I=%%○"&&SET %$INT%"!$QCLM1$!.S=!$ROUT%%○$!")
-FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
-SET "$INT="&&EXIT /B
 :EXPANDOFLEX
 IF DEFINED $NO_QUOTE SET "$NO_QUOTE="&&SET "$INPUT=!$INPUT:"=!"
 SET "!$OUTPUT!0=!$INPUT!"&&FOR /F "TOKENS=1-9 DELIMS=%DELIMS%" %%a in ("!$INPUT!") DO (SET "PART1=%%a"&&SET "PART2=%%b"&&SET "PART3=%%c"&&SET "PART4=%%d"&&SET "PART5=%%e"&&SET "PART6=%%f"&&SET "PART7=%%g"&&SET "PART8=%%h"&&SET "PART9=%%i")
@@ -2167,6 +2165,74 @@ SET "$MATCH_XNT="&&FOR %%□ IN (1 2 3 4 5 6 7 8 9) DO (IF DEFINED MATCH%%□ SE
 SET "ACTNX=!ACTN%$MATCH_XNT%!"&&SET "$ACTNX$=!$ACTN%$MATCH_XNT%$!"&&SET "MATCHX=!MATCH%$MATCH_XNT%!"&&SET "$MATCHX$=!$MATCH%$MATCH_XNT%$!"
 IF /I NOT "!ACTNX!"=="◁NULL▷" IF /I "!MATCHX!"=="◁ELSE▷" SET "!$QCLM1$!.I=%$MATCH_XNT%"&&SET "!$QCLM1$!.S=!$ACTNX$!"&&SET "!$QCLM1$!.%$MATCH_XNT%=!$ACTNX$!"
 EXIT /B
+:STRING_ITEM
+IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
+IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
+SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
+IF /I "!$QCLM1$!"=="STRING" SET "$QCLM1$=!$QCLM1$!1"
+SET "$PASS="&&FOR %%□ IN (STRING INT32 INT64 HEX32 HEX64 SPLIT) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not STRING, INT32, INT64, HEX32, HEX64, or SPLIT.&&EXIT /B
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
+IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C'&&EXIT /B)
+IF /I "!$QCLM3$!"=="SPLIT" SET "DELIMS=!$ROUT1$!"&&SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX&GOTO:STRING_STRING
+FOR %%□ IN (STRING INT32 INT64 HEX32 HEX64) DO (IF /I "!$QCLM3$!"=="%%□" GOTO:STRING_%%□)
+:STRING_INT32
+IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+GOTO:STRING_STRING
+:STRING_INT64
+IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+GOTO:STRING_STRING
+:STRING_HEX32
+IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+GOTO:STRING_STRING
+:STRING_HEX64
+IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+GOTO:STRING_STRING
+:STRING_STRING
+IF DEFINED $ROUT1$ SET "!$QCLM1$!.1=!$ROUT1$!"
+IF DEFINED $ROUT2$ SET "!$QCLM1$!.2=!$ROUT2$!"
+IF DEFINED $ROUT3$ SET "!$QCLM1$!.3=!$ROUT3$!"
+IF DEFINED $ROUT4$ SET "!$QCLM1$!.4=!$ROUT4$!"
+IF DEFINED $ROUT5$ SET "!$QCLM1$!.5=!$ROUT5$!"
+IF DEFINED $ROUT6$ SET "!$QCLM1$!.6=!$ROUT6$!"
+IF DEFINED $ROUT7$ SET "!$QCLM1$!.7=!$ROUT7$!"
+IF DEFINED $ROUT8$ SET "!$QCLM1$!.8=!$ROUT8$!"
+IF DEFINED $ROUT9$ SET "!$QCLM1$!.9=!$ROUT9$!"
+FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="%%○" SET "!$QCLM1$!.I=%%○"&&SET "!$QCLM1$!.S=!$ROUT%%○$!")
+FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
+EXIT /B
 :ROUTINE_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 CALL:IF_LIVE_EXT
@@ -2180,8 +2246,13 @@ IF /I "!$QCLM3$!"=="COMMAND" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %
 GOTO:ROUTINE_%$QCLM3$%
 EXIT /B
 :ROUTINE_REGISTRY
-SET "$INTG="&&SET "$ROUTX$="&&SET "$PASS="&&FOR %%□ IN (HEX AUTO INTEGER STRING) DO (IF /I "!$QCLM4$!"=="%%□" SET "$PASS=1")
-IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 4 is not AUTO, STRING, INTEGER, or HEX.&&EXIT /B
+SET "$INTG="&&SET "$ROUTX$="&&SET "$PASS="&&FOR %%□ IN (AUTO DWORD QWORD STRING BINARY EXPAND MULTI INT32 INT64 HEX32 HEX64) DO (IF /I "!$QCLM4$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 4 is not AUTO, DWORD, QWORD, STRING, BINARY, EXPAND, MULTI, INT32, INT64, HEX32, or HEX64.&&EXIT /B
+IF /I "!$QCLM4$!"=="DWORD" SET "$QCLM4$=INT32"
+IF /I "!$QCLM4$!"=="QWORD" SET "$QCLM4$=INT64"
+IF /I "!$QCLM4$!"=="EXPAND" SET "$QCLM4$=STRING"
+IF /I "!$QCLM4$!"=="BINARY" SET "$QCLM4$=STRING"
+IF /I "!$QCLM4$!"=="MULTI" SET "$QCLM4$=STRING"
 IF /I NOT "!ROUT2!"=="◁NULL▷" IF /I NOT "!ROUT2!"=="(Default)" SET "$ROUTX$=!$ROUT2$!"
 FOR /F "TOKENS=* SKIP=2" %%⠿ in ('reg.exe query "!$ROUT1$!" /v "!$ROUTX$!" 2^>NUL ^| FIND /V "	!$ROUTX$!	"') DO (IF NOT "%%⠿"=="" SET "XREGDATX=%%⠿")
 IF DEFINED XREGDATX SET "XREGTYPX=STRING"&&SET "XREGDATZ=%XREGDATX:    REG_SZ    =⠿%"
@@ -2191,14 +2262,20 @@ IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=BINARY"&&SET "XR
 IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=MULTI"&&SET "XREGDATZ=%XREGDATX:    REG_MULTI_SZ    =⠿%"
 IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=EXPAND"&&SET "XREGDATZ=%XREGDATX:    REG_EXPAND_SZ    =⠿%"
 IF DEFINED XREGDATZ FOR /F "TOKENS=2 DELIMS=⠿" %%⠿ in ("!XREGDATZ!") DO (SET "XREGDATZ=%%⠿")
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
 IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
 IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
 ::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="EXPAND" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
 ::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="EXPAND" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
 ::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="BINARY" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
@@ -2207,7 +2284,7 @@ IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="AUTO" SET "$
 IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="STRING" SET "$INTG="
 IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="INTEGER" SET "$INTG="
 IF DEFINED XREGDATZ FOR /F "TOKENS=*" %%⠿ in ("!XREGDATZ!") DO (SET %$INTG%"!$QCLM1$!.S=%%⠿"&&SET %$INTG%"!$QCLM1$!.1=%%⠿"&&SET /A "!$QCLM1$!.I=1")
-SET "XREGDATX="&&SET "XREGDATZ="&&SET "XREGTYPX="
+FOR %%⠭ IN (XREGDATX XREGDATZ XREGTYPX) DO (SET "%%⠭=")
 EXIT /B
 :INTEGER64
 SET "!$OUTPUT!="&FOR %%⠭ IN ($INPUT $OUTPUT $OUTTYPE $XBIT) DO (IF NOT DEFINED %%⠭ GOTO:INTEGER64_END)
@@ -4023,18 +4100,38 @@ $RoutineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
 
 #IF /I NOT "!ROUT2!"=="◁NULL▷" IF /I NOT "!ROUT2!"=="(Default)" SET "$ROUTX$=!$ROUT2$!"
 
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Hex") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);$RoutineX = "0x$RoutineX"}}
+if ($partXe -eq "Dword") {$partXe = 'INT32'}
+if ($partXe -eq "Qword") {$partXe = 'INT64'}
+if ($partXe -eq "Expand") {$partXe = 'STRING'}
+if ($partXe -eq "Binary") {$partXe = 'STRING'}
+if ($partXe -eq "Multi") {$partXe = 'STRING'}
+
+if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
+if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
 if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Auto") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
 if ($XREGTYPX -eq "Qword") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Integer") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Hex") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);$RoutineX = "0x$RoutineX"}}
+if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
+if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
+
+if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
+if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
 if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Auto") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
 if ($XREGTYPX -eq "Dword") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Integer") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Hex") {$OUTTYPE = "Hex"}}
+if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
+if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
+
+if ($XREGTYPX -eq "String") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
+if ($XREGTYPX -eq "String") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+
 if ($XREGTYPX -eq "String") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "String") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Integer") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
+if ($XREGTYPX -eq "String") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
+if ($XREGTYPX -eq "String") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Hex") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
@@ -4051,6 +4148,7 @@ if ($XREGTYPX -eq "Multi") {if ($partXe -eq "Integer") {$OUTTYPE = "String"}}
 if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}
 
 }}}
+
 
 if ($partXd -eq "Command") {
 if ($partXc) {$delims, $command, $columntar, $columnstr = $partXc -split "[❗]"}
@@ -4136,9 +4234,48 @@ $stringX1 = $line.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
 $Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"
-if ($partXd -eq "Integer") {if ($Part1g) {$Part1g = [int]($Part1g)};if ($Part2g) {$Part2g = [int]($Part2g)};if ($Part3g) {$Part3g = [int]($Part3g)};if ($Part4g) {$Part4g = [int]($Part4g)};if ($Part5g) {$Part5g = [int]($Part5g)};if ($Part6g) {$Part6g = [int]($Part6g)};if ($Part7g) {$Part7g = [int]($Part7g)};if ($Part8g) {$Part8g = [int]($Part8g)};if ($Part3g) {$Part3g = [int]($Part3g)}}
+$RoutineZ = "";$RoutineX = "";if ($partXd -eq "String") {$OUTTYPE = "String"};if ($partXd -eq "Int32") {$OUTTYPE = "Integer"};if ($partXd -eq "Int64") {$OUTTYPE = "Integer"};if ($partXd -eq "Hex32") {$OUTTYPE = "Hex"};if ($partXd -eq "Hex64") {$OUTTYPE = "Hex"}
+
+if ($partXd -eq "Int32") {if ($Part1g) {$RoutineZ1 = "1";$Part1g = [Convert]::ToUInt32("$Part1g", 16)};if ($Part2g) {$RoutineZ2 = "1";$Part2g = [Convert]::ToUInt32("$Part2g", 16)};if ($Part3g) {$RoutineZ3 = "1";$Part3g = [Convert]::ToUInt32("$Part3g", 16)};if ($Part4g) {$RoutineZ4 = "1";$Part4g = [Convert]::ToUInt32("$Part4g", 16)};if ($Part5g) {$RoutineZ5 = "1";$Part5g = [Convert]::ToUInt32("$Part5g", 16)};if ($Part6g) {$RoutineZ6 = "1";$Part6g = [Convert]::ToUInt32("$Part6g", 16)};if ($Part7g) {$RoutineZ7 = "1";$Part7g = [Convert]::ToUInt32("$Part7g", 16)};if ($Part8g) {$RoutineZ8 = "1";$Part8g = [Convert]::ToUInt32("$Part8g", 16)};if ($Part9g) {$RoutineZ9 = "1";$Part9g = [Convert]::ToUInt32("$Part9g", 16)}}
+
+
+if ($partXd -eq "Int64") {if ($Part1g) {$RoutineZ1 = "1";$Part1g = [Convert]::ToUInt64("$Part1g", 16)};if ($Part2g) {$RoutineZ2 = "1";$Part2g = [Convert]::ToUInt64("$Part2g", 16)};if ($Part3g) {$RoutineZ3 = "1";$Part3g = [Convert]::ToUInt64("$Part3g", 16)};if ($Part4g) {$RoutineZ4 = "1";$Part4g = [Convert]::ToUInt64("$Part4g", 16)};if ($Part5g) {$RoutineZ5 = "1";$Part5g = [Convert]::ToUInt64("$Part5g", 16)};if ($Part6g) {$RoutineZ6 = "1";$Part6g = [Convert]::ToUInt64("$Part6g", 16)};if ($Part7g) {$RoutineZ7 = "1";$Part7g = [Convert]::ToUInt64("$Part7g", 16)};if ($Part8g) {$RoutineZ8 = "1";$Part8g = [Convert]::ToUInt64("$Part8g", 16)};if ($Part9g) {$RoutineZ9 = "1";$Part9g = [Convert]::ToUInt64("$Part9g", 16)}}
+
+if ($OUTTYPE -eq "Integer") {
+if ($RoutineZ1) {if (-not ($Part1g)) {$Part1g = "0"}}
+if ($RoutineZ2) {if (-not ($Part2g)) {$Part2g = "0"}}
+if ($RoutineZ3) {if (-not ($Part3g)) {$Part3g = "0"}}
+if ($RoutineZ4) {if (-not ($Part4g)) {$Part4g = "0"}}
+if ($RoutineZ5) {if (-not ($Part5g)) {$Part5g = "0"}}
+if ($RoutineZ6) {if (-not ($Part6g)) {$Part6g = "0"}}
+if ($RoutineZ7) {if (-not ($Part7g)) {$Part7g = "0"}}
+if ($RoutineZ8) {if (-not ($Part8g)) {$Part8g = "0"}}
+if ($RoutineZ9) {if (-not ($Part9g)) {$Part9g = "0"}}}
+
+if ($OUTTYPE -eq "Hex") {if ($Part1g) {$Part1g = [Convert]::ToString("$Part1g", 16)};if ($Part2g) {$Part2g = [Convert]::ToString("$Part2g", 16)};if ($Part3g) {$Part3g = [Convert]::ToString("$Part3g", 16)};if ($Part4g) {$Part4g = [Convert]::ToString("$Part4g", 16)};if ($Part5g) {$Part5g = [Convert]::ToString("$Part5g", 16)};if ($Part6g) {$Part6g = [Convert]::ToString("$Part6g", 16)};if ($Part7g) {$Part7g = [Convert]::ToString("$Part7g", 16)};if ($Part8g) {$Part8g = [Convert]::ToString("$Part8g", 16)};if ($Part9g) {$Part9g = [Convert]::ToString("$Part9g", 16)}
+if ($Part1g) {if ($partXd -eq "Hex32") {if ($Part1g.Length -ne 8) {if ($Part1g.Length -eq 0) {$Part1g = "00000000$Part1g"};if ($Part1g.Length -eq 1) {$Part1g = "0000000$Part1g"};if ($Part1g.Length -eq 2) {$Part1g = "000000$Part1g"};if ($Part1g.Length -eq 3) {$Part1g = "00000$Part1g"};if ($Part1g.Length -eq 4) {$Part1g = "0000$Part1g"};if ($Part1g.Length -eq 5) {$Part1g = "000$Part1g"};if ($Part1g.Length -eq 6) {$Part1g = "00$Part1g"};if ($Part1g.Length -eq 7) {$Part1g = "0$Part1g"}};$Part1g = "0x$Part1g"}
+if ($partXd -eq "Hex64") {if ($Part1g.Length -ne 16) {if ($Part1g.Length -eq 0) {$Part1g = "0000000000000000$Part1g"};if ($Part1g.Length -eq 1) {$Part1g = "000000000000000$Part1g"};if ($Part1g.Length -eq 2) {$Part1g = "00000000000000$Part1g"};if ($Part1g.Length -eq 3) {$Part1g = "0000000000000$Part1g"};if ($Part1g.Length -eq 4) {$Part1g = "000000000000$Part1g"};if ($Part1g.Length -eq 5) {$Part1g = "00000000000$Part1g"};if ($Part1g.Length -eq 6) {$Part1g = "0000000000$Part1g"};if ($Part1g.Length -eq 7) {$Part1g = "000000000$Part1g"};if ($Part1g.Length -eq 8) {$Part1g = "00000000$Part1g"};if ($Part1g.Length -eq 9) {$Part1g = "0000000$Part1g"};if ($Part1g.Length -eq 10) {$Part1g = "000000$Part1g"};if ($Part1g.Length -eq 11) {$Part1g = "00000$Part1g"};if ($Part1g.Length -eq 12) {$Part1g = "0000$Part1g"};if ($Part1g.Length -eq 13) {$Part1g = "000$Part1g"};if ($Part1g.Length -eq 14) {$Part1g = "00$Part1g"};if ($Part1g.Length -eq 15) {$Part1g = "0$Part1g"}};$Part1g = "0x$Part1g"}}
+if ($Part2g) {if ($partXd -eq "Hex32") {if ($Part2g.Length -ne 8) {if ($Part2g.Length -eq 0) {$Part2g = "00000000$Part2g"};if ($Part2g.Length -eq 1) {$Part2g = "0000000$Part2g"};if ($Part2g.Length -eq 2) {$Part2g = "000000$Part2g"};if ($Part2g.Length -eq 3) {$Part2g = "00000$Part2g"};if ($Part2g.Length -eq 4) {$Part2g = "0000$Part2g"};if ($Part2g.Length -eq 5) {$Part2g = "000$Part2g"};if ($Part2g.Length -eq 6) {$Part2g = "00$Part2g"};if ($Part2g.Length -eq 7) {$Part2g = "0$Part2g"}};$Part2g = "0x$Part2g"}
+if ($partXd -eq "Hex64") {if ($Part2g.Length -ne 16) {if ($Part2g.Length -eq 0) {$Part2g = "0000000000000000$Part2g"};if ($Part2g.Length -eq 1) {$Part2g = "000000000000000$Part2g"};if ($Part2g.Length -eq 2) {$Part2g = "00000000000000$Part2g"};if ($Part2g.Length -eq 3) {$Part2g = "0000000000000$Part2g"};if ($Part2g.Length -eq 4) {$Part2g = "000000000000$Part2g"};if ($Part2g.Length -eq 5) {$Part2g = "00000000000$Part2g"};if ($Part2g.Length -eq 6) {$Part2g = "0000000000$Part2g"};if ($Part2g.Length -eq 7) {$Part2g = "000000000$Part2g"};if ($Part2g.Length -eq 8) {$Part2g = "00000000$Part2g"};if ($Part2g.Length -eq 9) {$Part2g = "0000000$Part2g"};if ($Part2g.Length -eq 10) {$Part2g = "000000$Part2g"};if ($Part2g.Length -eq 11) {$Part2g = "00000$Part2g"};if ($Part2g.Length -eq 12) {$Part2g = "0000$Part2g"};if ($Part2g.Length -eq 13) {$Part2g = "000$Part2g"};if ($Part2g.Length -eq 14) {$Part2g = "00$Part2g"};if ($Part2g.Length -eq 15) {$Part2g = "0$Part2g"}};$Part2g = "0x$Part2g"}}
+if ($Part3g) {if ($partXd -eq "Hex32") {if ($Part3g.Length -ne 8) {if ($Part3g.Length -eq 0) {$Part3g = "00000000$Part3g"};if ($Part3g.Length -eq 1) {$Part3g = "0000000$Part3g"};if ($Part3g.Length -eq 2) {$Part3g = "000000$Part3g"};if ($Part3g.Length -eq 3) {$Part3g = "00000$Part3g"};if ($Part3g.Length -eq 4) {$Part3g = "0000$Part3g"};if ($Part3g.Length -eq 5) {$Part3g = "000$Part3g"};if ($Part3g.Length -eq 6) {$Part3g = "00$Part3g"};if ($Part3g.Length -eq 7) {$Part3g = "0$Part3g"}};$Part3g = "0x$Part3g"}
+if ($partXd -eq "Hex64") {if ($Part3g.Length -ne 16) {if ($Part3g.Length -eq 0) {$Part3g = "0000000000000000$Part3g"};if ($Part3g.Length -eq 1) {$Part3g = "000000000000000$Part3g"};if ($Part3g.Length -eq 2) {$Part3g = "00000000000000$Part3g"};if ($Part3g.Length -eq 3) {$Part3g = "0000000000000$Part3g"};if ($Part3g.Length -eq 4) {$Part3g = "000000000000$Part3g"};if ($Part3g.Length -eq 5) {$Part3g = "00000000000$Part3g"};if ($Part3g.Length -eq 6) {$Part3g = "0000000000$Part3g"};if ($Part3g.Length -eq 7) {$Part3g = "000000000$Part3g"};if ($Part3g.Length -eq 8) {$Part3g = "00000000$Part3g"};if ($Part3g.Length -eq 9) {$Part3g = "0000000$Part3g"};if ($Part3g.Length -eq 10) {$Part3g = "000000$Part3g"};if ($Part3g.Length -eq 11) {$Part3g = "00000$Part3g"};if ($Part3g.Length -eq 12) {$Part3g = "0000$Part3g"};if ($Part3g.Length -eq 13) {$Part3g = "000$Part3g"};if ($Part3g.Length -eq 14) {$Part3g = "00$Part3g"};if ($Part3g.Length -eq 15) {$Part3g = "0$Part3g"}};$Part3g = "0x$Part3g"}}
+if ($Part4g) {if ($partXd -eq "Hex32") {if ($Part4g.Length -ne 8) {if ($Part4g.Length -eq 0) {$Part4g = "00000000$Part4g"};if ($Part4g.Length -eq 1) {$Part4g = "0000000$Part4g"};if ($Part4g.Length -eq 2) {$Part4g = "000000$Part4g"};if ($Part4g.Length -eq 3) {$Part4g = "00000$Part4g"};if ($Part4g.Length -eq 4) {$Part4g = "0000$Part4g"};if ($Part4g.Length -eq 5) {$Part4g = "000$Part4g"};if ($Part4g.Length -eq 6) {$Part4g = "00$Part4g"};if ($Part4g.Length -eq 7) {$Part4g = "0$Part4g"}};$Part4g = "0x$Part4g"}
+if ($partXd -eq "Hex64") {if ($Part4g.Length -ne 16) {if ($Part4g.Length -eq 0) {$Part4g = "0000000000000000$Part4g"};if ($Part4g.Length -eq 1) {$Part4g = "000000000000000$Part4g"};if ($Part4g.Length -eq 2) {$Part4g = "00000000000000$Part4g"};if ($Part4g.Length -eq 3) {$Part4g = "0000000000000$Part4g"};if ($Part4g.Length -eq 4) {$Part4g = "000000000000$Part4g"};if ($Part4g.Length -eq 5) {$Part4g = "00000000000$Part4g"};if ($Part4g.Length -eq 6) {$Part4g = "0000000000$Part4g"};if ($Part4g.Length -eq 7) {$Part4g = "000000000$Part4g"};if ($Part4g.Length -eq 8) {$Part4g = "00000000$Part4g"};if ($Part4g.Length -eq 9) {$Part4g = "0000000$Part4g"};if ($Part4g.Length -eq 10) {$Part4g = "000000$Part4g"};if ($Part4g.Length -eq 11) {$Part4g = "00000$Part4g"};if ($Part4g.Length -eq 12) {$Part4g = "0000$Part4g"};if ($Part4g.Length -eq 13) {$Part4g = "000$Part4g"};if ($Part4g.Length -eq 14) {$Part4g = "00$Part4g"};if ($Part4g.Length -eq 15) {$Part4g = "0$Part4g"}};$Part4g = "0x$Part4g"}}
+if ($Part5g) {if ($partXd -eq "Hex32") {if ($Part5g.Length -ne 8) {if ($Part5g.Length -eq 0) {$Part5g = "00000000$Part5g"};if ($Part5g.Length -eq 1) {$Part5g = "0000000$Part5g"};if ($Part5g.Length -eq 2) {$Part5g = "000000$Part5g"};if ($Part5g.Length -eq 3) {$Part5g = "00000$Part5g"};if ($Part5g.Length -eq 4) {$Part5g = "0000$Part5g"};if ($Part5g.Length -eq 5) {$Part5g = "000$Part5g"};if ($Part5g.Length -eq 6) {$Part5g = "00$Part5g"};if ($Part5g.Length -eq 7) {$Part5g = "0$Part5g"}};$Part5g = "0x$Part5g"}
+if ($partXd -eq "Hex64") {if ($Part5g.Length -ne 16) {if ($Part5g.Length -eq 0) {$Part5g = "0000000000000000$Part5g"};if ($Part5g.Length -eq 1) {$Part5g = "000000000000000$Part5g"};if ($Part5g.Length -eq 2) {$Part5g = "00000000000000$Part5g"};if ($Part5g.Length -eq 3) {$Part5g = "0000000000000$Part5g"};if ($Part5g.Length -eq 4) {$Part5g = "000000000000$Part5g"};if ($Part5g.Length -eq 5) {$Part5g = "00000000000$Part5g"};if ($Part5g.Length -eq 6) {$Part5g = "0000000000$Part5g"};if ($Part5g.Length -eq 7) {$Part5g = "000000000$Part5g"};if ($Part5g.Length -eq 8) {$Part5g = "00000000$Part5g"};if ($Part5g.Length -eq 9) {$Part5g = "0000000$Part5g"};if ($Part5g.Length -eq 10) {$Part5g = "000000$Part5g"};if ($Part5g.Length -eq 11) {$Part5g = "00000$Part5g"};if ($Part5g.Length -eq 12) {$Part5g = "0000$Part5g"};if ($Part5g.Length -eq 13) {$Part5g = "000$Part5g"};if ($Part5g.Length -eq 14) {$Part5g = "00$Part5g"};if ($Part5g.Length -eq 15) {$Part5g = "0$Part5g"}};$Part5g = "0x$Part5g"}}
+if ($Part6g) {if ($partXd -eq "Hex32") {if ($Part6g.Length -ne 8) {if ($Part6g.Length -eq 0) {$Part6g = "00000000$Part6g"};if ($Part6g.Length -eq 1) {$Part6g = "0000000$Part6g"};if ($Part6g.Length -eq 2) {$Part6g = "000000$Part6g"};if ($Part6g.Length -eq 3) {$Part6g = "00000$Part6g"};if ($Part6g.Length -eq 4) {$Part6g = "0000$Part6g"};if ($Part6g.Length -eq 5) {$Part6g = "000$Part6g"};if ($Part6g.Length -eq 6) {$Part6g = "00$Part6g"};if ($Part6g.Length -eq 7) {$Part6g = "0$Part6g"}};$Part6g = "0x$Part6g"}
+if ($partXd -eq "Hex64") {if ($Part6g.Length -ne 16) {if ($Part6g.Length -eq 0) {$Part6g = "0000000000000000$Part6g"};if ($Part6g.Length -eq 1) {$Part6g = "000000000000000$Part6g"};if ($Part6g.Length -eq 2) {$Part6g = "00000000000000$Part6g"};if ($Part6g.Length -eq 3) {$Part6g = "0000000000000$Part6g"};if ($Part6g.Length -eq 4) {$Part6g = "000000000000$Part6g"};if ($Part6g.Length -eq 5) {$Part6g = "00000000000$Part6g"};if ($Part6g.Length -eq 6) {$Part6g = "0000000000$Part6g"};if ($Part6g.Length -eq 7) {$Part6g = "000000000$Part6g"};if ($Part6g.Length -eq 8) {$Part6g = "00000000$Part6g"};if ($Part6g.Length -eq 9) {$Part6g = "0000000$Part6g"};if ($Part6g.Length -eq 10) {$Part6g = "000000$Part6g"};if ($Part6g.Length -eq 11) {$Part6g = "00000$Part6g"};if ($Part6g.Length -eq 12) {$Part6g = "0000$Part6g"};if ($Part6g.Length -eq 13) {$Part6g = "000$Part6g"};if ($Part6g.Length -eq 14) {$Part6g = "00$Part6g"};if ($Part6g.Length -eq 15) {$Part6g = "0$Part6g"}};$Part6g = "0x$Part6g"}}
+if ($Part7g) {if ($partXd -eq "Hex32") {if ($Part7g.Length -ne 8) {if ($Part7g.Length -eq 0) {$Part7g = "00000000$Part7g"};if ($Part7g.Length -eq 1) {$Part7g = "0000000$Part7g"};if ($Part7g.Length -eq 2) {$Part7g = "000000$Part7g"};if ($Part7g.Length -eq 3) {$Part7g = "00000$Part7g"};if ($Part7g.Length -eq 4) {$Part7g = "0000$Part7g"};if ($Part7g.Length -eq 5) {$Part7g = "000$Part7g"};if ($Part7g.Length -eq 6) {$Part7g = "00$Part7g"};if ($Part7g.Length -eq 7) {$Part7g = "0$Part7g"}};$Part7g = "0x$Part7g"}
+if ($partXd -eq "Hex64") {if ($Part7g.Length -ne 16) {if ($Part7g.Length -eq 0) {$Part7g = "0000000000000000$Part7g"};if ($Part7g.Length -eq 1) {$Part7g = "000000000000000$Part7g"};if ($Part7g.Length -eq 2) {$Part7g = "00000000000000$Part7g"};if ($Part7g.Length -eq 3) {$Part7g = "0000000000000$Part7g"};if ($Part7g.Length -eq 4) {$Part7g = "000000000000$Part7g"};if ($Part7g.Length -eq 5) {$Part7g = "00000000000$Part7g"};if ($Part7g.Length -eq 6) {$Part7g = "0000000000$Part7g"};if ($Part7g.Length -eq 7) {$Part7g = "000000000$Part7g"};if ($Part7g.Length -eq 8) {$Part7g = "00000000$Part7g"};if ($Part7g.Length -eq 9) {$Part7g = "0000000$Part7g"};if ($Part7g.Length -eq 10) {$Part7g = "000000$Part7g"};if ($Part7g.Length -eq 11) {$Part7g = "00000$Part7g"};if ($Part7g.Length -eq 12) {$Part7g = "0000$Part7g"};if ($Part7g.Length -eq 13) {$Part7g = "000$Part7g"};if ($Part7g.Length -eq 14) {$Part7g = "00$Part7g"};if ($Part7g.Length -eq 15) {$Part7g = "0$Part7g"}};$Part7g = "0x$Part7g"}}
+if ($Part8g) {if ($partXd -eq "Hex32") {if ($Part8g.Length -ne 8) {if ($Part8g.Length -eq 0) {$Part8g = "00000000$Part8g"};if ($Part8g.Length -eq 1) {$Part8g = "0000000$Part8g"};if ($Part8g.Length -eq 2) {$Part8g = "000000$Part8g"};if ($Part8g.Length -eq 3) {$Part8g = "00000$Part8g"};if ($Part8g.Length -eq 4) {$Part8g = "0000$Part8g"};if ($Part8g.Length -eq 5) {$Part8g = "000$Part8g"};if ($Part8g.Length -eq 6) {$Part8g = "00$Part8g"};if ($Part8g.Length -eq 7) {$Part8g = "0$Part8g"}};$Part8g = "0x$Part8g"}
+if ($partXd -eq "Hex64") {if ($Part8g.Length -ne 16) {if ($Part8g.Length -eq 0) {$Part8g = "0000000000000000$Part8g"};if ($Part8g.Length -eq 1) {$Part8g = "000000000000000$Part8g"};if ($Part8g.Length -eq 2) {$Part8g = "00000000000000$Part8g"};if ($Part8g.Length -eq 3) {$Part8g = "0000000000000$Part8g"};if ($Part8g.Length -eq 4) {$Part8g = "000000000000$Part8g"};if ($Part8g.Length -eq 5) {$Part8g = "00000000000$Part8g"};if ($Part8g.Length -eq 6) {$Part8g = "0000000000$Part8g"};if ($Part8g.Length -eq 7) {$Part8g = "000000000$Part8g"};if ($Part8g.Length -eq 8) {$Part8g = "00000000$Part8g"};if ($Part8g.Length -eq 9) {$Part8g = "0000000$Part8g"};if ($Part8g.Length -eq 10) {$Part8g = "000000$Part8g"};if ($Part8g.Length -eq 11) {$Part8g = "00000$Part8g"};if ($Part8g.Length -eq 12) {$Part8g = "0000$Part8g"};if ($Part8g.Length -eq 13) {$Part8g = "000$Part8g"};if ($Part8g.Length -eq 14) {$Part8g = "00$Part8g"};if ($Part8g.Length -eq 15) {$Part8g = "0$Part8g"}};$Part8g = "0x$Part8g"}}
+if ($Part9g) {if ($partXd -eq "Hex32") {if ($Part9g.Length -ne 8) {if ($Part9g.Length -eq 0) {$Part9g = "00000000$Part9g"};if ($Part9g.Length -eq 1) {$Part9g = "0000000$Part9g"};if ($Part9g.Length -eq 2) {$Part9g = "000000$Part9g"};if ($Part9g.Length -eq 3) {$Part9g = "00000$Part9g"};if ($Part9g.Length -eq 4) {$Part9g = "0000$Part9g"};if ($Part9g.Length -eq 5) {$Part9g = "000$Part9g"};if ($Part9g.Length -eq 6) {$Part9g = "00$Part9g"};if ($Part9g.Length -eq 7) {$Part9g = "0$Part9g"}};$Part9g = "0x$Part9g"}
+if ($partXd -eq "Hex64") {if ($Part9g.Length -ne 16) {if ($Part9g.Length -eq 0) {$Part9g = "0000000000000000$Part9g"};if ($Part9g.Length -eq 1) {$Part9g = "000000000000000$Part9g"};if ($Part9g.Length -eq 2) {$Part9g = "00000000000000$Part9g"};if ($Part9g.Length -eq 3) {$Part9g = "0000000000000$Part9g"};if ($Part9g.Length -eq 4) {$Part9g = "000000000000$Part9g"};if ($Part9g.Length -eq 5) {$Part9g = "00000000000$Part9g"};if ($Part9g.Length -eq 6) {$Part9g = "0000000000$Part9g"};if ($Part9g.Length -eq 7) {$Part9g = "000000000$Part9g"};if ($Part9g.Length -eq 8) {$Part9g = "00000000$Part9g"};if ($Part9g.Length -eq 9) {$Part9g = "0000000$Part9g"};if ($Part9g.Length -eq 10) {$Part9g = "000000$Part9g"};if ($Part9g.Length -eq 11) {$Part9g = "00000$Part9g"};if ($Part9g.Length -eq 12) {$Part9g = "0000$Part9g"};if ($Part9g.Length -eq 13) {$Part9g = "000$Part9g"};if ($Part9g.Length -eq 14) {$Part9g = "00$Part9g"};if ($Part9g.Length -eq 15) {$Part9g = "0$Part9g"}};$Part9g = "0x$Part9g"}}
+}
+
 if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}
 }}
+
 if ($RoutineX) {
 if ($ListItemX -eq "1") {$global:String1 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
 if ($ListItemX -eq "2") {$global:String2 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
@@ -4645,7 +4782,8 @@ $ListViewBox.HideSelection = $true
 if ($GUI_LVFONTSIZE -eq 'Default') {$fontX = [int]($GUI_SCALE / $DpiCur * 21 * $ScaleRef);$fontX = [Math]::Floor($fontX);}
 if ($GUI_LVFONTSIZE -ne 'Default') {$fontX = [int]($GUI_SCALE / $DpiCur * $GUI_LVFONTSIZE * $ScaleRef);$fontX = [Math]::Floor($fontX)}
 $ListViewBox.Font = New-Object System.Drawing.Font("", $fontX,[System.Drawing.FontStyle]::Regular)
-if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
+#if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
+#if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
 $ListViewBox.BackColor = [System.Drawing.Color]::FromArgb("0X$GUI_TXT_BACK")
 $ListViewBox.ForeColor = [System.Drawing.Color]::FromArgb("0X$GUI_TXT_FORE")
 $ListViewBox.Visible = $true
@@ -5725,8 +5863,10 @@ if ($SubGroupLast) {$SubGroupLastOG = $SubGroupLast
 $stringX1 = $SubGroupLast.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $stringX3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-$item1 = New-Object System.Windows.Forms.ListViewItem("$stringX3")
-$item1.SubItems.Add("$SubGroupLastOG")
+$global:GroupLast1, $global:GroupLast2, $global:GroupLast3 = $partXc -split "[❗]";
+$global:SubGroupLast1, $global:SubGroupLast2, $global:SubGroupLast3 = $stringX3 -split "[❗]";
+$item1 = New-Object System.Windows.Forms.ListViewItem("$SubGroupLast1")
+$item1.SubItems.Add("$SubGroupLast2");$item1.SubItems.Add("$SubGroupLastOG");
 if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.ToolTipText = "$ToolTip2"}
 [void]$ListView1_PageLBWiz.Items.Add($item1)
 }
@@ -5740,8 +5880,10 @@ if ($SubGroupLast) {$SubGroupLastOG = $SubGroupLast
 $stringX1 = $SubGroupLast.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $stringX3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-$item1 = New-Object System.Windows.Forms.ListViewItem("$stringX3")
-$item1.SubItems.Add("$SubGroupLastOG")
+$global:GroupLast1, $global:GroupLast2, $global:GroupLast3 = $partXc -split "[❗]";
+$global:SubGroupLast1, $global:SubGroupLast2, $global:SubGroupLast3 = $stringX3 -split "[❗]";
+$item1 = New-Object System.Windows.Forms.ListViewItem("$SubGroupLast1")
+$item1.SubItems.Add("$SubGroupLast2");$item1.SubItems.Add("$SubGroupLastOG");
 if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.ToolTipText = "$ToolTip2"}
 [void]$ListView1_PageLBWiz.Items.Add($item1)}
 $global:Array1 = "";$global:Array2 = "";$global:Array3 = "";$global:Array4 = "";$global:Array5 = "";$global:Array6 = "";$global:Array7 = "";$global:Array8 = "";$global:Array9 = "";
@@ -5756,7 +5898,7 @@ if ($ListMode -eq 'Execute') {Add-Content -Path "$ListFolder\`$LIST" -Value "MEN
 ForEach ($checkedItem in $ListView1_PageLBWiz.CheckedItems) {$ListWrite = 0
 $Label1_PageLBWiz.Text = "";$Label2_PageLBWiz.Text = "Generating List...";Start-Sleep -Milliseconds 250
 if ($partXb) {$GrpViewChk1, $GrpViewChk2 = $partXb -split "[📜]";if (-not ("$GrpViewChk1$GrpViewChk2" -eq "$partXb")) {if ($REFERENCE -ne 'DISABLED') {Group-View}}}
-$ListViewChecked = $checkedItem.SubItems[1].Text;$ListViewCheckedExpand = $checkedItem.SubItems[0].Text
+$ListViewChecked = $checkedItem.SubItems[2].Text;$ListViewCheckedExpand = $checkedItem.SubItems[0].Text
 Get-Content "$ListFolder\$BaseFile" -Encoding UTF8 | ForEach-Object {
 $partXa, $partXb, $partXc, $partXd, $partXe, $partXf, $partXg, $partXh, $partXi, $partXj, $partXk, $partXl, $partXm, $partXn = $_ -split "[❕]";if ($partXb) {$partXb = $partXb.Replace("📜", "")}
 
@@ -5860,6 +6002,7 @@ $global:GUI_FONTSIZE = $Settings.GUI_FONTSIZE
 $global:GUI_CONCONFIRM = $Settings.GUI_CONCONFIRM
 $global:GUI_CONFONTSIZE = $Settings.GUI_CONFONTSIZE
 $global:GUI_LVFONTSIZE = $Settings.GUI_LVFONTSIZE
+$global:GUI_LVWIDTH = $Settings.GUI_LVWIDTH
 $global:GUI_HLT_COLOR = $Settings.GUI_HLT_COLOR
 $global:GUI_BTN_COLOR = $Settings.GUI_BTN_COLOR
 $global:GUI_BG_COLOR = $Settings.GUI_BG_COLOR
@@ -6010,6 +6153,7 @@ if ($GUI_LVFONTSIZE) {$null} else {$global:GUI_LVFONTSIZE = 'Default'}
 if ($GUI_CONFONTSIZE) {$null} else {$global:GUI_CONFONTSIZE = 'Default'}
 if ($GUI_CONFONTSIZE -eq 'Default') {$global:CFSIZE0 = 28} else {$global:CFSIZE0 = $GUI_CONFONTSIZE}
 if ($GUI_SCALE -lt 0.5) {$global:GUI_SCALE = 1.00};if ($GUI_SCALE -gt 1.5) {$global:GUI_SCALE = 1.00}
+if (5 -gt $GUI_LVWIDTH) {$global:GUI_LVWIDTH = 50};if (95 -lt $GUI_LVWIDTH) {$global:GUI_LVWIDTH = 50}
 $SplashSize = [int](500 * $ScaleRef * $GUI_SCALE);$SplashSize = [Math]::Floor($SplashSize);$SplashScreen = SplashScreen
 #$ScaleFont = $CFSIZE0 * $ScaleRef * $GUI_SCALE
 $ScaleFont = $GUI_SCALE / $DpiCur * $CFSIZE0 * $ScaleRef
@@ -6246,7 +6390,9 @@ $Page = 'PageLBWiz';$Label1_PageLBWiz = NewLabel -X '0' -Y '5' -W '1000' -H '60'
 
 $Label2_PageLBWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Text "" -TextAlign 'X'
 $Button1_PageLBWiz = NewButton -X '180' -Y '585' -W '300' -H '60' -Text '◀ Back' -Hover_Text 'Back' -Add_Click {
-if ($LBWiz_Stage -eq '1') {$global:LBWiz_Stage = $null;$global:marked = $null;Button_PageLB}
+if ($LBWiz_Stage -eq '1') {$global:LBWiz_Stage = $null;$global:marked = $null;Button_PageLB
+$ListViewLBWidthTest = $ListView1_PageLBWiz.Columns[0].Width;$ListViewGetWidthX = [int]($ListViewLBWidthTest / $ScaleRef / $GUI_SCALE / 940 * 100);
+if (-not ($ListViewGetWidthX -eq "$GUI_LVWIDTH")) {$global:GUI_LVWIDTH = $ListViewGetWidthX;ForEach ($i in @("","GUI_LVWIDTH=$GUI_LVWIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
 if ($LBWiz_Stage -eq '2') {
 if ($LBWiz_Type -eq 'MENU-SCRIPT') {if ($REFERENCE -ne 'LIVE') {if ($REFERENCE -ne "Disabled") {$Label1_PageLBWiz.Text = "";$Label2_PageLBWiz.Text = "Unmounting Reference Image...";VDISK_DETACH}}}
 if ($ListMode -eq 'Builder') {LBWiz_Stage1}
@@ -6269,13 +6415,15 @@ if ($LBWiz_Stage -eq '3') {if ($ListView1_PageLBWiz.CheckedItems) {$global:marke
 if ($LBWiz_Stage -eq '2') {if ($ListView1_PageLBWiz.SelectedItems) {$global:marked = $null;LBWiz_Stage3GRP} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
 if ($LBWiz_Stage -eq '1') {if ($ListView1_PageLBWiz.SelectedItems) {$global:marked = $null;LBWiz_Stage2} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
 
-$ListView1_PageLBWiz = NewListView -X '25' -Y '135' -W '950' -H '425';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ * 4);[void]$ListView1_PageLBWiz.Columns.Add("X", $WSIZX)
+$ListView1_PageLBWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $GUI_LVWIDTH);$WSIZXX = [int]($WSIZ * 4);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZX);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZXX)
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FORM◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 $Page = 'PageLEWiz';$Label1_PageLEWiz = NewLabel -X '0' -Y '5' -W '1000' -H '60' -Bold 'True' -TextSize '36' -Text "📜 List Execute" -TextAlign 'X'
 $Label2_PageLEWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Text "" -TextAlign 'X'
 
 $Button1_PageLEWiz = NewButton -X '180' -Y '585' -W '300' -H '60' -Text '◀ Back' -Hover_Text 'Back' -Add_Click {
-if ($LEWiz_Stage -eq '1') {$global:LEWiz_Stage = $null;$global:marked = $null;Button_PageLB}
+if ($LEWiz_Stage -eq '1') {$global:LEWiz_Stage = $null;$global:marked = $null;Button_PageLB
+$ListViewLEWidthTest = $ListView1_PageLBWiz.Columns[0].Width;$ListViewGetWidthX = [int]($ListViewLEWidthTest / $ScaleRef / $GUI_SCALE / 940 * 100);
+if (-not ($ListViewGetWidthX -eq "$GUI_LVWIDTH")) {$global:GUI_LVWIDTH = $ListViewGetWidthX;ForEach ($i in @("","GUI_LVWIDTH=$GUI_LVWIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
 if ($LEWiz_Stage -eq '2') {LEWiz_Stage1}
 if ($LEWiz_Stage -eq '3') {$global:marked = $ListViewSelectS2;LEWiz_Stage2}
 if ($LEWiz_Stage -eq '4') {$global:marked = $ListViewSelectS3;LEWiz_Stage3}
@@ -6283,7 +6431,8 @@ if ($LEWiz_Stage -eq '4') {$global:marked = $ListViewSelectS3;LEWiz_Stage3}
 $Button2_PageLEWiz = NewButton -X '520' -Y '585' -W '300' -H '60' -Text 'Next ▶' -Hover_Text 'Next' -Add_Click {
 if ($LEWiz_Stage -eq '2') {if ($ListView1_PageLEWiz.SelectedItems) {$global:marked = $null;LEWiz_Stage3} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}
 if ($LEWiz_Stage -eq '1') {if ($ListView1_PageLEWiz.SelectedItems) {$global:marked = $null;LEWiz_Stage2} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
-$ListView1_PageLEWiz = NewListView -X '25' -Y '135' -W '950' -H '425';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ * 4);[void]$ListView1_PageLEWiz.Columns.Add("X", $WSIZX)
+$ListView1_PageLEWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $GUI_LVWIDTH);$WSIZXXX = [int]($WSIZ * 4 + $WSIZX);[void]$ListView1_PageLEWiz.Columns.Add(" ", $WSIZXXX);
+
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FORM◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 $Page = 'PagePBWiz';$Label1_PagePBWiz = NewLabel -X '0' -Y '5' -W '1000' -H '60' -Bold 'True' -TextSize '36' -Text '' -TextAlign 'X'
 $Label2_PagePBWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Text "" -TextAlign 'X'

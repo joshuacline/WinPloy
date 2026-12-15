@@ -11,6 +11,10 @@ The only comprehensive toolkit with absolutely **zero internet connectivity**, a
 
 ***With people attempting to steal the tool's name, my legal name, my traffic, as well as attacking the tool, what does this tell you? It tells you all you need to know. Best in class.🏅***
 
+<a href="https://youtu.be/0zYl8ebEB38" target="_blank"><img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/bootcreatorintro.jpg" alt=" " width="720"/></a>
+https://youtu.be/0zYl8ebEB38
+
+
 # Download
 
 - ☆[![Download](https://img.shields.io/github/v/release/joshuacline/windick)](https://github.com/joshuacline/windick/releases)☆

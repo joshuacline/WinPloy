@@ -14,6 +14,15 @@ The only comprehensive toolkit with absolutely **zero internet connectivity**, a
 <a href="https://youtu.be/0zYl8ebEB38" target="_blank"><img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/bootcreatorintro.jpg" alt=" " width="720"/></a>
 https://youtu.be/0zYl8ebEB38
 
+## Batch has been around for decades. Apparently the so-called "experts" couldn't, or simply chose not to build a framework around it. So I did, and it was definitely a challenge.
+
+You might be thinking something along the lines of "Man, that's pretty weird with all the copycats attempting to steal your work", and I'd whole heartedly agree. ***Here's what most users don't see:***
+
+The majority of applications and tools impress the userbase, while a few others impress the experts. What I've built is both, notably the latter. Not only is 'Menu-Script' its own macro-scripting language derivative, but the entire tool internally is in fact built with my very own macro-scripting batch language derivative (let's call it 'BatchFU'), resembling a core of powershell functions along with parameters. Unfortunately, these so called "experts" are unable to conceal their feelings about it (More like an internet-wide equivalent of a temper tantrum. Simply search for the tool or my legal name and you'll see...) for what has been accomplished here via batch scripting. ***An entire framework.***
+
+Maybe I'll grant an open source license after acclaimed industry recognition, maybe not. ***That's entirely my decision.*** 
+
+***Meet the new expert in batch scripting, me.*** 👋
 
 # Download
 

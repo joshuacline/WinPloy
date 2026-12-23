@@ -3,6 +3,7 @@ A native command shell Windows image deployment tool. Featuring a built-in Power
 
 <img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/maingui.png" alt=" " width="720">
 
+
 # Welcome to the most versatile Windows deployment and configuration tool on the market
 
 While some might call it '**legacy**', others refer to it as '**a dependency-free baseline that retains functionality in the most scarce system terrain, including in the absence of PowerShell and .NET frameworks, i.e. Windows Pre-Installation Environments**'.
@@ -14,6 +15,7 @@ The only comprehensive toolkit with absolutely **zero internet connectivity**, a
 <a href="https://youtu.be/0zYl8ebEB38" target="_blank"><img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/bootcreatorintro.jpg" alt=" " width="720"/></a>
 https://youtu.be/0zYl8ebEB38
 
+
 ## Batch has been around for decades. Apparently the so-called "experts" couldn't, or simply chose not to build a framework around it. So I did, and it was definitely a challenge.
 
 You might be thinking something along the lines of "Man, that's pretty weird with all the copycats attempting to steal your work", and I'd whole heartedly agree. ***Here's what most users don't see:***
@@ -22,11 +24,14 @@ The majority of applications and tools impress the userbase, while a few others 
 
 Maybe I'll grant an open source license after acclaimed industry recognition, maybe not. ***That's entirely my decision.*** 
 
-***Meet the new expert in batch scripting, me.*** 👋
+***Meet the new expert in batch scripting.*** 👋
+
 
 # Download
 
-- ☆[![Download](https://img.shields.io/github/v/release/joshuacline/windick)](https://github.com/joshuacline/windick/releases)☆
+- [![Download](https://img.shields.io/github/v/release/joshuacline/windick)](https://github.com/joshuacline/windick/releases)
+
+- https://www.github.com/joshuacline/winploy/releases
 
 - https://www.majorgeeks.com/files/details/windows_deployment_image_customization_kit.html
 
@@ -38,6 +43,7 @@ Maybe I'll grant an open source license after acclaimed industry recognition, ma
 >## In addition to the malicious links there are leeches attempting to steal traffic by impersonating the list of features for my tool in combination with direct name-jacking. You heard that right, 1 week after rebranding, the name of my tool has been stolen as well as the search results.
 
 >## Do not download from anywhere other than listed here.
+
 
 # Documentation
 - https://github.com/joshuacline/documentation/blob/main/windick/readme.md
@@ -53,6 +59,7 @@ Maybe I'll grant an open source license after acclaimed industry recognition, ma
 
 <a href="https://youtu.be/2Tr7DUFseLw" target="_blank"><img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/analysis_gemini.jpg" alt=" " width="720"/></a>
 
+
 ## Image Processing
 - 1. ***Import your Windows installation media from a .iso, then convert to a .vhdx in Image Processing***
 
@@ -66,6 +73,7 @@ GUI
 <img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/imageprocessingCMD.gif" alt=" " width="720">
 
 </details>
+
 
 ## Image Management
 - 2. ***Customize your Windows with tweaks and more in Image Management (optional)***
@@ -81,6 +89,7 @@ GUI
 
 </details>
 
+
 ## BootDisk Creator
 - 3. ***Create a bootable Windows USB or setup disk with just a few clicks in BootDisk Creator***
 
@@ -95,6 +104,7 @@ GUI
 
 </details>
 
+
 ## Granular Windows Deployment Re-Imagined
 MenuScript: menu based scripting database
 
@@ -106,6 +116,7 @@ MenuScript: menu based scripting database
 <img src="https://raw.githubusercontent.com/joshuacline/documentation/main/windick/png/menuscript.jpg" alt=" " width="720">
 
 </details>
+
 
 ## Recovery Environment
 ***Backup, restore, or apply tweaks from within recovery (CMD-Driven menu only)***
@@ -130,6 +141,7 @@ Standard recovery
 - Not much to look at, however contains all standard features plus additional recovery oriented MenuScript templates to get you started with customizable choice-based or automated restore scenerios
 
 </details>
+
 
 ## Testimonials
 

@@ -1,4 +1,4 @@
-:: <# Windows Deployment Image Customization Kit v 1233.3 github.com/joshuacline
+:: <# Windows Deployment Image Customization Kit v 1233.4 github.com/joshuacline
 :: Build, administrate and backup your Windows in a native WinPE recovery environment © Joshua Cline
 @ECHO OFF&&SETLOCAL ENABLEDELAYEDEXPANSION&&SET "ARGS=%*"
 FOR %%1 in (0 1 2 3 4 5 6 7 8 9) DO (CALL SET "ARG%%1=%%%%1%%")
@@ -257,256 +257,235 @@ EXIT /B
 :BASE_EXAMPLE
 ECHO.MENU-SCRIPT
 ECHO.
-ECHO.# '📢' Adds announcement to item during execution // '📜' List viewer Reference item
-ECHO.# List items without a '📜' prefix are processed later during execution.
-ECHO.# Variable subvalues - ◁Variable1.?▷ - '.I' = Selected Index // '.S' = Selected String // '.1-9' = String Index / Also used for conditional execution
-ECHO.# No "double quotes" in 'Group' items or group contents will appear empty.
+ECHO.##### '📢' Adds announcement to item during execution
+ECHO.##### '📜' Dynamic menu items are processed while viewing the list. 
+ECHO.##### List items without a '📜' prefix are processed during execution.
+ECHO.##### Variable subvalues (◁Variable1.?▷): '.I' = Selected Index, '.V' = Selected Value, '.1-9' = Value Output Index - Can be used for conditional execution.
+ECHO.##### No "double quotes" in 'Group' items or the group contents may appear empty.
 ECHO.
 ECHO.
 ECHO.
-ECHO.❕Group❕🪟Builder interactive items❕🪛Choice item❕Normal❕Example list❗Opens a choice menu❕
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Builder Interactive items ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 ECHO.
-ECHO.#❕Column 1 -(Item Name) - 'Choice' or 'Choice1-9'❕Column 2 (Choice Message) - 'Any text'❕Column 3 (Choice Names) - 'A❗B❗C'❕Column 4 (Saved Choice Index) - 'Automatically saved value'❕
-ECHO.# Choice Names - Up to 9 choices seperated by '❗'.
+ECHO.##### These interactive items prompt the user to make choices based on input, such as a choice or prompt menu.
+ECHO.##### Column 4 (VolaTILE placeholder) automatically saves the user choice or input upon prompt or choice completion.
+ECHO.
+ECHO.❕Group❕🪟Builder interactive items❕🪛Choice Menu Item❕Normal❕Example list❗Opens a choice menu❕
+ECHO.##### Choice Menu Item - Choice1-9 are valid. 'Small' and 'Large' are valid options.
+ECHO.###❕Column 1 -(Item Name) - 'Choice' or 'Choice1-9'❕Column 2 (Choice Message) - 'Any text'❕Column 3 (Choice Names) - 'A❗B❗C'❕Column 4 (Saved Choice Index) - 'Automatically saved, '❕
+ECHO.##### Choice Names - Up to 9 choices seperated by '❗'.
 ECHO.❕Choice❕Select an option❕A❗B❗C❕VolaTILE❕
-ECHO.
-ECHO.# TextHost item to display current values
+ECHO.##### TextHost item to display current values
 ECHO.❕TextHost❕Choice Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Choice1 ~ Index: ◁Choice1.I▷, String: ◁Choice1.S▷, CondExec1: ◁Choice1.1▷, CondExec2: ◁Choice1.2▷, CondExec3: ◁Choice1.3▷❕Screen❕DX❕
+ECHO.❕TextHost❕Choice1:  .I(◁Choice1.I▷)  .V(◁Choice1.V▷)  .1(◁Choice1.1▷)  .2(◁Choice1.2▷)  .3(◁Choice1.3▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder interactive items❕🪛Prompt item❕Normal❕Example list❗Opens a prompt menu❕
-ECHO.
+ECHO.❕Group❕🪟Builder interactive items❕🪛Prompt Menu Item❕Normal❕Example list❗Opens a prompt menu❕
+ECHO.##### Prompt Menu Item - Prompt1-9 are valid. Prompt Filters 'Number', 'Letter', 'Alpha', 'Menu', 'Most', and 'None' are valid options. Minimum and maximum character limit are optional i.e 'Alpha❗3-20'.
 ECHO.#❕Column 1 -(Item Name) - 'Prompt' or 'Prompt1-9'❕Column 2 (Prompt Message) - 'Any text'❕Column 3 (Prompt Filter) - 'A❗B❗C'❕Column 4 (Saved Prompt String) - 'Automatically saved value'❕
-ECHO.# Prompt Filters 'Number', 'Letter', 'Alpha', 'Menu', 'Most', and 'None' are usable options. Minimum and maximum character limit are optional i.e 'Alpha❗3-20'.
 ECHO.❕Prompt❕Enter text❕Alpha❗3-20❕VolaTILE❕
-ECHO.
-ECHO.# TextHost item to display current values
+ECHO.##### TextHost item to display current values
 ECHO.❕TextHost❕Prompt Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Prompt1 ~ Index: ◁Prompt1.I▷, String: ◁Prompt1.S▷, CondExec1: ◁Prompt1.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕Prompt1:  .I(◁Prompt1.I▷)  .V(◁Prompt1.V▷)  .1(◁Prompt1.1▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder interactive items❕🪛Picker item❕Normal❕Example list❗Opens a file picker menu❕
-ECHO.
-ECHO.#❕Column 1 -(Item Name) - 'Picker' or 'Picker1-9'❕Column 2 (Picker Message) - 'Any text'❕Column 3 (Folder/Extension Filter) - '◁ProgFolder▷❗*.*'❕Column 4 (Saved Picker String) - 'Automatically saved value'❕
-ECHO.# Folder /Extension Filters '◁ImageFolder▷', '◁ListFolder▷', '◁PackFolder▷', '◁CacheFolder▷', and '◁ProgFolder▷' are suggested options. File extension is seperated by '❗' i.e. '◁ProgFolder▷❗*.*'.
+ECHO.❕Group❕🪟Builder interactive items❕🪛Picker Menu Item❕Normal❕Example list❗Opens a file picker menu❕
+ECHO.##### Picker Menu Item - Picker1-9 are valid. Folder /Extension Filters '◁ImageFolder▷', '◁ListFolder▷', '◁PackFolder▷', '◁CacheFolder▷', and '◁ProgFolder▷' are suggested options. File extension is seperated by '❗' i.e. '◁ProgFolder▷❗*.*'.
+ECHO.#####❕Column 1 -(Item Name) - 'Picker' or 'Picker1-9'❕Column 2 (Picker Message) - 'Any text'❕Column 3 (Folder/Extension Filter) - '◁ProgFolder▷❗*.*'❕Column 4 (Saved Picker String) - 'Automatically saved value'❕
 ECHO.❕Picker❕Select a file❕◁ImageFolder▷❗*.wim❕VolaTILE❕
-ECHO.
-ECHO.# TextHost item to display current values
+ECHO.##### TextHost item to display current values
 ECHO.❕TextHost❕Picker Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Picker1 ~ Index: ◁Picker1.I▷, String: ◁Picker1.S▷, CondExec1: ◁Picker1.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕Picker1:  .I(◁Picker1.I▷)  .V(◁Picker1.V▷)  .1(◁Picker1.1▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder interactive items❕🪛Info item❕Normal❕Example list❗Opens an info box menu❕
-ECHO.
-ECHO.# Info Item - Info1 is valid. 'Small' and 'Large' are usable options.
-ECHO.#❕Column 1 -(Item Name) - 'Info1'❕Column 2 (Info Header) - 'Any text'❕Column 3 (Info Message) - 'Any text'❕Column 4 (InfoBox Size) - 'Small' or 'Large'❕
+ECHO.❕Group❕🪟Builder interactive items❕🪛Info Menu Item❕Normal❕Example list❗Opens an info box menu❕
+ECHO.##### Info Menu Item - Info1 is valid. 'Small' and 'Large' are valid options.
+ECHO.###❕Column 1 -(Item Name) - 'Info1'❕Column 2 (Info Header) - 'Any text'❕Column 3 (Info Message) - 'Any text'❕Column 4 (InfoBox Size) - 'Small' or 'Large'❕
 ECHO.❕Info❕✅InfoBox Item Header goes here❕✅InfoBox Message goes here.❕Large❕
 ECHO.
 ECHO.
 ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Builder non-interactive items ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 ECHO.
+ECHO.##### These non-interactive items are the pipework used to interconnect items, such as 'interactive builder items' and 'execution items'. These items don't perform overt actions, but are used to form condition-based logical 'gates' between items.
+ECHO.##### The interactive choice and prompt menus are included for a dynamic demonstration rather than using static values.
 ECHO.
-ECHO.❕Group❕🪟Builder non-interactive items❕🪛Condit item❕Normal❕Example list❗Item that assigns values upon condition❕
-ECHO.
-ECHO.# Prompt item to set comparator values
-ECHO.❕Prompt❕Enter text compare 1❕Alpha❗1-20❕VolaTILE❕
-ECHO.❕Prompt2❕Enter text compare 2❕Alpha❗1-20❕VolaTILE❕
-ECHO.
-ECHO.#❕Column 1 -(Item Name) - 'Condit' or 'Condit1-9'❕Column 2 (Comparator + Values) - '1❗EQ❗1' or 'WinTar▷❗Exist'❕Column 3 (String output value if condition is 'true') - 'Any text' or '◁Null▷'❕Column 4 (String output value if condition is 'false') - 'Any text' or '◁Null▷'❕
-ECHO.# Condit Item - Comparator 'Defined', 'Ndefined', 'Exist', 'Nexist', 'EQ', 'NE', 'GE', 'LE', 'LT', and 'GT' are usable options. String value output can be used for conditional execution i.e. '◁Condit1.1▷' or '◁Condit1.2▷'.
-ECHO.❕Condit❕◁Prompt1.S▷❗EQ❗◁Prompt2.S▷❕'◁Prompt1.S▷' equals '◁Prompt2.S▷'❕'◁Prompt1.S▷' does not equal '◁Prompt2.S▷'❕
-ECHO.❕Condit2❕◁WinTar▷❗Exist❕Folder '◁WinTar▷' exists❕Folder '◁WinTar▷' does not exist❕
-ECHO.
-ECHO.# TextHost item to display current values
-ECHO.❕TextHost❕Condit Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Condit1 ~ Index: ◁Condit1.I▷, String: ◁Condit1.S▷, CondExec1: ◁Condit1.1▷, CondExec2: ◁Condit1.2▷❕Screen❕DX❕
-ECHO.❕TextHost❕Condit2 ~ Index: ◁Condit2.I▷, String: ◁Condit2.S▷, CondExec1: ◁Condit2.1▷, CondExec2: ◁Condit2.2▷❕Screen❕DX❕
-ECHO.❕TextHost❕          ❕Screen❕DX❕
-ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder non-interactive items❕🪛Array item❕Normal❕Example list❗Item that assigns values from an array upon if-equals condition❕
-ECHO.
-ECHO.# Choice item to set comparator values
+ECHO.❕Group❕🪟Builder non-interactive items❕🪛Array item❕Normal❕Example list❗Assigns values upon index or value match❕
+ECHO.##### Array Item - An array of values with adjacent outputs. The numbered array output can be used for conditional execution i.e. '◁Array1.1▷', '◁Array1.2▷', '◁Array1.3▷', or '◁Array1.4▷' etc. Similar to a condit item with the condition set to 'EQ', and is essentially an array of 'if EQ, then use the adjacent output value'.
+ECHO.###❕Column 1 -(Item Name) - 'Array' or 'Array1-9'❕Column 2 (Array of match values) seperated by '❗' -  '◁Null▷❗1❗2❗3❗◁Else▷'❕Column 3 (Array of output values) If the value in column 4 matches a value in the array stored in column 2 - '✅1.1 matched❗✅1.2 matched❗✅1.3 matched❗✅1.4 matched❗✅1.5 matched'❕Column 4 (Single value) - Value i.e '1' or 'a word or words'❕
+ECHO.##### Optional '◁Null▷' can be used in the array to match when the value returns null. Optional '◁Else▷' can be used in the array to match when none of the array values match, however needs to be placed last in the array.
+ECHO.##### Choice item to set initial value to match
 ECHO.❕Choice❕Select an option❕A❗B❗C❗Z❕VolaTILE❕
-ECHO.
-ECHO.# An array item is similar to a condit item with the condition being 'EQ'. Essentially an array of 'if EQ then do'. Optional '◁Null▷' can be used in the array to match when Value 1 returns null. Optional '◁Else▷' can be used in the array to match when none of the array values match, but needs to be placed last in the array.
-ECHO.# Array Item - Value 1, array of values, and string value outputs. String value output for a matched array can be used for conditional execution i.e. '◁Array1.1▷', '◁Array1.2▷', '◁Array1.3▷', or '◁Array1.4▷' etc.
-ECHO.#❕Column 1 -(Item Name) - 'Condit' or 'Condit1-9'❕Column 2 (Value 1) - Value i.e '1' or 'word'❕Column 3 (Array of values seperated by '❗') -  '◁Null▷❗1❗2❗3❗◁Else▷'❕Column 4 (String output value if Value 1 matches a value in the array) - '✅1.1 matched❗✅1.2 matched❗✅1.3 matched❗✅1.4 matched❗✅1.5 matched'❕
-ECHO.# Array item doing compare via string
-ECHO.❕Array❕◁Choice1.S▷❕A❗B❗C❗◁Else▷❕✅Array1.1 selected❗✅Array1.2 selected❗✅Array1.3 selected❗✅Array1.4 selected❕
-ECHO.# Array item doing compare via index
-ECHO.❕Array2❕◁Choice1.I▷❕1❗2❗3❗◁Else▷❕✅Array2.1 selected❗✅Array2.2 selected❗✅Array2.3 selected❗✅Array2.4 selected❕
-ECHO.
-ECHO.# TextHost item to display current values
+ECHO.##### Array item match via value (◁Choice1.V▷)
+ECHO.❕Array1❕A❗B❗C❗◁Else▷❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❗Index 4 Selected❕◁Choice1.V▷❕
+ECHO.##### Array item match via index (◁Choice1.I▷)
+ECHO.❕Array2❕1❗2❗3❗◁Else▷❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❗Index 4 Selected❕◁Choice1.I▷❕
+ECHO.##### TextHost item to display current values
 ECHO.❕TextHost❕Array Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Array1 ~ Index: ◁Array1.I▷, String: ◁Array1.S▷, CondExec1: ◁Array1.1▷, CondExec2: ◁Array1.2▷, CondExec3: ◁Array1.3▷, CondExec4: ◁Array1.4▷❕Screen❕DX❕
-ECHO.❕TextHost❕Array2 ~ Index: ◁Array2.I▷, String: ◁Array2.S▷, CondExec1: ◁Array2.1▷, CondExec2: ◁Array2.2▷, CondExec3: ◁Array2.3▷, CondExec4: ◁Array2.4▷❕Screen❕DX❕
+ECHO.❕TextHost❕Array1(match value): .I(◁Array1.I▷)  .V(◁Array1.V▷)  .1(◁Array1.1▷)  .2(◁Array1.2▷)  .3(◁Array1.3▷)  .4(◁Array1.4▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Array2(match index): .I(◁Array2.I▷)  .V(◁Array2.V▷)  .1(◁Array2.1▷)  .2(◁Array2.2▷)  .3(◁Array2.3▷)  .4(◁Array2.4▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder non-interactive items❕🪛Math item❕Normal❕Example list❗Item that assigns values for math❕
-ECHO.
-ECHO.# Prompt item to set math value 1
-ECHO.❕Prompt❕Enter a number between 1-100 for value 1❕Number❗1-100❕VolaTILE❕
-ECHO.
-ECHO.# Choice item to set comparator values
-ECHO.❕Choice❕Select an option❕+❗-❗*❗/❕VolaTILE❕
-ECHO.
-ECHO.# Prompt item to set math value 2
-ECHO.❕Prompt2❕Enter a number between 1-100 for value 2❕Number❗1-100❕VolaTILE❕
-ECHO.
-ECHO.# Math item - MATH1-9 are valid. '+', '-', '/', and '*' are usable options.
-ECHO.❕Math❕◁Prompt1.S▷❕◁Choice1.S▷❕◁Prompt2.S▷❕
-ECHO.
-ECHO.# TextHost item to display current values
-ECHO.❕TextHost❕Math Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕◁Prompt1.S▷ ◁Choice1.S▷ ◁Prompt2.S▷ = ◁Math1.S▷❕Screen❕DX❕
+ECHO.❕Group❕🪟Builder non-interactive items❕🪛Branch item❕Normal❕Example list❗Assigns values for math❕
+ECHO.##### Branch item - Branch1-9 are valid. 'String', 'Split', 'Raw', 'Match', 'Int' and 'Hex' are valid options in column 3.
+ECHO.##### Option 'Int' implies the input is hexidecimal and outputs as an integer.
+ECHO.##### Option 'Hex' trims the '0x' and leading zeros from the output.
+ECHO.##### Option 'String' outputs as a string.
+ECHO.##### Option 'Raw' outputs as a string before expansion.
+ECHO.##### Option 'Split' splits using specified delimiters and outputs as a string.
+ECHO.##### Option 'Match' checks which value matches and outputs as a string.
+ECHO.##### Appending 'Uncond' enables all outputs unconditionally, such as 'String❗Uncond' or 'Raw❗Uncond'.
+ECHO.❕Choice❕Select an option❕0x00ff❗0x0002❗0x0003❕VolaTILE❕
+ECHO.❕Branch1❕0x00ff❗0x0002❗0x0003❕Int❕◁Choice1.I▷❕
+ECHO.❕Branch2❕0x00ff❗0x0002❗0x0003❕Hex❕◁Choice1.I▷❕
+ECHO.❕Branch3❕0x00ff❗0x0002❗0x0003❕String❕◁Choice1.I▷❕
+ECHO.❕Branch4❕0x00ff❗◁EmptyVar▷❗0x0003❕Raw❕◁Choice1.I▷❕
+ECHO.❕Branch5❕:❗0x00ff:0x0002:0x0003❕Split❕◁Choice1.I▷❕
+ECHO.❕Branch6❕0x00ff❗0x0002❗0x0003❕Match❕◁Choice1.V▷❕
+ECHO.❕Branch7❕0x00ff❗0x0002❗0x0003❕Match❗Uncond❕◁Choice1.V▷❕
+ECHO.##### TextHost item to display current values
+ECHO.❕TextHost❕Branch Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Branch1(Int):  .I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch2(Hex):  .I(◁Branch2.I▷)  .V(◁Branch2.V▷)  .1(◁Branch2.1▷)  .2(◁Branch2.2▷)  .3(◁Branch2.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch3(Branch):  .I(◁Branch3.I▷)  .V(◁Branch3.V▷)  .1(◁Branch3.1▷)  .2(◁Branch3.2▷)  .3(◁Branch3.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch4(Raw):  .I(◁Branch4.I▷)  .V(◁Branch4.V▷)  .1(◁Branch4.1▷)  .2(◁Branch4.2▷)  .3(◁Branch4.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch5(Split):  .I(◁Branch5.I▷)  .V(◁Branch5.V▷)  .1(◁Branch5.1▷)  .2(◁Branch5.2▷)  .3(◁Branch5.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch6(Match):  .I(◁Branch6.I▷)  .V(◁Branch6.V▷)  .1(◁Branch6.1▷)  .2(◁Branch6.2▷)  .3(◁Branch6.3▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Branch7(Match+Uncond):  .I(◁Branch7.I▷)  .V(◁Branch7.V▷)  .1(◁Branch7.1▷)  .2(◁Branch7.2▷)  .3(◁Branch7.3▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder non-interactive items❕🪛String item❕Normal❕
-ECHO.
-ECHO.# String item - String1-9 are valid. 'String', 'Integer', and 'Split' are usable options.
-ECHO.❕Choice❕Select an option❕0001❗0002❗0003❗0004❗0005❕VolaTILE❕
-ECHO.❕String❕0001❗0002❗0003❗0004❗0005❕Integer❕◁Choice1.I▷❕
-ECHO.❕String2❕0001❗0002❗0003❗0004❗0005❕String❕◁Choice1.I▷❕
-ECHO.❕String3❕:❗S:P:L:I:T❕Split❕◁Choice1.I▷❕
-ECHO.
-ECHO.# TextHost item to display current values
-ECHO.❕TextHost❕String Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕String1 ~ Index: ◁String1.I▷, String: ◁String1.S▷, String1.1: ◁String1.1▷, String1.2: ◁String1.2▷, String1.3: ◁String1.3▷, String1.4: ◁String1.4▷, String1.5: ◁String1.5▷❕Screen❕DX❕
-ECHO.❕TextHost❕String2 ~ Index: ◁String2.I▷, String: ◁String2.S▷, String2.1: ◁String2.1▷, String2.2: ◁String2.2▷, String2.3: ◁String2.3▷, String2.4: ◁String2.4▷, String2.5: ◁String2.5▷❕Screen❕DX❕
-ECHO.❕TextHost❕String3 ~ Index: ◁String3.I▷, String: ◁String3.S▷, String3.1: ◁String3.1▷, String3.2: ◁String3.2▷, String3.3: ◁String3.3▷, String3.4: ◁String3.4▷, String3.5: ◁String3.5▷❕Screen❕DX❕
+ECHO.❕Group❕🪟Builder non-interactive items❕🪛Condit item❕Normal❕Example list❗Assigns values upon condition❕
+ECHO.##### Condit Item - Comparator 'Defined', 'Ndefined', 'Exist', 'Nexist', 'EQ', 'NE', 'GE', 'LE', 'LT', and 'GT' are valid options. Value output can be used for conditional execution i.e. '◁Condit1.1▷' or '◁Condit1.2▷'.
+ECHO.###❕Column 1 -(Item Name) - 'Condit' or 'Condit1-9'❕Column 2 (Comparator + Values) - '1❗EQ❗1' or 'WinTar▷❗Exist'❕Column 3 (String output value if condition is 'true') - 'Any text' or '◁Null▷'❕Column 4 (String output value if condition is 'false') - 'Any text' or '◁Null▷'❕
+ECHO.##### Prompt item to set comparator values
+ECHO.❕Prompt1❕Enter text compare 1❕Alpha❗1-20❕VolaTILE❕
+ECHO.❕Prompt2❕Enter text compare 2❕Alpha❗1-20❕VolaTILE❕
+ECHO.❕Condit1❕◁Prompt1.V▷❗EQ❗◁Prompt2.V▷❕'◁Prompt1.V▷' equals '◁Prompt2.V▷'❕'◁Prompt1.V▷' does not equal '◁Prompt2.V▷'❕
+ECHO.❕Condit2❕◁WinTar▷❗Exist❕Folder '◁WinTar▷' exists❕Folder '◁WinTar▷' does not exist❕
+ECHO.##### TextHost item to display current values
+ECHO.❕TextHost❕Condit Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕Condit1(EQ):  .I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Condit2(Exist):  .I(◁Condit2.I▷)  .V(◁Condit2.V▷)  .1(◁Condit2.1▷)  .2(◁Condit2.2▷)❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Builder non-interactive items❕🪛Routine item❕Normal❕Example list❗Item that assigns values upon output of routine❕
-ECHO.
-ECHO.# Routine item - Routine1-9 are valid. 'Command' and 'Registry' are usable options.
-ECHO.
-ECHO.# For Routine 'Registry' items 'Auto', 'Dword', 'Qword', 'String', 'Binary', 'Expand', 'Multi', 'Int32', 'Int64', 'Hex32', and 'Hex64' are usable options in column 4.
-ECHO.❕Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
-ECHO.
-ECHO.# For Routine 'Command' items, an asterisk can be used in column 4 as a tokens modifier eg '3*'.Optional column number match seperated by '❗'.
+ECHO.❕Group❕🪟Builder non-interactive items❕🪛Routine item❕Normal❕Example list❗Assigns values upon output of routine❕
+ECHO.##### Routine item - Routine1-9 are valid. 'Command' and 'Registry' are valid options in column 3.
+ECHO.##### For Routine 'Command' items, an asterisk can be used in column 4 as a tokens modifier eg '3*'.Optional column number match seperated by '❗'.
+ECHO.##### For Routine 'Registry' items 'Auto', 'String', 'Dword', 'Qword', 'Binary', 'Expand', 'Multi', 'Int' and 'Hex' are valid options in column 4.
+ECHO.##### Using 'Dword', 'Qword', or 'Int' implies the input is hexidecimal and will convert then output to integer.
+ECHO.❕Routine1❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
 ECHO.❕Routine2❕^<^>:❗DIR /B C:\❕Command❕1❕
 ECHO.❕Routine3❕^<^>:❗DIR /B C:\❗1❗Program Files❕Command❕1❕
-ECHO.
 ECHO.❕TextHost❕Routine Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Routine1 ~ Index: ◁Routine1.I▷, String: ◁Routine1.S▷, Routine1.1:◁Routine1.1▷❕Screen❕DX❕
-ECHO.❕TextHost❕Routine2 ~ Index: ◁Routine2.I▷, String: ◁Routine2.S▷, Routine2.1:◁Routine2.1▷❕Screen❕DX❕
-ECHO.❕TextHost❕Routine3 ~ Index: ◁Routine3.I▷, String: ◁Routine3.S▷, Routine3.1:◁Routine3.1▷❕Screen❕DX❕
+ECHO.❕TextHost❕Routine1(Registry):  .I(◁Routine1.I▷)  .V(◁Routine1.V▷)  .1(◁Routine1.1▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Routine2(Command):  .I(◁Routine2.I▷)  .V(◁Routine2.V▷)  .1(◁Routine2.1▷)❕Screen❕DX❕
+ECHO.❕TextHost❕Routine3(Command):  .I(◁Routine3.I▷)  .V(◁Routine3.V▷)  .1(◁Routine3.1▷)❕Screen❕DX❕
+ECHO.❕TextHost❕          ❕Screen❕DX❕
+ECHO.
+ECHO.❕Group❕🪟Builder non-interactive items❕🪛Math item❕Normal❕Example list❗Assigns values upon index match❕
+ECHO.##### Prompt item to set math value 1
+ECHO.❕Prompt❕Enter a number between 1-100 for value 1❕Number❗1-100❕VolaTILE❕
+ECHO.##### Choice item to set comparator values
+ECHO.❕Choice❕Select an option❕+❗-❗*❗/❕VolaTILE❕
+ECHO.##### Prompt item to set math value 2
+ECHO.❕Prompt2❕Enter a number between 1-100 for value 2❕Number❗1-100❕VolaTILE❕
+ECHO.##### Math item - MATH1-9 are valid. '+', '-', '/', and '*' are valid options.
+ECHO.❕Math❕◁Prompt1.V▷❕◁Choice1.V▷❕◁Prompt2.V▷❕
+ECHO.##### TextHost item to display current values
+ECHO.❕TextHost❕Math Item Output❕Screen❕DX❕
+ECHO.❕TextHost❕◁Prompt1.V▷ ◁Choice1.V▷ ◁Prompt2.V▷ = ◁Math1.V▷❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
 ECHO.
 ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Execution items ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 ECHO.
+ECHO.##### Execution items perform an action, and have three different options for time-of-execution. 
+ECHO.##### The interactive choice and prompt menus are included for a dynamic demonstration rather than using static values.
 ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Command item❕Normal❕Example list❗Item that executes a cmd.exe command❕
+ECHO.##### Time Of Execution - 'DX', 'SC', or 'RO' are valid options in column 4. Additionally, 'HALT' can be used to halt execution.
+ECHO.##### Default - 'DX' - Immediately upon running the list.
+ECHO.##### SetupComplete - 'SC' - Scheduled for the very first boot into Windows before user login.
+ECHO.##### RunOnce - 'RO' - Scheduled for the next boot into Windows after user login.
 ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛Command item❕Normal❕Example list❗Execute a cmd.exe command❕
+ECHO.##### Command item - 'Normal', 'NoMount', 'Normal❗RAU', 'Normal❗RAS', 'Normal❗RATI', 'NoMount❗RAU', 'NoMount❗RAS', or 'NoMount❗RATI' are valid options in column 3.
 ECHO.❕TextHost❕Command Item Output❕Screen❕DX❕
-ECHO.# Command item - 'Normal', 'NoMount', 'Normal❗RAU', 'Normal❗RAS', 'Normal❗RATI', 'NoMount❗RAU', 'NoMount❗RAS', or 'NoMount❗RATI' are usable options in column 3.
 ECHO.❕Command❕echo.testing 1 2 3.❕Normal❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛PowerShell item❕Normal❕Example list❗Item that executes a powershell command❕
-ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛PowerShell item❕Normal❕Example list❗Execute a powershell command❕
+ECHO.##### PowerShell Command item - 'Normal' or 'NoMount' are valid options in column 3.
 ECHO.❕TextHost❕PowerShell Item Output❕Screen❕DX❕
-ECHO.# PowerShell Command item - 'Normal' or 'NoMount' are usable options in column 3.
 ECHO.❕PowerShell❕Get-ItemProperty -Path "Registry::◁HiveUser▷\Control Panel" ^| ForEach-Object {Write-Host "($_)"}❕Normal❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Registry item❕Normal❕Example list❗Item that modifies registry values❕
-ECHO.
-ECHO.# Prompt item to set the value
+ECHO.❕Group❕🪟Execution items❕🪛Registry item❕Normal❕Example list❗Modify registry values❕
+ECHO.##### Registry item - 'Create', 'Delete', 'Create❗RAU', 'Create❗RAS', 'Create❗RATI', 'Delete❗RAU', 'Delete❗RAS', or 'Delete❗RATI' are valid options in column 3. 'Dword', 'Qword', 'Binary', 'String', 'Expand', and 'Multi' are valid options in column 2 subcolumn 4.
+ECHO.##### Prompt item to set the value
 ECHO.❕Prompt❕Enter a number 1-10 for the test value❕Number❗1-10❕VolaTILE❕
-ECHO.# Registry item - 'Create', 'Delete', 'Create❗RAU', 'Create❗RAS', 'Create❗RATI', 'Delete❗RAU', 'Delete❗RAS', or 'Delete❗RATI' are usable options. 'Dword', 'Qword', 'Binary', 'String', 'Expand', and 'Multi' are usable options.
-ECHO.
 ECHO.❕TextHost❕Registry Item Output❕Screen❕DX❕
-ECHO.# Registry item create key.
+ECHO.##### Registry item create key.
 ECHO.❕Registry❕◁HiveUser▷\Test❕Create❕DX❕
-ECHO.
-ECHO.# Registry item create value.
-ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Prompt1.S▷❗Dword❕Create❕DX❕
+ECHO.##### Registry item create value.
+ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Prompt1.V▷❗Dword❕Create❕DX❕
 ECHO.❕Routine❕◁HiveUser▷\Test❗TestValue❕Registry❕Auto❕
-ECHO.❕Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕DX❗DX❕
+ECHO.❕Array❕◁Null▷❗◁Else▷❕DX❗DX❕◁Routine1.V▷❕
 ECHO.❕TextHost❕Unable to create value "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.1▷❕
-ECHO.❕TextHost❕Value created "TestValue": ◁Routine1.S▷ at "◁HiveUser▷\Test"❕Screen❕◁Array1.2▷❕
-ECHO.
-ECHO.# Registry item create value with empty value and data. Inactive, remove '###'.
+ECHO.❕TextHost❕Value created "TestValue": ◁Routine1.V▷ at "◁HiveUser▷\Test"❕Screen❕◁Array1.2▷❕
+ECHO.##### Registry item create value with empty value and data. Inactive, remove '❕###'.
 ECHO.❕###❕Registry❕◁HiveUser▷\Test❗◁Null▷❗TestData❗String❕Create❕DX❕
 ECHO.❕###❕Registry❕◁HiveUser▷\Test❗TestValue❗◁Null▷❗String❕Create❕DX❕
-ECHO.
-ECHO.# Registry item delete value.
+ECHO.##### Registry item delete value.
 ECHO.❕Registry❕◁HiveUser▷\Test❗TestValue❕Delete❕DX❕
 ECHO.❕Routine❕◁HiveUser▷\Test❗TestValue❕Registry❕Auto❕
-ECHO.❕Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕DX❗DX❕
+ECHO.❕Array❕◁Null▷❗◁Else▷❕DX❗DX❕◁Routine1.V▷❕
 ECHO.❕TextHost❕Value deleted "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.1▷❕
 ECHO.❕TextHost❕Unable to delete value "TestValue" at "◁HiveUser▷\Test"❕Screen❕◁Array1.2▷❕
-ECHO.
-ECHO.# Registry item delete key.
+ECHO.##### Registry item delete key.
 ECHO.❕Registry❕◁HiveUser▷\Test❕Delete❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛FileOper item❕Normal❕Example list❗Item that performs file operations❕
-ECHO.
-ECHO.# FileOper item - 'Create', 'Delete', 'Rename', 'Copy', 'Move', and 'Takeown' are usable options.
-ECHO.
+ECHO.❕Group❕🪟Execution items❕🪛FileOper item❕Normal❕Example list❗Perform file operations❕
+ECHO.##### FileOper item - 'Create', 'Delete', 'Rename', 'Copy', 'Move', and 'Takeown' are valid options in column 3.
 ECHO.❕TextHost❕FileOper Item Output❕Screen❕DX❕
-ECHO.# FileOper item create folder.
+ECHO.##### FileOper item create folder.
 ECHO.❕TextHost❕test❕File❗◁ProgFolder▷\test.txt❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\test.txt❗Exist❕DX❕◁Null▷❕
 ECHO.❕TextHost❕◁ProgFolder▷\test.txt has been created.❕Screen❕◁Condit1.1▷❕
 ECHO.❕FileOper❕◁ProgFolder▷\testfolder❕Create❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\testfolder❗Exist❕DX❕◁Null▷❕
 ECHO.❕TextHost❕◁ProgFolder▷\testfolder has been created.❕Screen❕◁Condit1.1▷❕
-ECHO.
-ECHO.# FileOper item move.
+ECHO.##### FileOper item move.
 ECHO.❕FileOper❕◁ProgFolder▷\test.txt❗◁ProgFolder▷\testfolder❕Move❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\testfolder\test.txt❗Exist❕DX❕◁Null▷❕
 ECHO.❕TextHost❕◁ProgFolder▷\test.txt has been moved into ◁ProgFolder▷\testfolder.❕Screen❕◁Condit1.1▷❕
-ECHO.
-ECHO.# FileOper item rename folder.
+ECHO.##### FileOper item rename folder.
 ECHO.❕FileOper❕◁ProgFolder▷\testfolder❗testfolder2❕Rename❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\testfolder2❗Exist❕DX❕◁Null▷❕
 ECHO.❕TextHost❕◁ProgFolder▷\testfolder has been renamed to ◁ProgFolder▷\testfolder2.❕Screen❕◁Condit1.1▷❕
-ECHO.
-ECHO.# FileOper item delete folder.
+ECHO.##### FileOper item delete folder.
 ECHO.❕FileOper❕◁ProgFolder▷\testfolder2❕Delete❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\testfolder2❗Exist❕DX❕DX❕
 ECHO.❕TextHost❕◁ProgFolder▷\testfolder2 has been deleted.❕Screen❕◁Condit1.2▷❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Execution items❕🪛Session item❕Normal❕Example list❗Item that starts a new winploy session❕
-ECHO.
-ECHO.# TextHost items below are used to generate a new list on-the-fly and to indicate progress. - 'Screen' and 'File' are usable options. When outputting to a file, using the '◁U00▷' and '◁U01▷' variables will create white '❕' and red '❗' columns. Using '◁U0L▷' and '◁U0R▷' creates '◁' and '▷' symbols which can be used for later expansion.
+ECHO.❕Group❕🪟Execution items❕🪛Session item❕Normal❕Example list❗Start a new winploy session❕
+ECHO.##### Session item - Streamlined method of starting a new session.
+ECHO.##### The 'TextHost' items below are used to generate a new list on-the-fly and to indicate the current session. When outputting to a file, using the '◁U00▷' and '◁U01▷' variables will create white '❕' and red '❗' columns. Using '◁U0L▷' and '◁U0R▷' creates '◁' and '▷' symbols which can be used for later expansion.
 ECHO.❕TextHost❕Session Item Output❕Screen❕DX❕
 ECHO.❕TextHost❕Windows Folder: "◁WinTar▷", Registry User: "◁HiveUser▷"❕Screen❕DX❕
 ECHO.❕TextHost❕MENU-SCRIPT❕File❗◁ListFolder▷\testlist.list❕DX❕
 ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Start of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
 ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Windows Folder: "◁U0L▷WinTar◁U0R▷", Registry User: "◁U0L▷HiveUser◁U0R▷"◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
 ECHO.❕TextHost❕◁U00▷TextHost◁U00▷End of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
-ECHO.
-ECHO.# Session item - Using the '-PATH "◁DrvTar▷"' parameter during an active session will reuse the active session's target. Parameters '-VHDX "x.vhdx"' or '-LIVE' are also usable options.
+ECHO.##### Session item - Using the '-PATH "◁DrvTar▷"' parameter during an active session will reuse the active session's target. Parameters '-VHDX "x.vhdx"' or '-LIVE' are also valid options.
 ECHO.❕Session❕-imagemgr -run -list "testlist.list" -path "◁DrvTar▷"❕New❕DX❕
 ECHO.❕FileOper❕◁ListFolder▷\testlist.list❕Delete❕DX❕
 ECHO.❕TextHost❕Session Item End❕Screen❕DX❕
@@ -514,65 +493,150 @@ ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
 ECHO.
 ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Miscellaneous Examples ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 ECHO.
-ECHO.
-ECHO.❕Group❕🪟Miscellaneous Examples❕🎨Theme ☆ ◁Array1.S▷❕Normal❕Example list❗Choose Light or Dark theme❕
+ECHO.❕Group❕🪟Miscellaneous Examples❕🎨Halt Execution❗◁Array1.V▷❕Normal❕Example list❗Choose Light or Dark theme❕
 ECHO.❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
-ECHO.❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕
-ECHO.❕Choice❕Select an option❕🌕Light theme❗🌑Dark theme❕VolaTILE❕
-ECHO.❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-ECHO.
-ECHO.# Halt modifier - Halts all execution when 'HALT' is used in column 4
+ECHO.❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕◁Routine1.V▷❕
+ECHO.❕Choice1❕Select an option❕🌕Light theme❗🌑Dark theme❕VolaTILE❕
+ECHO.❕Branch1❕1❗0❕String❕◁Choice1.I▷❕
+ECHO.##### Halt modifier - Halts all execution when 'HALT' is used in column 4 (Execution time)
 ECHO.❕Choice2❕Select an option❕Halt❗Don't Halt❕VolaTILE❕
-ECHO.❕Array2❕◁Choice2.I▷❕1❗2❕HALT❗DX❕
+ECHO.❕Branch2❕HALT❗DX❕String❕◁Choice2.I▷❕
 ECHO.❕TextHost❕Theme Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕Halt skipped.❕Screen❕◁Array2.S▷❕
-ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-ECHO.❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
+ECHO.❕TextHost❕Halt skipped.❕Screen❕◁Branch2.V▷❕
+ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Branch1.V▷❗Dword❕Create❕DX❕
+ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Branch1.V▷❗Dword❕Create❕DX❕
+ECHO.❕TextHost❕◁Choice1.V▷ ☆ applied.❕Screen❕DX❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
-ECHO.
-ECHO.
 ECHO.
 ECHO.❕Group❕🪟Miscellaneous Examples❕Conditional execution example❕Normal❕Example list❗Conditional execution example❕
-ECHO.
+ECHO.##### The 'Branch' item value output is used conditionally to trigger one of the three 'TextHost' items.
 ECHO.❕Choice❕Select an option❕🪛Choice A❗🪛Choice B❗🪛Choice C❗❕VolaTILE❕
-ECHO.❕Array❕◁Choice1.I▷❕1❗2❗3❕DX❗DX❗DX❕
+ECHO.❕Branch❕DX❗DX❗DX❕String❕◁Choice1.I▷❕
 ECHO.❕TextHost❕Conditional Execution Example Item Output❕Screen❕DX❕
-ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.1▷❕
-ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.2▷❕
-ECHO.❕TextHost❕◁Choice1.S▷ picked.❕Screen❕◁Array1.3▷❕
+ECHO.❕TextHost❕◁Choice1.V▷ picked.❕Screen❕◁Branch1.1▷❕
+ECHO.❕TextHost❕◁Choice1.V▷ picked.❕Screen❕◁Branch1.2▷❕
+ECHO.❕TextHost❕◁Choice1.V▷ picked.❕Screen❕◁Branch1.3▷❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 ECHO.
-ECHO.
-ECHO.
-ECHO.❕Group❕🪟Miscellaneous Examples❕Driver Install❕Normal❕Example list❗Driver item that checks if driver folder exists with announcement❕
-ECHO.
-ECHO.# Installs any drivers located in the folder '◁ProgFolder▷\driver'. Announcement enabled via '📢' prefix.
+ECHO.❕Group❕🪟Miscellaneous Examples❕Driver Install❕Normal❕Example list❗Install drivers located in a specified folder❕
+ECHO.##### Installs any drivers located in the folder '◁ProgFolder▷\driver'. Announcement enabled via '📢' prefix.
 ECHO.❕TextHost❕Driver Item Output❕Screen❕DX❕
 ECHO.❕Condit❕◁ProgFolder▷\driver❗Exist❕DX❕DX❕
 ECHO.❕📢Driver❕◁ProgFolder▷\driver❕Install❕◁Condit1.1▷❕
 ECHO.❕TextHost❕Folder '◁ProgFolder▷\driver' does not exist❕Screen❕◁Condit1.2▷❕
 ECHO.❕TextHost❕          ❕Screen❕DX❕
 EXIT /B
+:BASE_EXAMPLEDISPLAY
+ECHO.MENU-SCRIPT
+ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Dynamic Menu Display Value Test ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO.
+ECHO.##### This is an example of the dynamic menu display. Since it contains only the display items, execution does not perform any actions.
+ECHO.
+ECHO.❕Group❕Array❕Normal❗.I(◁Array1.I▷)  .V(◁Array1.V▷)  .1(◁Array1.1▷)  .2(◁Array1.2▷)  .3(◁Array1.3▷)❕Normal❕
+ECHO.❕📜Array❕AAA❗BBB❗CCC❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕BBB❕
+ECHO.❕Group❕Array❕NullValue❗.I(◁Array1.I▷)  .V(◁Array1.V▷)  .1(◁Array1.1▷)  .2(◁Array1.2▷)  .3(◁Array1.3▷)❕Normal❕
+ECHO.❕📜Array❕◁Null▷❗BBB❗CCC❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕◁Null▷❕
+ECHO.❕Group❕Array❕Else❗.I(◁Array1.I▷)  .V(◁Array1.V▷)  .1(◁Array1.1▷)  .2(◁Array1.2▷)  .3(◁Array1.3▷)❕Normal❕
+ECHO.❕📜Array❕AAA❗BBB❗◁Else▷❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕XXX❕
+ECHO.
+ECHO.❕Group❕Branch❕Int❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕Int❕1❕
+ECHO.❕Group❕Branch❕Hex❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕Hex❕1❕
+ECHO.❕Group❕Branch❕String❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕String❕1❕
+ECHO.❕Group❕Branch❕Raw❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕Raw❕1❕
+ECHO.❕Group❕Branch❕Split❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕:❗Index 1 Selected:Index 2 Selected:Index 3 Selected❕Split❕1❕
+ECHO.❕Group❕Branch❕Match❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕Index 1 Selected❗Index 2 Selected❗Index 3 Selected❕Match❕Index 1 Selected❕
+ECHO.❕Group❕Branch❕Match (NullValue)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕Index 1 Selected❗◁EmptyVar▷❗Index 3 Selected❕Match❕◁Null▷❕
+ECHO.❕Group❕Branch❕Int (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕Int❗Uncond❕1❕
+ECHO.❕Group❕Branch❕Hex (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕Hex❗Uncond❕1❕
+ECHO.❕Group❕Branch❕String (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕String❗Uncond❕1❕
+ECHO.❕Group❕Branch❕Raw (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗◁EmptyVar▷❗0x0003❕Raw❗Uncond❕1❕
+ECHO.❕Group❕Branch❕Split (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕:❗0x00ff:0x0002:0x0003❕Split❗Uncond❕1❕
+ECHO.❕Group❕Branch❕Match (Unconditional)❗.I(◁Branch1.I▷)  .V(◁Branch1.V▷)  .1(◁Branch1.1▷)  .2(◁Branch1.2▷)  .3(◁Branch1.3▷)❕Normal❕
+ECHO.❕📜Branch❕0x00ff❗0x0002❗0x0003❕Match❗Uncond❕0x0002❕
+ECHO.
+ECHO.❕Group❕Condit❕Exist (True)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁DrvTar▷❗Exist❕True❕False❕
+ECHO.❕Group❕Condit❕Exist (False)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁DrvTar▷\Folder123❗Exist❕True❕False❕
+ECHO.❕Group❕Condit❕Not Exist (True)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁DrvTar▷\Folder123❗NExist❕True❕False❕
+ECHO.❕Group❕Condit❕Not Exist (False)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁DrvTar▷❗NExist❕True❕False❕
+ECHO.❕Group❕Condit❕Equal (True)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word❗EQ❗Word❕True❕False❕
+ECHO.❕Group❕Condit❕Equal (False)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word1❗EQ❗Word2❕True❕False❕
+ECHO.❕Group❕Condit❕Equal (NullValue)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁Null▷❗EQ❗◁Null▷❕True❕False❕
+ECHO.❕Group❕Condit❕Equal (Do Nothing)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word❗EQ❗Word❕◁Null▷❕False❕
+ECHO.❕Group❕Condit❕Not Equal (True)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word❗NE❗Word❕True❕False❕
+ECHO.❕Group❕Condit❕Not Equal (False)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word1❗NE❗Word2❕True❕False❕
+ECHO.❕Group❕Condit❕Not Equal (NullValue)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕◁Null▷❗NE❗◁Null▷❕True❕False❕
+ECHO.❕Group❕Condit❕Not Equal (Do Nothing)❗.I(◁Condit1.I▷)  .V(◁Condit1.V▷)  .1(◁Condit1.1▷)  .2(◁Condit1.2▷)❕Normal❕
+ECHO.❕📜Condit❕Word❗NE❗Word❕True❕◁Null▷❕
+ECHO.
+ECHO.❕Group❕Math❕Add❗5 + 5 = ◁Math1.V▷❕Normal❕
+ECHO.❕📜Math❕5❕+❕5❕
+ECHO.❕Group❕Math❕Subtract❗5 - 5 = ◁Math1.V▷❕Normal❕
+ECHO.❕📜Math❕5❕-❕5❕
+ECHO.❕Group❕Math❕Multiply❗5 * 5 = ◁Math1.V▷❕Normal❕
+ECHO.❕📜Math❕5❕*❕5❕
+ECHO.❕Group❕Math❕Divide❗5 / 5 = ◁Math1.V▷❕Normal❕
+ECHO.❕📜Math❕5❕/❕5❕
+ECHO.
+ECHO.❕Group❕Routine❕Registry - Auto❗.I(◁Routine1.I▷)  .V(◁Routine1.V▷)  .1(◁Routine1.1▷)❕Normal❕
+ECHO.❕📜Routine❕◁HiveUser▷\Control Panel\Desktop❗LastUpdated❕Registry❕Auto❕
+ECHO.❕Group❕Routine❕Registry - Int❗.I(◁Routine1.I▷)  .V(◁Routine1.V▷)  .1(◁Routine1.1▷)❕Normal❕
+ECHO.❕📜Routine❕◁HiveUser▷\Control Panel\Desktop❗LastUpdated❕Registry❕Int❕
+ECHO.❕Group❕Routine❕Registry - Hex❗.I(◁Routine1.I▷)  .V(◁Routine1.V▷)  .1(◁Routine1.1▷)❕Normal❕
+ECHO.❕📜Routine❕◁HiveUser▷\Control Panel\Desktop❗LastUpdated❕Registry❕Hex❕
+ECHO.❕Group❕Routine❕Registry - String❗.I(◁Routine1.I▷)  .V(◁Routine1.V▷)  .1(◁Routine1.1▷)❕Normal❕
+ECHO.❕📜Routine❕◁HiveUser▷\Control Panel\Desktop❗LastUpdated❕Registry❕String❕
+ECHO.
+EXIT /B
 :BASE_EXAMPLEQUICK
 ECHO.MENU-SCRIPT QUICK
-ECHO.# * This is an example of a 'Quick' menu. The 'Reference' is always overridden to the current environment, and the target selection screen is skipped. Useful for launching multiple sessions with individual targets or creating an advanced tools menu *
 ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Quick Menu Example ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 ECHO.
+ECHO.##### This is an example of a 'Quick' menu. The "QUICK" paramater is an override to always use the Current Environment (Live).
 ECHO.
-ECHO.❕Group❕🪛QuickMenu Example❕🎨Theme ☆ ◁Array1.S▷❕Normal❕QuickMenu Examples❗Choose Light or Dark theme❕
+ECHO.❕Group❕🪛QuickMenu Example❕🎨Theme❗◁Array1.V▷❕Normal❕QuickMenu Examples❗Choose Light or Dark theme❕
 ECHO.❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
-ECHO.❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕
+ECHO.❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕◁Routine1.V▷❕
 ECHO.❕Choice❕Select an option❕🌕Light theme❗🌑Dark theme❕VolaTILE❕
-ECHO.❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-ECHO.❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
-ECHO.
-ECHO.
+ECHO.❕Array❕1❗2❕1❗0❕◁Choice1.I▷❕
+ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Array1.V▷❗Dword❕Create❕DX❕
+ECHO.❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.V▷❗Dword❕Create❕DX❕
+ECHO.❕TextHost❕◁Choice1.V▷ ☆ applied.❕Screen❕DX❕
 ECHO.
 ECHO.❕Group❕🪛QuickMenu Example❕🪛MultiSession❕Normal❕QuickMenu Examples❗Run a MultiSession❕
+ECHO.##### The 'TextHost' items below are used to generate a new list on-the-fly and to indicate the current session.
 ECHO.❕TextHost❕Windows Folder: "◁WinTar▷", Registry User: "◁HiveUser▷"❕Screen❕DX❕
 ECHO.❕TextHost❕MENU-SCRIPT❕File❗◁ListFolder▷\testlist.list❕DX❕
 ECHO.❕TextHost❕◁U00▷TextHost◁U00▷Start of session 2◁U00▷Screen◁U00▷DX◁U00▷❕File❗◁ListFolder▷\testlist.list❕DX❕
@@ -584,29 +648,40 @@ ECHO.❕FileOper❕◁ListFolder▷\testlist.list❕Delete❕DX❕
 EXIT /B
 :MENU_EXAMPLE_BASE
 ECHO.MENU-SCRIPT QUICK
-ECHO.❗* This is an example of a custom menu for recovery *❗
+ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Custom Recovery Menu Example ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO.
+ECHO.##### This is an example of a custom menu for recovery.
 ECHO.
 ECHO.❕Group❕Recovery Operation Example❕Backup picked vhdx to backup.wim❕Normal❕
 ECHO.❕Picker❕Select a vhdx to backup❕◁ProgFolder▷❗*.vhdx❕VolaTILE❕
-ECHO.❕Condit❕◁ProgFolder▷\◁Picker1.S▷❗Exist❕DX❕DX❕
-ECHO.❕TextHost❕◁ProgFolder▷\◁Picker1.S▷ does not exist.❕Screen❕◁Condit1.2▷❕
+ECHO.❕Condit❕◁ProgFolder▷\◁Picker1.V▷❗Exist❕DX❕DX❕
+ECHO.❕TextHost❕◁ProgFolder▷\◁Picker1.V▷ does not exist.❕Screen❕◁Condit1.2▷❕
 ECHO.❕TextHost❕Deleting backup.wim❕Screen❕◁Condit1.1▷❕
 ECHO.❕FileOper❕◁ImageFolder▷\backup.wim❕Delete❕◁Condit1.1▷❕
-ECHO.❕Session❕-imageproc -vhdx "◁Picker1.S▷" -index 1 -wim "backup.wim" -xlvl fast❕New❕◁Condit1.1▷❕
+ECHO.❕Session❕-imageproc -vhdx "◁Picker1.V▷" -index 1 -wim "backup.wim" -xlvl fast❕New❕◁Condit1.1▷❕
 ECHO.❕Command❕PAUSE❕Normal❕DX❕
 ECHO.
 ECHO.❕Group❕Recovery Operation Example❕Restore picked wim to current.vhdx❕Normal❕
 ECHO.❕Picker❕Select a wim to restore❕◁ImageFolder▷❗*.wim❕VolaTILE❕
-ECHO.❕Condit❕◁ProgFolder▷\◁Picker1.S▷❗Exist❕DX❕DX❕
-ECHO.❕TextHost❕◁ImageFolder▷\◁Picker1.S▷ does not exist.❕Screen❕◁Condit1.2▷❕
+ECHO.❕Condit❕◁ProgFolder▷\◁Picker1.V▷❗Exist❕DX❕DX❕
+ECHO.❕TextHost❕◁ImageFolder▷\◁Picker1.V▷ does not exist.❕Screen❕◁Condit1.2▷❕
 ECHO.❕TextHost❕Deleting current.vhdx❕Screen❕◁Condit1.1▷❕
 ECHO.❕FileOper❕◁ProgFolder▷\current.vhdx❕Delete❕◁Condit1.1▷❕
-ECHO.❕Session❕-imageproc -wim "◁Picker1.S▷" -index 1 -vhdx "current.vhdx" -size 25❕New❕◁Condit1.1▷❕
+ECHO.❕Session❕-imageproc -wim "◁Picker1.V▷" -index 1 -vhdx "current.vhdx" -size 25❕New❕◁Condit1.1▷❕
 ECHO.❕Command❕PAUSE❕Normal❕DX❕
 EXIT /B
 :MENU_EXAMPLE_EXEC
 ECHO.MENU-SCRIPT
-ECHO.❗* This is an example of a reboot to restore scenerio as an execution list. Completion depends on whether 'backup.wim' exists *❗
+ECHO.
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO. ☆ Automated Reboot-To-Restore Example ☆
+ECHO.▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
+ECHO.
+ECHO.##### This is an example of an automated reboot to restore scenerio as an execution list.
+ECHO.##### Completion depends on whether 'backup.wim' exists *❗
 ECHO.
 ECHO.❕Condit❕◁ImageFolder▷\backup.wim❗Exist❕DX❕DX❕
 ECHO.❕TextHost❕ECHO.◁ImageFolder▷\backup.wim does not exist.❕Screen❕◁Condit1.2▷❕
@@ -673,7 +748,7 @@ SET "@1=%@2%"&SET "@2=%@3%"&SET "@3=%@4%"&SET "@4=%@1%"&CALL:TIMER_POINT3&SET /A
 FOR %%a in (1 2 3 4 5 6 7 8 9 B T X) DO (SET "@T%%a="&SET "@X%%a="&SET "@B%%a="&SET "@%%a=")
 CLS&EXIT /B
 :SETS_LIST
-SET SETS_LIST=REFERENCE BOOTLOADER GUI_LAUNCH GUI_RESUME GUI_SCALE GUI_CONFONT GUI_CONFONTSIZE GUI_CONTYPE GUI_CONCONFIRM GUI_FONTSIZE GUI_LVFONTSIZE GUI_LVWIDTH GUI_TXT_FORE GUI_TXT_BACK GUI_BTN_COLOR GUI_HLT_COLOR GUI_BG_COLOR GUI_PAG_COLOR PAD_BOX PAD_TYPE PAD_SIZE PAD_SEQ TXT_COLOR ACC_COLOR BTN_COLOR COMPRESS SAFE_EXCLUDE HOST_HIDE PE_WALLPAPER BOOT_TIMEOUT VHDX_SLOTX VHDX_SLOT0 VHDX_SLOT1 VHDX_SLOT2 VHDX_SLOT3 VHDX_SLOT4 VHDX_SLOT5 ADDFILE_0 ADDFILE_1 ADDFILE_2 ADDFILE_3 ADDFILE_4 ADDFILE_5 ADDFILE_6 ADDFILE_7 ADDFILE_8 ADDFILE_9 HOTKEY_1 SHORT_1 HOTKEY_2 SHORT_2 HOTKEY_3 SHORT_3 MENU_MODE MENU_LIST APPX_SKIP COMP_SKIP SVC_SKIP SXS_SKIP DEBUG
+SET SETS_LIST=REFERENCE BOOTLOADER GUI_LAUNCH GUI_RESUME GUI_SCALE GUI_CONFONT GUI_CONFONTSIZE GUI_CONTYPE GUI_CONCONFIRM GUI_FONTSIZE GUI_LVFONTSIZE GUI_TXT_FORE GUI_TXT_BACK GUI_BTN_COLOR GUI_HLT_COLOR GUI_BG_COLOR GUI_PAG_COLOR LIST_WIDTH PAD_BOX PAD_TYPE PAD_SIZE PAD_SEQ TXT_COLOR ACC_COLOR BTN_COLOR COMPRESS SAFE_EXCLUDE HOST_HIDE PE_WALLPAPER BOOT_TIMEOUT VHDX_SLOTX VHDX_SLOT0 VHDX_SLOT1 VHDX_SLOT2 VHDX_SLOT3 VHDX_SLOT4 VHDX_SLOT5 ADDFILE_0 ADDFILE_1 ADDFILE_2 ADDFILE_3 ADDFILE_4 ADDFILE_5 ADDFILE_6 ADDFILE_7 ADDFILE_8 ADDFILE_9 HOTKEY_1 SHORT_1 HOTKEY_2 SHORT_2 HOTKEY_3 SHORT_3 MENU_MODE MENU_LIST APPX_SKIP COMP_SKIP SVC_SKIP SXS_SKIP DEBUG
 EXIT /B
 :SETS_LOAD
 IF EXIST "winploy.ini" FOR /F "USEBACKQ TOKENS=1-1* DELIMS==" %%a in (winploy.ini) DO (IF NOT "%%a"=="   " SET "%%a=%%b")
@@ -704,6 +779,7 @@ IF NOT DEFINED BTN_COLOR SET "BTN_COLOR=7"
 IF NOT DEFINED TXT_COLOR SET "TXT_COLOR=0"
 IF NOT DEFINED VHDX_SIZE SET "VHDX_SIZE=25"
 IF NOT DEFINED REFERENCE SET "REFERENCE=LIVE"
+IF NOT DEFINED LIST_WIDTH SET "LIST_WIDTH=50"
 IF NOT DEFINED PAD_SIZE SET "PAD_SIZE=LARGE"
 IF NOT DEFINED PAD_BOX SET "PAD_BOX=ENABLED"
 IF NOT DEFINED PAD_SEQ SET "PAD_SEQ=0000000000"
@@ -1167,6 +1243,17 @@ IF NOT EXIST "%$LIST_FILE%" GOTO:LIST_FILE_SKIP
 SET "$HEAD_CHECK=%$LIST_FILE%"&&CALL:GET_HEADER
 IF DEFINED ERROR GOTO:LIST_FILE_SKIP
 IF DEFINED $ITEMSTOP CALL:ITEMSTOP
+SET "LIST_WIDTHZ="&&SET "LIST_WIDTHX=!LIST_WIDTH!"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "90" SET "LIST_WIDTHZ=40"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "80" SET "LIST_WIDTHZ=35"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "70" SET "LIST_WIDTHZ=30"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "60" SET "LIST_WIDTHZ=25"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "50" SET "LIST_WIDTHZ=20"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "40" SET "LIST_WIDTHZ=15"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "30" SET "LIST_WIDTHZ=10"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "20" SET "LIST_WIDTHZ=5"
+IF NOT DEFINED LIST_WIDTHZ IF "!LIST_WIDTHX!" GEQ "10" SET "LIST_WIDTHZ=0"
+SET /A "LIST_WIDTHX-=!LIST_WIDTHZ!"&&SET "$CHARXNTX=!LIST_WIDTHX!"&&SET /A "$CHARXNTX+=20"
 COPY /Y "%$LIST_FILE%" "$TEMP">NUL 2>&1
 SET "$VCLM2_LAST="&&SET "$SUBGROUP_LAST="&&SET "$LIST_FILEX="&&SET "$LIST_FILEZ="&&IF EXIST "$TEMP" FOR /F "TOKENS=1-9 SKIP=1 DELIMS=%U00%" %%1 in ($TEMP) DO (
 IF /I "%%1"=="GROUP" IF "%$LIST_SCOPE%"=="GROUP" SET "$LIST_FILEX=1"&&SET "$LIST_FILEZ="
@@ -1174,10 +1261,10 @@ IF /I "%%1"=="GROUP" IF "%$LIST_SCOPE%"=="SUBGROUP" IF NOT "%%2"=="%$ONLY2%" SET
 IF /I "%%1"=="GROUP" IF "%$LIST_SCOPE%"=="SUBGROUP" IF "%%2"=="%$ONLY2%" SET "$LIST_FILEX=1"&&IF /I NOT "%REFERENCE%"=="DISABLED" SET "$LIST_FILEZ=1"
 IF DEFINED $LIST_FILEZ IF NOT "%%1"=="" FOR /F "TOKENS=* DELIMS=📜" %%░ IN ("%%1") DO (IF NOT "%%1"=="%%░" SET "$VCLMX=%%░"&&CALL:LIST_FILEX_SKIP)
 IF DEFINED $LIST_FILEX SET "$LIST_FILEX="&&SET "$VCLM1=%%1"&&SET "$VCLM2=%%2"&&SET "$VCLM3=%%3"&&SET "$VCLM4=%%4"&&SET "$VCLM5=%%5"&&SET "$VCLM6=%%6"&&SET "$VCLM7=%%7"&&SET "$VCLM8=%%8"&&SET "$VCLM9=%%9"&&CALL:LIST_FILEX)
-IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=50"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=!$CHARXNTX!"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
 IF "%%B"=="" SET "$LISTP01=%%A"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR
 IF NOT "%%B"=="" SET "$LISTP01=%%A"&SET "$LISTP02=%%B"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
-IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR %%░ in (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNSX) ELSE (SET "$SPACEX=!$SPACEX! "))
+IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR /L %%░ in (1,1,!LIST_WIDTHX!) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNSX) ELSE (SET "$SPACEX=!$SPACEX! "))
 :CHARFNSX
 IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP02 ECHO. !$LISTP01!!$SPACEX!!$LISTP02!
 IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP01 IF NOT DEFINED $LISTP02 ECHO. !$LISTP01!
@@ -1206,10 +1293,10 @@ IF "%$LIST_SCOPE%"=="GROUP" IF DEFINED $VCLM2 FOR /F "TOKENS=*" %%░ IN ("!$VCL
 SET "$VCLM2_LAST=%%░")
 SET /A "$XNT+=1"
 IF "%$LIST_SCOPE%"=="GROUP" IF DEFINED $VCLM2 FOR /F "TOKENS=*" %%░ IN ("!$VCLM2!") DO (ECHO. %CT%^( %CB%%$XNT%%CT% ^) %%░%CT%)
-IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=50"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
+IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:◁=%%!"&&SET "$SUBGROUP_LAST=!$SUBGROUP_LAST:▷=%%!"&&CALL SET "$SUBGROUP_LAST=!$SUBGROUP_LAST!"&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%A IN ("!$SUBGROUP_LAST!") DO (SET "$LISTP01="&&SET "$LISTP02="&&SET "$CHARLMT="&&SET "$CHARXNT=!$CHARXNTX!"&&FOR /F "DELIMS=" %%░ in ('%CMD% /D /U /C ECHO."%%A"^| FIND /V ""') do (SET /A "$CHARXNT-=1"&&IF "!$CHARXNT!"=="0" SET "$CHARLMT=1")
 IF "%%B"=="" SET "$LISTP01=%%A"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR
 IF NOT "%%B"=="" SET "$LISTP01=%%A"&SET "$LISTP02=%%B"&IF /I NOT "%REFERENCE%"=="DISABLED" CALL:SESSION_CLEAR)
-IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR %%░ in (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNS) ELSE (SET "$SPACEX=!$SPACEX! "))
+IF DEFINED $LISTP02 SET "$SPACEX= "&&IF NOT DEFINED $CHARLMT FOR /L %%░ in (1,1,!LIST_WIDTHX!) do (IF "%%░"=="!$CHARXNT!" (GOTO:CHARFNS) ELSE (SET "$SPACEX=!$SPACEX! "))
 :CHARFNS
 IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP02 ECHO. !$LISTP01!!$SPACEX!!$LISTP02!
 IF "%$LIST_SCOPE%"=="SUBGROUP" IF DEFINED $SUBGROUP_LAST IF DEFINED $LISTP01 IF NOT DEFINED $LISTP02 ECHO. !$LISTP01!
@@ -1450,8 +1537,8 @@ EXIT /B
 CLS&&CALL:SETS_HANDLER&&CALL:PAD_LINE&&SET "$BOX=RT"&&CALL:BOX_DISP
 ECHO.                              %U21% Settings&&ECHO.&&ECHO.
 ECHO. (%CB% 1 %CT%) %U12% Appearance&&ECHO. (%CB% 2 %CT%) %U02% Folder Layout
-IF NOT "%PROG_MODE%"=="GUI" ECHO. (%CB% 3 %CT%) %U04% Bootloader&&ECHO. (%CB% 4 %CT%) %U15% Shortcuts
-IF "%PROG_MODE%"=="RAMDISK" ECHO. (%CB% 5 %CT%) %U19% Host Hide&&ECHO. (%CB% 6 %CT%) %U07% Update
+IF NOT "%PROG_MODE%"=="GUI" ECHO. (%CB% 3 %CT%) %U04% Bootloader&&ECHO. (%CB% 4 %CT%) %U15% Shortcuts&&ECHO. (%CB% 5 %CT%) %U13% ListViewer Width
+IF "%PROG_MODE%"=="RAMDISK" ECHO. (%CB% 6 %CT%) %U19% Host Hide&&ECHO. (%CB% 7 %CT%) %U07% Update
 ECHO. (%CB% . %CT%) %U17% Clear Settings&&IF "%PROG_MODE%"=="RAMDISK" ECHO. (%CB% * %CT%) %U01% %COLOR2%Enable Custom Menu%CT%
 ECHO.&&ECHO.&&ECHO.&&SET "$BOX=RB"&&CALL:BOX_DISP&&CALL:PAD_LINE&&CALL:PAD_PREV&&SET "$CHECK=MENU"&&CALL:MENU_SELECT
 IF NOT DEFINED SELECT IF DEFINED MENU_EXIT GOTO:QUIT
@@ -1465,8 +1552,9 @@ IF "%SELECT%"=="1" GOTO:APPEARANCE
 IF "%SELECT%"=="2" CALL:FOLDER_MODE&SET "SELECT="
 IF "%SELECT%"=="3" IF NOT "%PROG_MODE%"=="GUI" CALL:BOOTSELECT&SET "SELECT="
 IF "%SELECT%"=="4" IF NOT "%PROG_MODE%"=="GUI" GOTO:SHORTCUTS
-IF "%SELECT%"=="5" IF "%PROG_MODE%"=="RAMDISK" CALL:HOSTHIDE&SET "SELECT="
-IF "%SELECT%"=="6" IF "%PROG_MODE%"=="RAMDISK" GOTO:UPDATE_RECOVERY
+IF "%SELECT%"=="5" IF NOT "%PROG_MODE%"=="GUI" CALL:LISTWIDTH&SET "SELECT="
+IF "%SELECT%"=="6" IF "%PROG_MODE%"=="RAMDISK" CALL:HOSTHIDE&SET "SELECT="
+IF "%SELECT%"=="7" IF "%PROG_MODE%"=="RAMDISK" GOTO:UPDATE_RECOVERY
 GOTO:SETTINGS_MENU
 :HOSTHIDE
 SET "$HEADERS=                        %U15% Hide Host Partition %U01% %U01%                           Current ☆ %HOST_HIDE% %U01% %U01%                           Select an option"&&SET "$CHOICE_LIST=Enable%U01%Disable"&&CALL:CHOICE_BOX
@@ -1475,6 +1563,13 @@ IF DEFINED ERROR EXIT /B
 IF "%SELECT%"=="1" SET "HOST_HIDE=ENABLED"&&ECHO.           The vhdx host partition will be hidden upon exit.&&ECHO.                     Boot into recovery to revert.
 IF "%SELECT%"=="2" SET "HOST_HIDE=DISABLED"&&ECHO.         The vhdx host partition will not be hidden upon exit.&&ECHO.                     Boot into recovery to revert.
 ECHO.&&ECHO.&&SET "$BOX=RB"&&CALL:BOX_DISP&&CALL:PAD_LINE&&CALL:PAUSED&SET "SELECT="
+EXIT /B
+:LISTWIDTH
+SET "$HEADERS=                          %U13% ListViewer Width%U01% %U01%                             Current ☆ %LIST_WIDTH% %U01% %U01%                          Select a bootloader"&&SET "$CHOICE_LIST=25%U01%50%U01%75"&&CALL:CHOICE_BOX
+IF DEFINED ERROR EXIT /B
+IF "%SELECT%"=="1" SET "LIST_WIDTH=25"
+IF "%SELECT%"=="2" SET "LIST_WIDTH=50"
+IF "%SELECT%"=="3" SET "LIST_WIDTH=75"
 EXIT /B
 :BOOTSELECT
 IF NOT EXIST "%CacheFolder%\boot.efi" SET "EFI_PRESENT="
@@ -1996,8 +2091,8 @@ FOR %%● in (%LIST_ITEMS_EXECUTE%) DO (IF /I "%%●"=="!COLUMN1!" SET "$ITEM_TY
 FOR %%● in (%LIST_ITEMS_BUILDER%) DO (IF /I "%%●"=="!COLUMN1!" SET "$ITEM_TYPE=BUILDER")
 IF NOT DEFINED $ITEM_TYPE EXIT /B
 IF /I "!COLUMN1!"=="GROUP" CALL:SESSION_CLEAR
-IF "!$ITEM_TYPE!"=="BUILDER" FOR %%● in (ARRAY MATH STRING CONDIT PROMPT CHOICE PICKER ROUTINE INFO) DO (IF /I "%%●"=="!COLUMN1!" SET "COLUMN1=!COLUMN1!1")
-IF "!$ITEM_TYPE!"=="BUILDER" CALL:SCRO_QUEUE&&FOR %%○ in (1 2 3 4 5 6 7 8 9 I S) DO (SET "!COLUMN1!.%%○=")
+IF "!$ITEM_TYPE!"=="BUILDER" FOR %%● in (ARRAY MATH BRANCH CONDIT PROMPT CHOICE PICKER ROUTINE INFO) DO (IF /I "%%●"=="!COLUMN1!" SET "COLUMN1=!COLUMN1!1")
+IF "!$ITEM_TYPE!"=="BUILDER" CALL:SCRO_QUEUE&&FOR %%○ in (1 2 3 4 5 6 7 8 9 I V) DO (SET "!COLUMN1!.%%○=")
 IF "!$ITEM_TYPE!"=="BUILDER" FOR /F "TOKENS=1 DELIMS=123456789" %%● IN ("!COLUMN1!") DO (CALL:%%●_ITEM)
 IF "!$ITEM_TYPE!"=="EXECUTE" SET "$INPUT=!COLUMN4!"&&SET "$OUTPUT=COLUMN4"&&CALL:EXPAND_INPUT
 IF "!$ITEM_TYPE!"=="EXECUTE" IF "!COLUMN4!"=="HALT" SET "$HALT=1"&&SET "COLUMN4="
@@ -2044,22 +2139,22 @@ IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 in ("!$QCLM2$!%U01%!$QCLM3$!") DO (SET "GROUP=%%1"&&SET "SUBGROUP=%%2")
 IF DEFINED $QCLM7$ FOR /F "TOKENS=*" %%● IN ("!$QCLM7$!") DO (SET "CHOICE0.I=%%●"
-FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "%%●"=="%%○" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM6$!") DO (SET "CHOICE0.S=%%%$QCLM7$%"&&SET "CHOICE0.%%●=%%%$QCLM7$%")))
-FOR %%● in (S I) DO (IF NOT DEFINED CHOICE0.%%● SET "CHOICE0.I="&&SET "CHOICE0.S=")
+FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "%%●"=="%%○" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM6$!") DO (SET "CHOICE0.V=%%%$QCLM7$%"&&SET "CHOICE0.%%●=%%%$QCLM7$%")))
+::FOR %%● in (I V) DO (IF NOT DEFINED CHOICE0.%%● SET "CHOICE0.I="&&SET "CHOICE0.V=")
 EXIT /B
 :PICKER_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="PICKER" SET "$QCLM1$=!$QCLM1$!1"
-FOR /F "TOKENS=*" %%○ in ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=%%○"&&SET "!$QCLM1$!.S=%%○")
+FOR /F "TOKENS=*" %%○ in ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=%%○"&&SET "!$QCLM1$!.V=%%○")
 EXIT /B
 :PROMPT_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="PROMPT" SET "$QCLM1$=!$QCLM1$!1"
-FOR /F "TOKENS=*" %%○ in ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=%%○"&&SET "!$QCLM1$!.S=%%○")
+FOR /F "TOKENS=*" %%○ in ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=%%○"&&SET "!$QCLM1$!.V=%%○")
 EXIT /B
 :CHOICE_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
@@ -2067,17 +2162,17 @@ IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="CHOICE" SET "$QCLM1$=!$QCLM1$!1"
 FOR /F "TOKENS=*" %%○ IN ("!$QCLM4$!") DO (SET "!$QCLM1$!.I=%%○"
-FOR %%◌ in (1 2 3 4 5 6 7 8 9) DO (IF "%%○"=="%%◌" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM3$!") DO (SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.%%◌=%%%$QCLM4$%")))
-FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
+FOR %%◌ in (1 2 3 4 5 6 7 8 9) DO (IF "%%○"=="%%◌" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%1 IN ("!$QCLM3$!") DO (SET "!$QCLM1$!.V=%%%$QCLM4$%"&&SET "!$QCLM1$!.%%◌=%%%$QCLM4$%")))
+::FOR %%○ in (I V) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.V=")
 EXIT /B
 :EXPANDOFLEX
 IF DEFINED $NO_QUOTE SET "$NO_QUOTE="&&SET "$INPUT=!$INPUT:"=!"
 SET "!$OUTPUT!0=!$INPUT!"&&FOR /F "TOKENS=1-9 DELIMS=%DELIMS%" %%a in ("!$INPUT!") DO (SET "PART1=%%a"&&SET "PART2=%%b"&&SET "PART3=%%c"&&SET "PART4=%%d"&&SET "PART5=%%e"&&SET "PART6=%%f"&&SET "PART7=%%g"&&SET "PART8=%%h"&&SET "PART9=%%i")
 FOR %%● in (1 2 3 4 5 6 7 8 9) DO (SET "$PART%%●="&&SET "!$OUTPUT!%%●="&&SET "$!$OUTPUT!%%●="&&SET "$!$OUTPUT!%%●$="&&IF DEFINED PART%%● SET "!$OUTPUT!%%●=!PART%%●!"&&SET "$PART%%●=!PART%%●:◁=%%!"&&SET "$PART%%●=!$PART%%●:▷=%%!"&&SET "$!$OUTPUT!%%●=!$PART%%●!"&&CALL SET "$!$OUTPUT!%%●$=!$PART%%●!"
 IF DEFINED PART%%● IF NOT DEFINED $NULLED IF NOT DEFINED $!$OUTPUT!%%●$ SET "$!$OUTPUT!%%●$=!PART%%●!"
-IF DEFINED PART%%● IF DEFINED $NULLED SET "$NULLED="&&IF NOT DEFINED $!$OUTPUT!%%●$ SET "$!$OUTPUT!%%●$=◁Null▷")
+IF DEFINED PART%%● IF DEFINED $NULLED IF NOT DEFINED $!$OUTPUT!%%●$ SET "$!$OUTPUT!%%●$=◁Null▷")
 IF "!$OUTPUT!"=="QCLM" SET "$QCLM1$=!$QCLM1$:📜=!"&&SET "$QCLM1$=!$QCLM1$:📢=!"
-FOR %%● in ($INPUT $OUTPUT) DO (SET "%%●=")
+FOR %%● in ($INPUT $OUTPUT $NULLED) DO (SET "%%●=")
 EXIT /B
 :EXPAND_INPUT
 FOR %%● in ($INPUT $OUTPUT) DO (IF NOT DEFINED %%● SET "$INPUT_OG="&&SET "$INPUT="&&SET "$OUTPUT="&&SET "$NO_QUOTE="&&EXIT /B)
@@ -2149,89 +2244,85 @@ IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="ARRAY" SET "$QCLM1$=!$QCLM1$!1"
-SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=$QCLM2$"&&SET "$NULLED=1"&&CALL:EXPAND_INPUT
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM4!"&&SET "$OUTPUT=ACTN"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM3!"&&SET "$OUTPUT=MATCH"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I NOT "!MATCH1!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.S=!$ACTN1$!"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&EXIT /B
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I NOT "!MATCH2!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH2$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.S=!$ACTN2$!"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&EXIT /B
-IF /I NOT "!ACTN3!"=="◁NULL▷" IF /I NOT "!MATCH3!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH3$!" SET "!$QCLM1$!.I=3"&&SET "!$QCLM1$!.S=!$ACTN3$!"&&SET "!$QCLM1$!.3=!$ACTN3$!"&&EXIT /B
-IF /I NOT "!ACTN4!"=="◁NULL▷" IF /I NOT "!MATCH4!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH4$!" SET "!$QCLM1$!.I=4"&&SET "!$QCLM1$!.S=!$ACTN4$!"&&SET "!$QCLM1$!.4=!$ACTN4$!"&&EXIT /B
-IF /I NOT "!ACTN5!"=="◁NULL▷" IF /I NOT "!MATCH5!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH5$!" SET "!$QCLM1$!.I=5"&&SET "!$QCLM1$!.S=!$ACTN5$!"&&SET "!$QCLM1$!.5=!$ACTN5$!"&&EXIT /B
-IF /I NOT "!ACTN6!"=="◁NULL▷" IF /I NOT "!MATCH6!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH6$!" SET "!$QCLM1$!.I=6"&&SET "!$QCLM1$!.S=!$ACTN6$!"&&SET "!$QCLM1$!.6=!$ACTN6$!"&&EXIT /B
-IF /I NOT "!ACTN7!"=="◁NULL▷" IF /I NOT "!MATCH7!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH7$!" SET "!$QCLM1$!.I=7"&&SET "!$QCLM1$!.S=!$ACTN7$!"&&SET "!$QCLM1$!.7=!$ACTN7$!"&&EXIT /B
-IF /I NOT "!ACTN8!"=="◁NULL▷" IF /I NOT "!MATCH8!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH8$!" SET "!$QCLM1$!.I=8"&&SET "!$QCLM1$!.S=!$ACTN8$!"&&SET "!$QCLM1$!.8=!$ACTN8$!"&&EXIT /B
-IF /I NOT "!ACTN9!"=="◁NULL▷" IF /I NOT "!MATCH9!"=="◁ELSE▷" IF /I "!$QCLM2$!"=="!$MATCH9$!" SET "!$QCLM1$!.I=9"&&SET "!$QCLM1$!.S=!$ACTN9$!"&&SET "!$QCLM1$!.9=!$ACTN9$!"&&EXIT /B
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=MATCH"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM3!"&&SET "$OUTPUT=ACTN"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
+SET "$INPUT=!QCLM4!"&&SET "$OUTPUT=$QCLM4$"&&SET "$NULLED=1"&&CALL:EXPAND_INPUT
+IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I NOT "!MATCH1!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.V=!$ACTN1$!"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&EXIT /B
+IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I NOT "!MATCH2!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH2$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.V=!$ACTN2$!"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&EXIT /B
+IF /I NOT "!ACTN3!"=="◁NULL▷" IF /I NOT "!MATCH3!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH3$!" SET "!$QCLM1$!.I=3"&&SET "!$QCLM1$!.V=!$ACTN3$!"&&SET "!$QCLM1$!.3=!$ACTN3$!"&&EXIT /B
+IF /I NOT "!ACTN4!"=="◁NULL▷" IF /I NOT "!MATCH4!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH4$!" SET "!$QCLM1$!.I=4"&&SET "!$QCLM1$!.V=!$ACTN4$!"&&SET "!$QCLM1$!.4=!$ACTN4$!"&&EXIT /B
+IF /I NOT "!ACTN5!"=="◁NULL▷" IF /I NOT "!MATCH5!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH5$!" SET "!$QCLM1$!.I=5"&&SET "!$QCLM1$!.V=!$ACTN5$!"&&SET "!$QCLM1$!.5=!$ACTN5$!"&&EXIT /B
+IF /I NOT "!ACTN6!"=="◁NULL▷" IF /I NOT "!MATCH6!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH6$!" SET "!$QCLM1$!.I=6"&&SET "!$QCLM1$!.V=!$ACTN6$!"&&SET "!$QCLM1$!.6=!$ACTN6$!"&&EXIT /B
+IF /I NOT "!ACTN7!"=="◁NULL▷" IF /I NOT "!MATCH7!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH7$!" SET "!$QCLM1$!.I=7"&&SET "!$QCLM1$!.V=!$ACTN7$!"&&SET "!$QCLM1$!.7=!$ACTN7$!"&&EXIT /B
+IF /I NOT "!ACTN8!"=="◁NULL▷" IF /I NOT "!MATCH8!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH8$!" SET "!$QCLM1$!.I=8"&&SET "!$QCLM1$!.V=!$ACTN8$!"&&SET "!$QCLM1$!.8=!$ACTN8$!"&&EXIT /B
+IF /I NOT "!ACTN9!"=="◁NULL▷" IF /I NOT "!MATCH9!"=="◁ELSE▷" IF /I "!$QCLM4$!"=="!$MATCH9$!" SET "!$QCLM1$!.I=9"&&SET "!$QCLM1$!.V=!$ACTN9$!"&&SET "!$QCLM1$!.9=!$ACTN9$!"&&EXIT /B
 SET "$MATCH_XNT="&&FOR %%□ IN (1 2 3 4 5 6 7 8 9) DO (IF DEFINED MATCH%%□ SET "$MATCH_XNT=%%□")
 SET "ACTNX=!ACTN%$MATCH_XNT%!"&&SET "$ACTNX$=!$ACTN%$MATCH_XNT%$!"&&SET "MATCHX=!MATCH%$MATCH_XNT%!"&&SET "$MATCHX$=!$MATCH%$MATCH_XNT%$!"
-IF /I NOT "!ACTNX!"=="◁NULL▷" IF /I "!MATCHX!"=="◁ELSE▷" SET "!$QCLM1$!.I=%$MATCH_XNT%"&&SET "!$QCLM1$!.S=!$ACTNX$!"&&SET "!$QCLM1$!.%$MATCH_XNT%=!$ACTNX$!"
+IF /I NOT "!ACTNX!"=="◁NULL▷" IF /I "!MATCHX!"=="◁ELSE▷" SET "!$QCLM1$!.I=%$MATCH_XNT%"&&SET "!$QCLM1$!.V=!$ACTNX$!"&&SET "!$QCLM1$!.%$MATCH_XNT%=!$ACTNX$!"
 EXIT /B
-:STRING_ITEM
+:BRANCH_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
-IF /I "!$QCLM1$!"=="STRING" SET "$QCLM1$=!$QCLM1$!1"
-SET "$PASS="&&FOR %%□ IN (STRING INT32 INT64 HEX32 HEX64 SPLIT) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
-IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not STRING, INT32, INT64, HEX32, HEX64, or SPLIT.&&EXIT /B
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
-IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C'&&EXIT /B)
-IF /I "!$QCLM3$!"=="SPLIT" SET "DELIMS=!$ROUT1$!"&&SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX&GOTO:STRING_STRING
-FOR %%□ IN (STRING INT32 INT64 HEX32 HEX64) DO (IF /I "!$QCLM3$!"=="%%□" GOTO:STRING_%%□)
-:STRING_INT32
-IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-GOTO:STRING_STRING
-:STRING_INT64
-IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-GOTO:STRING_STRING
-:STRING_HEX32
-IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-GOTO:STRING_STRING
-:STRING_HEX64
-IF DEFINED $ROUT1$ SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT2$ SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT3$ SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT4$ SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT5$ SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT6$ SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT7$ SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT8$ SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED $ROUT9$ SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-GOTO:STRING_STRING
-:STRING_STRING
-IF DEFINED $ROUT1$ SET "!$QCLM1$!.1=!$ROUT1$!"
-IF DEFINED $ROUT2$ SET "!$QCLM1$!.2=!$ROUT2$!"
-IF DEFINED $ROUT3$ SET "!$QCLM1$!.3=!$ROUT3$!"
-IF DEFINED $ROUT4$ SET "!$QCLM1$!.4=!$ROUT4$!"
-IF DEFINED $ROUT5$ SET "!$QCLM1$!.5=!$ROUT5$!"
-IF DEFINED $ROUT6$ SET "!$QCLM1$!.6=!$ROUT6$!"
-IF DEFINED $ROUT7$ SET "!$QCLM1$!.7=!$ROUT7$!"
-IF DEFINED $ROUT8$ SET "!$QCLM1$!.8=!$ROUT8$!"
-IF DEFINED $ROUT9$ SET "!$QCLM1$!.9=!$ROUT9$!"
-FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="%%○" SET "!$QCLM1$!.I=%%○"&&SET "!$QCLM1$!.S=!$ROUT%%○$!")
-FOR %%○ in (S I) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.S=")
+IF /I "!$QCLM1$!"=="BRANCH" SET "$QCLM1$=!$QCLM1$!1"
+SET "$UNCOND="&&FOR /F "TOKENS=1-2 DELIMS=%U01%" %%a in ("!$QCLM3$!") DO (SET "$QCLM3$=%%a"&&IF /I "%%b"=="UNCOND" SET "$UNCOND=1")
+SET "$PASS="&&FOR %%□ IN (STRING INT HEX SPLIT RAW MATCH) DO (IF /I "!$QCLM3$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS SET "$UNCOND="&&ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 is not STRING, RAW, INT, HEX, SPLIT, or MATCH.&&EXIT /B
+IF /I NOT "!$QCLM3$!"=="RAW" SET "$INPUT=!QCLM4!"&&SET "$OUTPUT=$QCLM4$"&&SET "$NULLED=1"&&CALL:EXPAND_INPUT
+IF /I NOT "!$QCLM3$!"=="RAW" SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=ROUT"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
+IF /I "!$QCLM3$!"=="RAW" FOR %%□ IN (1 2 3 4 5 6 7 8 9) DO (SET "$ROUT%%□$=")
+IF /I "!$QCLM3$!"=="RAW" FOR /F "TOKENS=1-9 DELIMS=%U01%" %%a in ("!QCLM2!") DO (SET "$ROUT1$=%%a"&&SET "$ROUT2$=%%b"&&SET "$ROUT3$=%%c"&&SET "$ROUT4$=%%d"&&SET "$ROUT5$=%%e"&&SET "$ROUT6$=%%f"&&SET "$ROUT7$=%%g"&&SET "$ROUT8$=%%h"&&SET "$ROUT9$=%%i")
+IF /I "!$QCLM3$!"=="SPLIT" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %%□ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 is not valid. Example: ':❗A:B:C'&&SET "$UNCOND="&&EXIT /B)
+IF /I "!$QCLM3$!"=="SPLIT" SET "DELIMS=!$ROUT1$!"&&SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=ROUT"&&CALL:EXPANDOFLEX
+FOR %%□ IN (STRING INT HEX MATCH RAW SPLIT) DO (IF /I "!$QCLM3$!"=="%%□" GOTO:BRANCH_%%□)
+:BRANCH_INT
+:BRANCH_HEX
+IF DEFINED $ROUT1$ IF /I NOT "!$ROUT1$!"=="◁NULL▷" SET "$INPUT=!$ROUT1$!"&&SET "$OUTPUT=$ROUT1$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT2$ IF /I NOT "!$ROUT2$!"=="◁NULL▷" SET "$INPUT=!$ROUT2$!"&&SET "$OUTPUT=$ROUT2$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT3$ IF /I NOT "!$ROUT3$!"=="◁NULL▷" SET "$INPUT=!$ROUT3$!"&&SET "$OUTPUT=$ROUT3$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT4$ IF /I NOT "!$ROUT4$!"=="◁NULL▷" SET "$INPUT=!$ROUT4$!"&&SET "$OUTPUT=$ROUT4$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT5$ IF /I NOT "!$ROUT5$!"=="◁NULL▷" SET "$INPUT=!$ROUT5$!"&&SET "$OUTPUT=$ROUT5$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT6$ IF /I NOT "!$ROUT6$!"=="◁NULL▷" SET "$INPUT=!$ROUT6$!"&&SET "$OUTPUT=$ROUT6$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT7$ IF /I NOT "!$ROUT7$!"=="◁NULL▷" SET "$INPUT=!$ROUT7$!"&&SET "$OUTPUT=$ROUT7$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT8$ IF /I NOT "!$ROUT8$!"=="◁NULL▷" SET "$INPUT=!$ROUT8$!"&&SET "$OUTPUT=$ROUT8$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+IF DEFINED $ROUT9$ IF /I NOT "!$ROUT9$!"=="◁NULL▷" SET "$INPUT=!$ROUT9$!"&&SET "$OUTPUT=$ROUT9$"&&SET "$OUTTYPE=!$QCLM3$!"&&CALL:INTEGER64
+GOTO:BRANCH_STRING
+:BRANCH_MATCH
+IF /I "!$QCLM4$!"=="◁NULL▷" SET "$QCLM4$="
+FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF /I "!$ROUT%%○$!"=="◁NULL▷" SET "$ROUT%%○$=")
+IF DEFINED $UNCOND FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (SET "!$QCLM1$!.%%○=!$ROUT%%○$!")
+IF DEFINED $UNCOND FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="!$ROUT%%○$!" SET "!$QCLM1$!.I=%%○"&&SET "!$QCLM1$!.V=!$ROUT%%○$!"&&EXIT /B)
+::IF DEFINED $UNCOND FOR %%○ in (I V) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.V=")
+IF DEFINED $UNCOND SET "$UNCOND="&&EXIT /B
+IF /I "!$ROUT1$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ROUT1$!"&&SET "!$QCLM1$!.V=!$ROUT1$!"&&EXIT /B
+IF /I "!$ROUT2$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ROUT2$!"&&SET "!$QCLM1$!.V=!$ROUT2$!"&&EXIT /B
+IF /I "!$ROUT3$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=3"&&SET "!$QCLM1$!.3=!$ROUT3$!"&&SET "!$QCLM1$!.V=!$ROUT3$!"&&EXIT /B
+IF /I "!$ROUT4$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=4"&&SET "!$QCLM1$!.4=!$ROUT4$!"&&SET "!$QCLM1$!.V=!$ROUT4$!"&&EXIT /B
+IF /I "!$ROUT5$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=5"&&SET "!$QCLM1$!.5=!$ROUT5$!"&&SET "!$QCLM1$!.V=!$ROUT5$!"&&EXIT /B
+IF /I "!$ROUT6$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=6"&&SET "!$QCLM1$!.6=!$ROUT6$!"&&SET "!$QCLM1$!.V=!$ROUT6$!"&&EXIT /B
+IF /I "!$ROUT7$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=7"&&SET "!$QCLM1$!.7=!$ROUT7$!"&&SET "!$QCLM1$!.V=!$ROUT7$!"&&EXIT /B
+IF /I "!$ROUT8$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=8"&&SET "!$QCLM1$!.8=!$ROUT8$!"&&SET "!$QCLM1$!.V=!$ROUT8$!"&&EXIT /B
+IF /I "!$ROUT9$!"=="!$QCLM4$!" SET "!$QCLM1$!.I=9"&&SET "!$QCLM1$!.9=!$ROUT9$!"&&SET "!$QCLM1$!.V=!$ROUT9$!"&&EXIT /B
+EXIT /B
+:BRANCH_RAW
+:BRANCH_SPLIT
+:BRANCH_UNCOND
+:BRANCH_STRING
+IF /I "!$QCLM4$!"=="◁NULL▷" SET "$QCLM4$="
+FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF /I "!$ROUT%%○$!"=="◁NULL▷" SET "$ROUT%%○$=")
+IF DEFINED $UNCOND FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (SET "!$QCLM1$!.%%○=!$ROUT%%○$!")
+IF DEFINED $UNCOND FOR %%○ in (1 2 3 4 5 6 7 8 9) DO (IF "!$QCLM4$!"=="%%○" SET "!$QCLM1$!.I=%%○"&&SET "!$QCLM1$!.V=!$ROUT%%○$!"&&SET "$UNCOND="&&EXIT /B)
+::IF DEFINED $UNCOND FOR %%○ in (I V) DO (IF NOT DEFINED !$QCLM1$!.%%○ SET "!$QCLM1$!.I="&&SET "!$QCLM1$!.V=")
+IF DEFINED $UNCOND SET "$UNCOND="&&EXIT /B
+IF /I "!$QCLM4$!"=="1" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ROUT1$!"&&SET "!$QCLM1$!.V=!$ROUT1$!"
+IF /I "!$QCLM4$!"=="2" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ROUT2$!"&&SET "!$QCLM1$!.V=!$ROUT2$!"
+IF /I "!$QCLM4$!"=="3" SET "!$QCLM1$!.I=3"&&SET "!$QCLM1$!.3=!$ROUT3$!"&&SET "!$QCLM1$!.V=!$ROUT3$!"
+IF /I "!$QCLM4$!"=="4" SET "!$QCLM1$!.I=4"&&SET "!$QCLM1$!.4=!$ROUT4$!"&&SET "!$QCLM1$!.V=!$ROUT4$!"
+IF /I "!$QCLM4$!"=="5" SET "!$QCLM1$!.I=5"&&SET "!$QCLM1$!.5=!$ROUT5$!"&&SET "!$QCLM1$!.V=!$ROUT5$!"
+IF /I "!$QCLM4$!"=="6" SET "!$QCLM1$!.I=6"&&SET "!$QCLM1$!.6=!$ROUT6$!"&&SET "!$QCLM1$!.V=!$ROUT6$!"
+IF /I "!$QCLM4$!"=="7" SET "!$QCLM1$!.I=7"&&SET "!$QCLM1$!.7=!$ROUT7$!"&&SET "!$QCLM1$!.V=!$ROUT7$!"
+IF /I "!$QCLM4$!"=="8" SET "!$QCLM1$!.I=8"&&SET "!$QCLM1$!.8=!$ROUT8$!"&&SET "!$QCLM1$!.V=!$ROUT8$!"
+IF /I "!$QCLM4$!"=="9" SET "!$QCLM1$!.I=9"&&SET "!$QCLM1$!.9=!$ROUT9$!"&&SET "!$QCLM1$!.V=!$ROUT9$!"
 EXIT /B
 :ROUTINE_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item
@@ -2246,48 +2337,39 @@ IF /I "!$QCLM3$!"=="COMMAND" FOR %%□ IN ($ROUT1$ $ROUT2$) DO (IF NOT DEFINED %
 GOTO:ROUTINE_%$QCLM3$%
 EXIT /B
 :ROUTINE_REGISTRY
-SET "$INTG="&&SET "$ROUTX$="&&SET "$PASS="&&FOR %%□ IN (AUTO DWORD QWORD STRING BINARY EXPAND MULTI INT32 INT64 HEX32 HEX64) DO (IF /I "!$QCLM4$!"=="%%□" SET "$PASS=1")
-IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 4 is not AUTO, DWORD, QWORD, STRING, BINARY, EXPAND, MULTI, INT32, INT64, HEX32, or HEX64.&&EXIT /B
-IF /I "!$QCLM4$!"=="DWORD" SET "$QCLM4$=INT32"
-IF /I "!$QCLM4$!"=="QWORD" SET "$QCLM4$=INT64"
+SET "$ROUTX$="&&SET "$PASS="&&FOR %%□ IN (AUTO DWORD QWORD STRING BINARY EXPAND MULTI INT HEX) DO (IF /I "!$QCLM4$!"=="%%□" SET "$PASS=1")
+IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 4 is not AUTO, DWORD, QWORD, STRING, BINARY, EXPAND, MULTI, INT, or HEX.&&EXIT /B
 IF /I "!$QCLM4$!"=="EXPAND" SET "$QCLM4$=STRING"
 IF /I "!$QCLM4$!"=="BINARY" SET "$QCLM4$=STRING"
 IF /I "!$QCLM4$!"=="MULTI" SET "$QCLM4$=STRING"
 IF /I NOT "!ROUT2!"=="◁NULL▷" IF /I NOT "!ROUT2!"=="(Default)" SET "$ROUTX$=!$ROUT2$!"
 FOR /F "TOKENS=* SKIP=2" %%⠿ in ('reg.exe query "!$ROUT1$!" /v "!$ROUTX$!" 2^>NUL ^| FIND /V "	!$ROUTX$!	"') DO (IF NOT "%%⠿"=="" SET "XREGDATX=%%⠿")
-IF DEFINED XREGDATX SET "XREGTYPX=STRING"&&SET "XREGDATZ=%XREGDATX:    REG_SZ    =⠿%"
-IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=DWORD"&&SET "XREGDATZ=%XREGDATX:    REG_DWORD    =⠿%"
-IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=QWORD"&&SET "XREGDATZ=%XREGDATX:    REG_QWORD    =⠿%"
-IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=BINARY"&&SET "XREGDATZ=%XREGDATX:    REG_BINARY    =⠿%"
-IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=MULTI"&&SET "XREGDATZ=%XREGDATX:    REG_MULTI_SZ    =⠿%"
-IF DEFINED XREGDATZ IF "!XREGDATX!"=="!XREGDATZ!" SET "XREGTYPX=EXPAND"&&SET "XREGDATZ=%XREGDATX:    REG_EXPAND_SZ    =⠿%"
+IF DEFINED XREGDATX FOR /F "TOKENS=*" %%⠭ in ("!XREGDATX!") DO (
+SET "XREGDATZ=!XREGDATX:    REG_SZ    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=STRING"&&GOTO:REGTYPE_END
+SET "XREGDATZ=!XREGDATX:    REG_DWORD    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=DWORD"&&GOTO:REGTYPE_END
+SET "XREGDATZ=!XREGDATX:    REG_QWORD    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=QWORD"&&GOTO:REGTYPE_END
+SET "XREGDATZ=!XREGDATX:    REG_BINARY    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=BINARY"&&GOTO:REGTYPE_END
+SET "XREGDATZ=!XREGDATX:    REG_MULTI_SZ    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=MULTI"&&GOTO:REGTYPE_END
+SET "XREGDATZ=!XREGDATX:    REG_EXPAND_SZ    =⠿!"&&IF NOT "%%⠭"=="!XREGDATZ!" SET "XREGTYPX=EXPAND"&&GOTO:REGTYPE_END)
+:REGTYPE_END
 IF DEFINED XREGDATZ FOR /F "TOKENS=2 DELIMS=⠿" %%⠿ in ("!XREGDATZ!") DO (SET "XREGDATZ=%%⠿")
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INT32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INT64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=64"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX32" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX64" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=64"&&CALL:INTEGER64
-::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="EXPAND" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="EXPAND" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="BINARY" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&SET "$XBIT=32"&&CALL:INTEGER64
-::IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="BINARY" IF /I "!$QCLM4$!"=="INTEGER" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INTEGER"&&SET "$XBIT=32"&&CALL:INTEGER64
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="AUTO" SET "$INTG="
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="STRING" SET "$INTG="
-IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="MULTI" IF /I "!$QCLM4$!"=="INTEGER" SET "$INTG="
-IF DEFINED XREGDATZ FOR /F "TOKENS=*" %%⠿ in ("!XREGDATZ!") DO (SET %$INTG%"!$QCLM1$!.S=%%⠿"&&SET %$INTG%"!$QCLM1$!.1=%%⠿"&&SET /A "!$QCLM1$!.I=1")
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INT"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="QWORD" IF /I "!$QCLM4$!"=="INT" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INT"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="AUTO" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INT"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="DWORD" IF /I "!$QCLM4$!"=="INT" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INT"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="INT" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=INT"&&CALL:INTEGER64
+IF DEFINED XREGDATZ IF /I "!XREGTYPX!"=="STRING" IF /I "!$QCLM4$!"=="HEX" SET "$INPUT=!XREGDATZ!"&&SET "$OUTPUT=XREGDATZ"&&SET "$OUTTYPE=HEX"&&CALL:INTEGER64
+IF DEFINED XREGDATZ FOR /F "TOKENS=*" %%⠿ in ("!XREGDATZ!") DO (SET "!$QCLM1$!.V=%%⠿"&&SET "!$QCLM1$!.1=%%⠿"&&SET /A "!$QCLM1$!.I=1")
 FOR %%⠭ IN (XREGDATX XREGDATZ XREGTYPX) DO (SET "%%⠭=")
 EXIT /B
 :INTEGER64
-SET "!$OUTPUT!="&FOR %%⠭ IN ($INPUT $OUTPUT $OUTTYPE $XBIT) DO (IF NOT DEFINED %%⠭ GOTO:INTEGER64_END)
+SET "!$OUTPUT!="&FOR %%⠭ IN ($INPUT $OUTPUT $OUTTYPE) DO (IF NOT DEFINED %%⠭ GOTO:INTEGER64_END)
+SET "$PASS="&&FOR %%⠭ IN (INT HEX) DO (IF /I "!$OUTTYPE!"=="%%⠭" SET "$PASS=1")
+IF NOT DEFINED $PASS GOTO:INTEGER64_END
+GOTO:INTEGER64_%$OUTTYPE%
+:INTEGER64_INT
 SET "XINT=0"&SET "XINT64X=!$INPUT!"
 IF /I "!XINT64X:~0,2!"=="0x" SET "XINT64X=!XINT64X:~2!"
 SET "XHEXCHART="A=10" "B=11" "C=12" "D=13" "E=14" "F=15""&&SET "XHEX=0000000000000000!XINT64X!"
@@ -2300,19 +2382,23 @@ SET /A "XNUM=!XVAL! %% 10"&SET /A "XTFR=!XVAL! / 10"
 SET "XINT_NEXT=!XNUM!!XINT_NEXT!")
 SET "XINT=!XINT_NEXT!")
 FOR /F "TOKENS=* DELIMS=0" %%⠭ IN ("!XINT!") DO (SET "XINT=%%⠭")
-FOR %%⠭ IN (XINT XHEX) DO (IF NOT DEFINED %%⠭ SET "%%⠭=0")
-IF /I "!$XBIT!"=="32" SET "XHEX=!XHEX:~-8!"
-IF /I "!$OUTTYPE!"=="INTEGER" SET "XINT64X=!XINT!"
-IF /I "!$OUTTYPE!"=="HEX" SET "XINT64X=0x!XHEX!"
-SET "!$OUTPUT!=!XINT64X!"
+IF NOT DEFINED XINT SET "XINT=0"
+SET "!$OUTPUT!=!XINT!"
+GOTO:INTEGER64_END
+:INTEGER64_HEX
+SET "XHEX64X=!$INPUT!"
+IF /I "!XHEX64X:~0,2!"=="0x" SET "XHEX64X=!XHEX64X:~2!"
+FOR /F "TOKENS=* DELIMS=0" %%⠭ IN ("!XHEX64X!") DO (SET "XHEX64X=%%⠭")
+SET "!$OUTPUT!=!XHEX64X!"
+GOTO:INTEGER64_END
 :INTEGER64_END
-FOR %%⠭ IN ($XBIT $INPUT $OUTPUT $OUTTYPE XINT64X XINT XINT_NEXT XHEX XHEXCHART XVAL XPAD XNUM XTFR XLTR) DO (SET "%%⠭=")
+FOR %%⠭ IN ($INPUT $OUTPUT $OUTTYPE XINT64X XINT XINT_NEXT XHEX XHEXCHART XVAL XPAD XNUM XTFR XLTR) DO (SET "%%⠭=")
 EXIT /B
 :ROUTINE_COMMAND
 SET "$TOKENS=9"&&FOR /F "TOKENS=1 DELIMS=*" %%● IN ("!$QCLM4$!") DO (IF NOT "%%●"=="!$QCLM4$!" SET "$QCLM4$=%%●"&&SET "$TOKENS=%%●"&&SET /A "$TOKENS-=1"&&SET "$TOKENS=!$TOKENS!*")
 FOR /F "TOKENS=1-%$TOKENS% DELIMS=%$ROUT1$%" %%1 in ('!$ROUT2$! 2^>NUL') DO (
-IF NOT DEFINED $ROUT3$ SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET /A "!$QCLM1$!.I=1"
-IF DEFINED $ROUT3$ IF /I "!$ROUT4$!"=="%%%$ROUT3$%" SET "!$QCLM1$!.S=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET "!$QCLM1$!.I=1")
+IF NOT DEFINED $ROUT3$ SET "!$QCLM1$!.V=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET /A "!$QCLM1$!.I=1"
+IF DEFINED $ROUT3$ IF /I "!$ROUT4$!"=="%%%$ROUT3$%" SET "!$QCLM1$!.V=%%%$QCLM4$%"&&SET "!$QCLM1$!.1=%%%$QCLM4$%"&&SET "!$QCLM1$!.I=1")
 EXIT /B
 :MATH_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item 
@@ -2322,39 +2408,41 @@ IF /I "!$QCLM1$!"=="MATH" SET "$QCLM1$=!$QCLM1$!1"
 SET "$PASS="&&FOR %%□ IN (+ - /) DO (IF "!$QCLM3$!"=="*" SET "$PASS=1"
 IF "!$QCLM3$!"=="%%□" SET "$PASS=1")
 IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 3 OPERATION is not *, /, +, or -.&&EXIT /B
-SET /A "!$QCLM1$!.I=1"&&SET /A "!$QCLM1$!.S=!$QCLM2$!"&&SET /A "!$QCLM1$!.S!$QCLM3$!=!$QCLM4$!"&&SET /A "!$QCLM1$!.1=!$QCLM1$!.S!"
+SET /A "!$QCLM1$!.I=1"&&SET /A "!$QCLM1$!.V=!$QCLM2$!"&&SET /A "!$QCLM1$!.V!$QCLM3$!=!$QCLM4$!"&&SET /A "!$QCLM1$!.1=!$QCLM1$!.V!"
 EXIT /B
 :CONDIT_ITEM
 IF DEFINED @VERBOSE ECHO.Executing %CA%!COLUMN1!%CT% item 
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_EXT
 SET "DELIMS=%U00%"&&SET "$INPUT=!COLUMN0!"&&SET "$OUTPUT=QCLM"&&CALL:EXPANDOFLEX
 IF /I "!$QCLM1$!"=="CONDIT" SET "$QCLM1$=!$QCLM1$!1"
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=COND"&&CALL:EXPANDOFLEX
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM2!"&&SET "$OUTPUT=COND"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
 SET "$PASS="&&FOR %%□ IN (EXIST NEXIST DEFINED NDEFINED EQ NE LE GE GT LT) DO (IF /I "!$COND2$!"=="%%□" SET "$PASS=1")
 IF NOT DEFINED $PASS ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 object 2 CONDITION is not EQ, NE, LE, GE, GT, LT, EXIST, NEXIST, DEFINED or NDEFINED. Example: 'c:\❗EXIST' or '1❗EQ❗1' or 'CHOICE1❗DEFINED'&&EXIT /B
 FOR %%□ IN (EQ NE LE GE GT LT) DO (IF /I "!$COND2$!"=="%%□" IF NOT DEFINED $COND3$ ECHO.%COLOR4%ERROR:%CT% !$QCLM1$! column 2 object 3 COMPARE is not specified. Example: '1❗EQ❗1'&&EXIT /B)
-SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM3!%U01%!QCLM4!"&&SET "$OUTPUT=ACTN"&&CALL:EXPANDOFLEX
-IF DEFINED $ACTN2$ FOR %%□ IN (EQ NE LE GE GT LT) DO (IF /I "!$COND2$"=="%%□" SET /A "$COND1$=!$COND1$!"&&SET /A "$COND3$=!$COND3$!")
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="DEFINED" IF DEFINED !$COND1$! SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="DEFINED" IF NOT DEFINED !$COND1$! SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="NDEFINED" IF NOT DEFINED !$COND1$! SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="NDEFINED" IF DEFINED !$COND1$! SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="EXIST" IF EXIST "!$COND1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="EXIST" IF NOT EXIST "!$COND1$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="NEXIST" IF NOT EXIST "!$COND1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="NEXIST" IF EXIST "!$COND1$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="EQ" IF /I "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="EQ" IF /I NOT "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="NE" IF /I NOT "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="NE" IF /I "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="LE" IF "!$COND1$!" LEQ "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="LE" IF NOT "!$COND1$!" LEQ "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="GE" IF "!$COND1$!" GEQ "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="GE" IF NOT "!$COND1$!" GEQ "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="GT" IF "!$COND1$!" GTR "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="GT" IF NOT "!$COND1$!" GTR "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
-IF /I NOT "!ACTN1!"=="◁NULL▷" IF /I "!$COND2$!"=="LT" IF "!$COND1$!" LSS "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.S=!$ACTN1$!"
-IF /I NOT "!ACTN2!"=="◁NULL▷" IF /I "!$COND2$!"=="LT" IF NOT "!$COND1$!" LSS "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.S=!$ACTN2$!"
+SET "DELIMS=%U01%"&&SET "$INPUT=!QCLM3!%U01%!QCLM4!"&&SET "$OUTPUT=ACTN"&&SET "$NULLED=1"&&CALL:EXPANDOFLEX
+FOR %%○ in (1 2 3) DO (IF /I "!$COND%%○$!"=="◁NULL▷" SET "$COND%%○$="
+IF /I "!$ACTN%%○$!"=="◁NULL▷" SET "$ACTN%%○$=")
+::IF DEFINED $ACTN2$ FOR %%□ IN (EQ NE LE GE GT LT) DO (IF /I "!$COND2$"=="%%□" SET /A "$COND1$=!$COND1$!"&&SET /A "$COND3$=!$COND3$!")
+IF /I "!$COND2$!"=="DEFINED" IF DEFINED $ACTN1$ IF DEFINED $COND1$ SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="DEFINED" IF DEFINED $ACTN2$ IF NOT DEFINED $COND1$ SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="NDEFINED" IF DEFINED $ACTN1$ IF NOT DEFINED $COND1$ SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="NDEFINED" IF DEFINED $ACTN2$ IF DEFINED $COND1$ SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="EXIST" IF DEFINED $ACTN1$ IF EXIST "!$COND1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="EXIST" IF DEFINED $ACTN2$ IF NOT EXIST "!$COND1$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="NEXIST" IF DEFINED $ACTN1$ IF NOT EXIST "!$COND1$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="NEXIST" IF DEFINED $ACTN2$ IF EXIST "!$COND1$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="EQ" IF DEFINED $ACTN1$ IF /I "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="EQ" IF DEFINED $ACTN2$ IF /I NOT "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="NE" IF DEFINED $ACTN1$ IF /I NOT "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="NE" IF DEFINED $ACTN2$ IF /I "!$COND1$!"=="!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="LE" IF DEFINED $ACTN1$ IF "!$COND1$!" LEQ "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="LE" IF DEFINED $ACTN2$ IF NOT "!$COND1$!" LEQ "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="GE" IF DEFINED $ACTN1$ IF "!$COND1$!" GEQ "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="GE" IF DEFINED $ACTN2$ IF NOT "!$COND1$!" GEQ "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="GT" IF DEFINED $ACTN1$ IF "!$COND1$!" GTR "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="GT" IF DEFINED $ACTN2$ IF NOT "!$COND1$!" GTR "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
+IF /I "!$COND2$!"=="LT" IF DEFINED $ACTN1$ IF "!$COND1$!" LSS "!$COND3$!" SET "!$QCLM1$!.I=1"&&SET "!$QCLM1$!.1=!$ACTN1$!"&&SET "!$QCLM1$!.V=!$ACTN1$!"
+IF /I "!$COND2$!"=="LT" IF DEFINED $ACTN2$ IF NOT "!$COND1$!" LSS "!$COND3$!" SET "!$QCLM1$!.I=2"&&SET "!$QCLM1$!.2=!$ACTN2$!"&&SET "!$QCLM1$!.V=!$ACTN2$!"
 EXIT /B
 :FILEOPER_ITEM
 IF NOT "%MOUNT%"=="EXT" CALL:IF_LIVE_MIX
@@ -2792,7 +2880,8 @@ IF NOT DEFINED MENU_SKIP SET "$HEADERS= %U01% %U01% %U01% %U01%                 
 IF DEFINED ERROR EXIT /B
 IF NOT "%PROG_MODE%"=="COMMAND" CLS
 SET "$BOX=ST"&&CALL:BOX_DISP&&ECHO.           %CA%EXAMPLE-BASE START:%CT%  %DATE%  %TIME%&&ECHO.&&ECHO.&&CALL:BASE_EXAMPLE>"%ListFolder%\%NEW_NAME%.base"
-CALL:BASE_EXAMPLEQUICK>"%ListFolder%\%NEW_NAME%_Quick.base"
+CALL:BASE_EXAMPLEDISPLAY>"%ListFolder%\%NEW_NAME%_display.base"
+CALL:BASE_EXAMPLEQUICK>"%ListFolder%\%NEW_NAME%_quick.base"
 ECHO.                   Example base created successfully.&&ECHO.&&ECHO.&&ECHO.            %CA%EXAMPLE-BASE END:%CT%  %DATE%  %TIME%&&SET "$BOX=SB"&&CALL:BOX_DISP
 IF NOT "%PROG_MODE%"=="COMMAND" CALL:PAUSED
 EXIT /B
@@ -2906,17 +2995,17 @@ IF NOT DEFINED LIVE_APPLY CALL:VDISK_DETACH
 ECHO.&&ECHO.        %CA%BASE-LIST CREATION END:%CT%  %DATE%  %TIME%&&SET "$BOX=SB"&&CALL:BOX_DISP&&CALL:CLEAN&&CALL:PAUSED
 EXIT /B
 :GET_BASE_APPX
-ECHO.&&ECHO. %CA%Getting AppX Listing%CT%..&&ECHO.&&SET "$BCLM1=AppX"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_EXT
+ECHO.&&ECHO. %CA%Getting AppX Listing%CT%..&&ECHO.&&SET "$BCLM1=AppX"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_EXT
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%AppX❕Scoped❕Select an option❕Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=9* DELIMS=\" %%a in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications" 2^>NUL') DO (FOR /F "TOKENS=1-1* DELIMS=_" %%1 in ("%%a") DO (SET "BASE_WRITE=%%1"&&SET "$GROUP_CLM2=%%1"&&CALL:BASE_WRITE))
 ECHO.>>"%ListFolder%\%NEW_NAME%.base"
-SET "$BCLM3=%U0L%CHOICE0.S%U0R%"&&FOR /F "TOKENS=9* DELIMS=\" %%a in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\InboxApplications" 2^>NUL') DO (FOR /F "TOKENS=1-1* DELIMS=_" %%1 in ("%%a") DO (SET "BASE_WRITE=%%1"&&SET "$GROUP_CLM2=%%1"&&CALL:BASE_WRITE))
+SET "$BCLM3=%U0L%CHOICE0.V%U0R%"&&FOR /F "TOKENS=9* DELIMS=\" %%a in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\InboxApplications" 2^>NUL') DO (FOR /F "TOKENS=1-1* DELIMS=_" %%1 in ("%%a") DO (SET "BASE_WRITE=%%1"&&SET "$GROUP_CLM2=%%1"&&CALL:BASE_WRITE))
 ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_FEATURE
-ECHO.&&ECHO. %CA%Getting Feature Listing%CT%..&&ECHO.&&SET "$BCLM1=Feature"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_MIX
+ECHO.&&ECHO. %CA%Getting Feature Listing%CT%..&&ECHO.&&SET "$BCLM1=Feature"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_MIX
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Feature❕Scoped❕Select an option❕Enable❗Disable❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=1-9 DELIMS=|: " %%a in ('%DISM% /ENGLISH /%ApplyTarget% /GET-FEATURES /FORMAT:TABLE 2^>NUL') DO (
 IF "%%b"=="Enabled" SET "$BASE_CHOICE=Default is ENABLE"&&SET "BASE_WRITE=%%a"&&SET "$GROUP_CLM2=%%a"&&CALL:BASE_WRITE
@@ -2926,7 +3015,7 @@ ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_COMPONENT
-ECHO.&&ECHO. %CA%Getting Component Listing%CT%..&&ECHO.&&SET "$BCLM1=Component"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_EXT
+ECHO.&&ECHO. %CA%Getting Component Listing%CT%..&&ECHO.&&SET "$BCLM1=Component"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_EXT
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Component❕Scoped❕Select an option❕Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=8* DELIMS=\" %%a in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages" 2^>NUL') DO (FOR /F "TOKENS=1-1* DELIMS=~" %%1 in ("%%a") DO (SET "BASE_WRITE=%%1"&&SET "$GROUP_CLM2=%%1"&&CALL:BASE_WRITE))
 ECHO.>>"%ListFolder%\%NEW_NAME%.base"
@@ -2934,7 +3023,7 @@ ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_CAPABILITY
-ECHO.&&ECHO. %CA%Getting Capability Listing%CT%..&&ECHO.&&SET "$BCLM1=Capability"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_MIX
+ECHO.&&ECHO. %CA%Getting Capability Listing%CT%..&&ECHO.&&SET "$BCLM1=Capability"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_MIX
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Capability❕Scoped❕Select an option❕Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=1-2 DELIMS=|: " %%a in ('%DISM% /ENGLISH /%ApplyTarget% /GET-CAPABILITIES /FORMAT:TABLE 2^>NUL') DO (
 IF "%%b"=="Installed" SET "BASE_WRITE=%%a"&&SET "$GROUP_CLM2=%%a"&&CALL:BASE_WRITE)
@@ -2943,7 +3032,7 @@ ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_SERVICE
-ECHO.&&ECHO. %CA%Getting Service Listing%CT%..&&ECHO.&&SET "$BCLM1=Service"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_EXT
+ECHO.&&ECHO. %CA%Getting Service Listing%CT%..&&ECHO.&&SET "$BCLM1=Service"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_EXT
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Service❕Scoped❕Select an option❕Auto%U01%Manual%U01%Disable%U01%Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=1-4* DELIMS=\" %%a in ('%REG% QUERY "%HiveSystem%\ControlSet001\Services" 2^>NUL') DO (FOR /F "TOKENS=1-9 DELIMS= " %%1 in ('%REG% QUERY "%HiveSystem%\ControlSet001\Services\%%e" 2^>NUL') DO (SET "BASE_WRITE=%%e"
 IF "%%1"=="Start" IF "%%3"=="0x2" SET "$BASE_CHOICE=Default is Auto"
@@ -2958,7 +3047,7 @@ ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_TASK
-ECHO.&&ECHO. %CA%Getting Task Listing%CT%..&&ECHO.&&SET "$BCLM1=Task"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_EXT
+ECHO.&&ECHO. %CA%Getting Task Listing%CT%..&&ECHO.&&SET "$BCLM1=Task"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_EXT
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Task❕Scoped❕Select an option❕Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 FOR /F "TOKENS=1-3* DELIMS= " %%a in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree" /f ID /e /s 2^>NUL') DO (IF "%%b"=="REG_SZ" IF NOT "%%c"=="" FOR /F "TOKENS=2* DELIMS=\ " %%1 in ('%REG% QUERY "%HiveSoftware%\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks\%%c" /f PATH /e /s 2^>NUL') DO (IF "%%1"=="REG_SZ" IF NOT "%%2"=="" SET "BASE_WRITE=%%2"&&CALL:BASE_WRITE))
 ECHO.>>"%ListFolder%\%NEW_NAME%.base"
@@ -2966,7 +3055,7 @@ ECHO.>>"%ListFolder%\%NEW_NAME%.base"
 FOR %%X IN ($BCLM1 $BCLM3 $BASE_CHOICE BASE_WRITELAST) DO (SET "%%X=")
 EXIT /B
 :GET_BASE_DRIVER
-ECHO.&&ECHO. %CA%Getting Driver Listing%CT%..&&ECHO.&&SET "$BCLM1=Driver"&&SET "$BCLM3=%U0L%Choice0.S%U0R%"&&CALL:IF_LIVE_MIX
+ECHO.&&ECHO. %CA%Getting Driver Listing%CT%..&&ECHO.&&SET "$BCLM1=Driver"&&SET "$BCLM3=%U0L%Choice0.V%U0R%"&&CALL:IF_LIVE_MIX
 ECHO.❕Group❕%$BASE_GROUP%❕%U20%Driver❕Scoped❕Select an option❕Delete❕VolaTILE❕>>"%ListFolder%\%NEW_NAME%.base"
 SET "DRIVER_NAME="&&FOR /F "TOKENS=1-9 SKIP=6 DELIMS=: " %%a in ('%DISM% /ENGLISH /%ApplyTarget% /GET-DRIVERS 2^>NUL') DO (
 IF "%%a %%b"=="Published Name" SET "DRIVER_INF=%%c"
@@ -2999,10 +3088,10 @@ IF "%$LIST_FILE%"=="%$PICK%" CALL:PAD_LINE&&ECHO.%CA%%$LIST_FILE%%CT% and %CA%%$
 EXIT /B
 :LIST_ITEMS
 SET LIST_ITEMS_EXECUTE=APPX FEATURE COMPONENT CAPABILITY SERVICE TASK WINSXS DRIVER EXTPACKAGE COMMAND SESSION REGISTRY FILEOPER TEXTHOST POWERSHELL
-SET LIST_ITEMS_BUILDER=GROUP ARRAY CONDIT ROUTINE MATH STRING PROMPT CHOICE PICKER INFO INFO1 ARRAY1 ARRAY2 ARRAY3 ARRAY4 ARRAY5 ARRAY6 ARRAY7 ARRAY8 ARRAY9 CONDIT1 CONDIT2 CONDIT3 CONDIT4 CONDIT5 CONDIT6 CONDIT7 CONDIT8 CONDIT9 ROUTINE1 ROUTINE2 ROUTINE3 ROUTINE4 ROUTINE5 ROUTINE6 ROUTINE7 ROUTINE8 ROUTINE9 MATH1 MATH2 MATH3 MATH4 MATH5 MATH6 MATH7 MATH8 MATH9 STRING1 STRING2 STRING3 STRING4 STRING5 STRING6 STRING7 STRING8 STRING9 PROMPT1 PROMPT2 PROMPT3 PROMPT4 PROMPT5 PROMPT6 PROMPT7 PROMPT8 PROMPT9 CHOICE1 CHOICE2 CHOICE3 CHOICE4 CHOICE5 CHOICE6 CHOICE7 CHOICE8 CHOICE9 PICKER1 PICKER2 PICKER3 PICKER4 PICKER5 PICKER6 PICKER7 PICKER8 PICKER9
+SET LIST_ITEMS_BUILDER=GROUP ARRAY CONDIT ROUTINE MATH BRANCH PROMPT CHOICE PICKER INFO INFO1 ARRAY1 ARRAY2 ARRAY3 ARRAY4 ARRAY5 ARRAY6 ARRAY7 ARRAY8 ARRAY9 CONDIT1 CONDIT2 CONDIT3 CONDIT4 CONDIT5 CONDIT6 CONDIT7 CONDIT8 CONDIT9 ROUTINE1 ROUTINE2 ROUTINE3 ROUTINE4 ROUTINE5 ROUTINE6 ROUTINE7 ROUTINE8 ROUTINE9 MATH1 MATH2 MATH3 MATH4 MATH5 MATH6 MATH7 MATH8 MATH9 BRANCH1 BRANCH2 BRANCH3 BRANCH4 BRANCH5 BRANCH6 BRANCH7 BRANCH8 BRANCH9 PROMPT1 PROMPT2 PROMPT3 PROMPT4 PROMPT5 PROMPT6 PROMPT7 PROMPT8 PROMPT9 CHOICE1 CHOICE2 CHOICE3 CHOICE4 CHOICE5 CHOICE6 CHOICE7 CHOICE8 CHOICE9 PICKER1 PICKER2 PICKER3 PICKER4 PICKER5 PICKER6 PICKER7 PICKER8 PICKER9
 EXIT /B
 :VAR_ITEMS
-SET VAR_ITEMS=PROMPT1.I PROMPT2.I PROMPT3.I PROMPT4.I PROMPT5.I PROMPT6.I PROMPT7.I PROMPT8.I PROMPT9.I PROMPT1.S PROMPT2.S PROMPT3.S PROMPT4.S PROMPT5.S PROMPT6.S PROMPT7.S PROMPT8.S PROMPT9.S PROMPT1.1 PROMPT2.1 PROMPT3.1 PROMPT4.1 PROMPT5.1 PROMPT6.1 PROMPT7.1 PROMPT8.1 PROMPT9.1 PICKER1.I PICKER2.I PICKER3.I PICKER4.I PICKER5.I PICKER6.I PICKER7.I PICKER8.I PICKER9.I PICKER1.S PICKER2.S PICKER3.S PICKER4.S PICKER5.S PICKER6.S PICKER7.S PICKER8.S PICKER9.S PICKER1.1 PICKER2.1 PICKER3.1 PICKER4.1 PICKER5.1 PICKER6.1 PICKER7.1 PICKER8.1 PICKER9.1 CONDIT1.I CONDIT2.I CONDIT3.I CONDIT4.I CONDIT5.I CONDIT6.I CONDIT7.I CONDIT8.I CONDIT9.I CONDIT1.S CONDIT2.S CONDIT3.S CONDIT4.S CONDIT5.S CONDIT6.S CONDIT7.S CONDIT8.S CONDIT9.S CONDIT1.1 CONDIT2.1 CONDIT3.1 CONDIT4.1 CONDIT5.1 CONDIT6.1 CONDIT7.1 CONDIT8.1 CONDIT9.1 CONDIT1.2 CONDIT2.2 CONDIT3.2 CONDIT4.2 CONDIT5.2 CONDIT6.2 CONDIT7.2 CONDIT8.2 CONDIT9.2 MATH1.I MATH2.I MATH3.I MATH4.I MATH5.I MATH6.I MATH7.I MATH8.I MATH9.I MATH1.S MATH2.S MATH3.S MATH4.S MATH5.S MATH6.S MATH7.S MATH8.S MATH9.S MATH1.1 MATH2.1 MATH3.1 MATH4.1 MATH5.1 MATH6.1 MATH7.1 MATH8.1 MATH9.1 ROUTINE1.I ROUTINE2.I ROUTINE3.I ROUTINE4.I ROUTINE5.I ROUTINE6.I ROUTINE7.I ROUTINE8.I ROUTINE9.I ROUTINE1.S ROUTINE2.S ROUTINE3.S ROUTINE4.S ROUTINE5.S ROUTINE6.S ROUTINE7.S ROUTINE8.S ROUTINE9.S ROUTINE1.1 ROUTINE2.1 ROUTINE3.1 ROUTINE4.1 ROUTINE5.1 ROUTINE6.1 ROUTINE7.1 ROUTINE8.1 ROUTINE9.1 ARRAY1.I ARRAY2.I ARRAY3.I ARRAY4.I ARRAY5.I ARRAY6.I ARRAY7.I ARRAY8.I ARRAY9.I ARRAY1.S ARRAY2.S ARRAY3.S ARRAY4.S ARRAY5.S ARRAY6.S ARRAY7.S ARRAY8.S ARRAY9.S ARRAY1.1 ARRAY2.1 ARRAY3.1 ARRAY4.1 ARRAY5.1 ARRAY6.1 ARRAY7.1 ARRAY8.1 ARRAY9.1 ARRAY1.2 ARRAY2.2 ARRAY3.2 ARRAY4.2 ARRAY5.2 ARRAY6.2 ARRAY7.2 ARRAY8.2 ARRAY9.2 ARRAY1.3 ARRAY2.3 ARRAY3.3 ARRAY4.3 ARRAY5.3 ARRAY6.3 ARRAY7.3 ARRAY8.3 ARRAY9.3 ARRAY1.4 ARRAY2.4 ARRAY3.4 ARRAY4.4 ARRAY5.4 ARRAY6.4 ARRAY7.4 ARRAY8.4 ARRAY9.4 ARRAY1.5 ARRAY2.5 ARRAY3.5 ARRAY4.5 ARRAY5.5 ARRAY6.5 ARRAY7.5 ARRAY8.5 ARRAY9.5 ARRAY1.6 ARRAY2.6 ARRAY3.6 ARRAY4.6 ARRAY5.6 ARRAY6.6 ARRAY7.6 ARRAY8.6 ARRAY9.6 ARRAY1.7 ARRAY2.7 ARRAY3.7 ARRAY4.7 ARRAY5.7 ARRAY6.7 ARRAY7.7 ARRAY8.7 ARRAY9.7 ARRAY1.8 ARRAY2.8 ARRAY3.8 ARRAY4.8 ARRAY5.8 ARRAY6.8 ARRAY7.8 ARRAY8.8 ARRAY9.8 ARRAY1.9 ARRAY2.9 ARRAY3.9 ARRAY4.9 ARRAY5.9 ARRAY6.9 ARRAY7.9 ARRAY8.9 ARRAY9.9 STRING1.I STRING2.I STRING3.I STRING4.I STRING5.I STRING6.I STRING7.I STRING8.I STRING9.I STRING1.S STRING2.S STRING3.S STRING4.S STRING5.S STRING6.S STRING7.S STRING8.S STRING9.S STRING1.1 STRING2.1 STRING3.1 STRING4.1 STRING5.1 STRING6.1 STRING7.1 STRING8.1 STRING9.1 STRING1.2 STRING2.2 STRING3.2 STRING4.2 STRING5.2 STRING6.2 STRING7.2 STRING8.2 STRING9.2 STRING1.3 STRING2.3 STRING3.3 STRING4.3 STRING5.3 STRING6.3 STRING7.3 STRING8.3 STRING9.3 STRING1.4 STRING2.4 STRING3.4 STRING4.4 STRING5.4 STRING6.4 STRING7.4 STRING8.4 STRING9.4 STRING1.5 STRING2.5 STRING3.5 STRING4.5 STRING5.5 STRING6.5 STRING7.5 STRING8.5 STRING9.5 STRING1.6 STRING2.6 STRING3.6 STRING4.6 STRING5.6 STRING6.6 STRING7.6 STRING8.6 STRING9.6 STRING1.7 STRING2.7 STRING3.7 STRING4.7 STRING5.7 STRING6.7 STRING7.7 STRING8.7 STRING9.7 STRING1.8 STRING2.8 STRING3.8 STRING4.8 STRING5.8 STRING6.8 STRING7.8 STRING8.8 STRING9.8 STRING1.9 STRING2.9 STRING3.9 STRING4.9 STRING5.9 STRING6.9 STRING7.9 STRING8.9 STRING9.9 CHOICE0.I CHOICE1.I CHOICE2.I CHOICE3.I CHOICE4.I CHOICE5.I CHOICE6.I CHOICE7.I CHOICE8.I CHOICE9.I CHOICE0.S CHOICE1.S CHOICE2.S CHOICE3.S CHOICE4.S CHOICE5.S CHOICE6.S CHOICE7.S CHOICE8.S CHOICE9.S CHOICE0.1 CHOICE1.1 CHOICE2.1 CHOICE3.1 CHOICE4.1 CHOICE5.1 CHOICE6.1 CHOICE7.1 CHOICE8.1 CHOICE9.1 CHOICE0.2 CHOICE1.2 CHOICE2.2 CHOICE3.2 CHOICE4.2 CHOICE5.2 CHOICE6.2 CHOICE7.2 CHOICE8.2 CHOICE9.2 CHOICE0.3 CHOICE1.3 CHOICE2.3 CHOICE3.3 CHOICE4.3 CHOICE5.3 CHOICE6.3 CHOICE7.3 CHOICE8.3 CHOICE9.3 CHOICE0.4 CHOICE1.4 CHOICE2.4 CHOICE3.4 CHOICE4.4 CHOICE5.4 CHOICE6.4 CHOICE7.4 CHOICE8.4 CHOICE9.4 CHOICE0.5 CHOICE1.5 CHOICE2.5 CHOICE3.5 CHOICE4.5 CHOICE5.5 CHOICE6.5 CHOICE7.5 CHOICE8.5 CHOICE9.5 CHOICE0.6 CHOICE1.6 CHOICE2.6 CHOICE3.6 CHOICE4.6 CHOICE5.6 CHOICE6.6 CHOICE7.6 CHOICE8.6 CHOICE9.6 CHOICE0.7 CHOICE1.7 CHOICE2.7 CHOICE3.7 CHOICE4.7 CHOICE5.7 CHOICE6.7 CHOICE7.7 CHOICE8.7 CHOICE9.7 CHOICE0.8 CHOICE1.8 CHOICE2.8 CHOICE3.8 CHOICE4.8 CHOICE5.8 CHOICE6.8 CHOICE7.8 CHOICE8.8 CHOICE9.8 CHOICE0.9 CHOICE1.9 CHOICE2.9 CHOICE3.9 CHOICE4.9 CHOICE5.9 CHOICE6.9 CHOICE7.9 CHOICE8.9 CHOICE9.9
+SET VAR_ITEMS=PROMPT1.I PROMPT2.I PROMPT3.I PROMPT4.I PROMPT5.I PROMPT6.I PROMPT7.I PROMPT8.I PROMPT9.I PROMPT1.V PROMPT2.V PROMPT3.V PROMPT4.V PROMPT5.V PROMPT6.V PROMPT7.V PROMPT8.V PROMPT9.V PROMPT1.1 PROMPT2.1 PROMPT3.1 PROMPT4.1 PROMPT5.1 PROMPT6.1 PROMPT7.1 PROMPT8.1 PROMPT9.1 PICKER1.I PICKER2.I PICKER3.I PICKER4.I PICKER5.I PICKER6.I PICKER7.I PICKER8.I PICKER9.I PICKER1.V PICKER2.V PICKER3.V PICKER4.V PICKER5.V PICKER6.V PICKER7.V PICKER8.V PICKER9.V PICKER1.1 PICKER2.1 PICKER3.1 PICKER4.1 PICKER5.1 PICKER6.1 PICKER7.1 PICKER8.1 PICKER9.1 CONDIT1.I CONDIT2.I CONDIT3.I CONDIT4.I CONDIT5.I CONDIT6.I CONDIT7.I CONDIT8.I CONDIT9.I CONDIT1.V CONDIT2.V CONDIT3.V CONDIT4.V CONDIT5.V CONDIT6.V CONDIT7.V CONDIT8.V CONDIT9.V CONDIT1.1 CONDIT2.1 CONDIT3.1 CONDIT4.1 CONDIT5.1 CONDIT6.1 CONDIT7.1 CONDIT8.1 CONDIT9.1 CONDIT1.2 CONDIT2.2 CONDIT3.2 CONDIT4.2 CONDIT5.2 CONDIT6.2 CONDIT7.2 CONDIT8.2 CONDIT9.2 MATH1.I MATH2.I MATH3.I MATH4.I MATH5.I MATH6.I MATH7.I MATH8.I MATH9.I MATH1.V MATH2.V MATH3.V MATH4.V MATH5.V MATH6.V MATH7.V MATH8.V MATH9.V MATH1.1 MATH2.1 MATH3.1 MATH4.1 MATH5.1 MATH6.1 MATH7.1 MATH8.1 MATH9.1 ROUTINE1.I ROUTINE2.I ROUTINE3.I ROUTINE4.I ROUTINE5.I ROUTINE6.I ROUTINE7.I ROUTINE8.I ROUTINE9.I ROUTINE1.V ROUTINE2.V ROUTINE3.V ROUTINE4.V ROUTINE5.V ROUTINE6.V ROUTINE7.V ROUTINE8.V ROUTINE9.V ROUTINE1.1 ROUTINE2.1 ROUTINE3.1 ROUTINE4.1 ROUTINE5.1 ROUTINE6.1 ROUTINE7.1 ROUTINE8.1 ROUTINE9.1 ARRAY1.I ARRAY2.I ARRAY3.I ARRAY4.I ARRAY5.I ARRAY6.I ARRAY7.I ARRAY8.I ARRAY9.I ARRAY1.V ARRAY2.V ARRAY3.V ARRAY4.V ARRAY5.V ARRAY6.V ARRAY7.V ARRAY8.V ARRAY9.V ARRAY1.1 ARRAY2.1 ARRAY3.1 ARRAY4.1 ARRAY5.1 ARRAY6.1 ARRAY7.1 ARRAY8.1 ARRAY9.1 ARRAY1.2 ARRAY2.2 ARRAY3.2 ARRAY4.2 ARRAY5.2 ARRAY6.2 ARRAY7.2 ARRAY8.2 ARRAY9.2 ARRAY1.3 ARRAY2.3 ARRAY3.3 ARRAY4.3 ARRAY5.3 ARRAY6.3 ARRAY7.3 ARRAY8.3 ARRAY9.3 ARRAY1.4 ARRAY2.4 ARRAY3.4 ARRAY4.4 ARRAY5.4 ARRAY6.4 ARRAY7.4 ARRAY8.4 ARRAY9.4 ARRAY1.5 ARRAY2.5 ARRAY3.5 ARRAY4.5 ARRAY5.5 ARRAY6.5 ARRAY7.5 ARRAY8.5 ARRAY9.5 ARRAY1.6 ARRAY2.6 ARRAY3.6 ARRAY4.6 ARRAY5.6 ARRAY6.6 ARRAY7.6 ARRAY8.6 ARRAY9.6 ARRAY1.7 ARRAY2.7 ARRAY3.7 ARRAY4.7 ARRAY5.7 ARRAY6.7 ARRAY7.7 ARRAY8.7 ARRAY9.7 ARRAY1.8 ARRAY2.8 ARRAY3.8 ARRAY4.8 ARRAY5.8 ARRAY6.8 ARRAY7.8 ARRAY8.8 ARRAY9.8 ARRAY1.9 ARRAY2.9 ARRAY3.9 ARRAY4.9 ARRAY5.9 ARRAY6.9 ARRAY7.9 ARRAY8.9 ARRAY9.9 BRANCH1.I BRANCH2.I BRANCH3.I BRANCH4.I BRANCH5.I BRANCH6.I BRANCH7.I BRANCH8.I BRANCH9.I BRANCH1.V BRANCH2.V BRANCH3.V BRANCH4.V BRANCH5.V BRANCH6.V BRANCH7.V BRANCH8.V BRANCH9.V BRANCH1.1 BRANCH2.1 BRANCH3.1 BRANCH4.1 BRANCH5.1 BRANCH6.1 BRANCH7.1 BRANCH8.1 BRANCH9.1 BRANCH1.2 BRANCH2.2 BRANCH3.2 BRANCH4.2 BRANCH5.2 BRANCH6.2 BRANCH7.2 BRANCH8.2 BRANCH9.2 BRANCH1.3 BRANCH2.3 BRANCH3.3 BRANCH4.3 BRANCH5.3 BRANCH6.3 BRANCH7.3 BRANCH8.3 BRANCH9.3 BRANCH1.4 BRANCH2.4 BRANCH3.4 BRANCH4.4 BRANCH5.4 BRANCH6.4 BRANCH7.4 BRANCH8.4 BRANCH9.4 BRANCH1.5 BRANCH2.5 BRANCH3.5 BRANCH4.5 BRANCH5.5 BRANCH6.5 BRANCH7.5 BRANCH8.5 BRANCH9.5 BRANCH1.6 BRANCH2.6 BRANCH3.6 BRANCH4.6 BRANCH5.6 BRANCH6.6 BRANCH7.6 BRANCH8.6 BRANCH9.6 BRANCH1.7 BRANCH2.7 BRANCH3.7 BRANCH4.7 BRANCH5.7 BRANCH6.7 BRANCH7.7 BRANCH8.7 BRANCH9.7 BRANCH1.8 BRANCH2.8 BRANCH3.8 BRANCH4.8 BRANCH5.8 BRANCH6.8 BRANCH7.8 BRANCH8.8 BRANCH9.8 BRANCH1.9 BRANCH2.9 BRANCH3.9 BRANCH4.9 BRANCH5.9 BRANCH6.9 BRANCH7.9 BRANCH8.9 BRANCH9.9 CHOICE0.I CHOICE1.I CHOICE2.I CHOICE3.I CHOICE4.I CHOICE5.I CHOICE6.I CHOICE7.I CHOICE8.I CHOICE9.I CHOICE0.V CHOICE1.V CHOICE2.V CHOICE3.V CHOICE4.V CHOICE5.V CHOICE6.V CHOICE7.V CHOICE8.V CHOICE9.V CHOICE0.1 CHOICE1.1 CHOICE2.1 CHOICE3.1 CHOICE4.1 CHOICE5.1 CHOICE6.1 CHOICE7.1 CHOICE8.1 CHOICE9.1 CHOICE0.2 CHOICE1.2 CHOICE2.2 CHOICE3.2 CHOICE4.2 CHOICE5.2 CHOICE6.2 CHOICE7.2 CHOICE8.2 CHOICE9.2 CHOICE0.3 CHOICE1.3 CHOICE2.3 CHOICE3.3 CHOICE4.3 CHOICE5.3 CHOICE6.3 CHOICE7.3 CHOICE8.3 CHOICE9.3 CHOICE0.4 CHOICE1.4 CHOICE2.4 CHOICE3.4 CHOICE4.4 CHOICE5.4 CHOICE6.4 CHOICE7.4 CHOICE8.4 CHOICE9.4 CHOICE0.5 CHOICE1.5 CHOICE2.5 CHOICE3.5 CHOICE4.5 CHOICE5.5 CHOICE6.5 CHOICE7.5 CHOICE8.5 CHOICE9.5 CHOICE0.6 CHOICE1.6 CHOICE2.6 CHOICE3.6 CHOICE4.6 CHOICE5.6 CHOICE6.6 CHOICE7.6 CHOICE8.6 CHOICE9.6 CHOICE0.7 CHOICE1.7 CHOICE2.7 CHOICE3.7 CHOICE4.7 CHOICE5.7 CHOICE6.7 CHOICE7.7 CHOICE8.7 CHOICE9.7 CHOICE0.8 CHOICE1.8 CHOICE2.8 CHOICE3.8 CHOICE4.8 CHOICE5.8 CHOICE6.8 CHOICE7.8 CHOICE8.8 CHOICE9.8 CHOICE0.9 CHOICE1.9 CHOICE2.9 CHOICE3.9 CHOICE4.9 CHOICE5.9 CHOICE6.9 CHOICE7.9 CHOICE8.9 CHOICE9.9
 EXIT /B
 :VAR_CLEAR
 IF NOT DEFINED VAR_ITEMS CALL:VAR_ITEMS
@@ -4029,44 +4118,81 @@ if (Test-Path -Path "$PSScriptRootX\cache") {$CacheFolder = "$PSScriptRootX\cach
 function Group-View {$ListItem = "";$ListItemX = "";
 if ($partXb -eq "📜Routine") {$partXb = "📜Routine1"}
 if ($partXb -eq "📜Array") {$partXb = "📜Array1"}
-if ($partXb -eq "📜String") {$partXb = "📜String1"}
+if ($partXb -eq "📜Branch") {$partXb = "📜Branch1"}
+if ($partXb -eq "📜Condit") {$partXb = "📜Condit1"}
+if ($partXb -eq "📜Math") {$partXb = "📜Math1"}
 ForEach ($i in @("📜Array1","📜Array2","📜Array3","📜Array4","📜Array5","📜Array6","📜Array7","📜Array8","📜Array9")) {if ($partXb -eq "$i") {$ListItem = "Array";$ListItemX = $i.Replace("📜Array", "")}}
+ForEach ($i in @("📜Branch1","📜Branch2","📜Branch3","📜Branch4","📜Branch5","📜Branch6","📜Branch7","📜Branch8","📜Branch9")) {if ($partXb -eq "$i") {$ListItem = "Branch";$ListItemX = $i.Replace("📜Branch", "")}}
+ForEach ($i in @("📜Condit1","📜Condit2","📜Condit3","📜Condit4","📜Condit5","📜Condit6","📜Condit7","📜Condit8","📜Condit9")) {if ($partXb -eq "$i") {$ListItem = "Condit";$ListItemX = $i.Replace("📜Condit", "")}}
+ForEach ($i in @("📜Math1","📜Math2","📜Math3","📜Math4","📜Math5","📜Math6","📜Math7","📜Math8","📜Math9")) {if ($partXb -eq "$i") {$ListItem = "Math";$ListItemX = $i.Replace("📜Math", "")}}
 ForEach ($i in @("📜Routine1","📜Routine2","📜Routine3","📜Routine4","📜Routine5","📜Routine6","📜Routine7","📜Routine8","📜Routine9")) {if ($partXb -eq "$i") {$ListItem = "Routine";$ListItemX = $i.Replace("📜Routine", "")}}
-ForEach ($i in @("📜String1","📜String2","📜String3","📜String4","📜String5","📜String6","📜String7","📜String8","📜String9")) {if ($partXb -eq "$i") {$ListItem = "String";$ListItemX = $i.Replace("📜String", "")}}
+if (-not ($partXc)) {$ListItem = ""};if (-not ($partXd)) {$ListItem = ""};if (-not ($partXe)) {$ListItem = ""}
+
+
+if ($ListItem -eq "Condit") {$CIndex = "";if ($ListItemX -eq "1") {$global:Condit1 = ""};if ($ListItemX -eq "2") {$global:Condit2 = ""};if ($ListItemX -eq "3") {$global:Condit3 = ""};if ($ListItemX -eq "4") {$global:Condit4 = ""};if ($ListItemX -eq "5") {$global:Condit5 = ""};if ($ListItemX -eq "6") {$global:Condit6 = ""};if ($ListItemX -eq "7") {$global:Condit7 = ""};if ($ListItemX -eq "8") {$global:Condit8 = ""};if ($ListItemX -eq "9") {$global:Condit9 = ""}
+if ($partXc) {$CondX1, $CondX2, $CondX3 = $partXc -split "[❗]"};$ActnX1 = "$partXd";$ActnX2 = "$partXe"
+ForEach ($i in @("📜Exist","NExist")) {if ($CondX2 -eq "$i") {if ($CondX3) {$CondX1 = "";$CondX2 = "";$CondX3 = ""}}}
+ForEach ($i in @("📜EQ","NE")) {if ($CondX2 -eq "$i") {if (-not ($CondX3)) {$CondX1 = "";$CondX2 = "";$CondX3 = ""}}}
+if ($CondX1) {$stringX1 = $CondX1.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$CondX1 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($CondX1)) {$CondX1 = "◁Null▷"}}
+if ($CondX2) {$stringX1 = $CondX2.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$CondX2 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($CondX2)) {$CondX2 = "◁Null▷"}}
+if ($CondX3) {$stringX1 = $CondX3.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$CondX3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($CondX3)) {$CondX3 = "◁Null▷"}}
+if ($ActnX1) {$stringX1 = $ActnX1.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$ActnX1 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($ActnX1)) {$ActnX1 = "◁Null▷"}}
+if ($ActnX2) {$stringX1 = $ActnX2.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$ActnX2 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($ActnX2)) {$ActnX2 = "◁Null▷"}}
+
+if ($CondX2 -eq "EQ") {
+if ($CondX1 -eq "$CondX3") {if ($ActnX1 -ne "◁Null▷") {$CValue = "$ActnX1";$CIndex = 1}}
+if ($CondX1 -ne "$CondX3") {if ($ActnX2 -ne "◁Null▷") {$CValue = "$ActnX2";$CIndex = 2}}}
+if ($CondX2 -eq "NE") {
+if ($CondX1 -ne "$CondX3") {if ($ActnX1 -ne "◁Null▷") {$CValue = "$ActnX1";$CIndex = 1}}
+if ($CondX1 -eq "$CondX3") {if ($ActnX2 -ne "◁Null▷") {$CValue = "$ActnX2";$CIndex = 2}}}
+if ($CondX2 -eq "Exist") {if (Test-Path -Path "$CondX1") {$CValue = "$ActnX1";$CIndex = 1} else {$CValue = "$ActnX2";$CIndex = 2}}
+if ($CondX2 -eq "NExist") {if (Test-Path -Path "$CondX1") {$CValue = "$ActnX2";$CIndex = 2} else {$CValue = "$ActnX1";$CIndex = 1}}
+
+if ($CIndex) {if ($CValue -eq "◁Null▷") {$CValue = ""}
+if ($ListItemX -eq "1") {$global:Condit1 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "2") {$global:Condit2 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "3") {$global:Condit3 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "4") {$global:Condit4 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "5") {$global:Condit5 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "6") {$global:Condit6 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "7") {$global:Condit7 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "8") {$global:Condit8 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+if ($ListItemX -eq "9") {$global:Condit9 = [PSCustomObject]@{I = "$CIndex";V = "$CValue";$CIndex = "$CValue"}}
+}}
 
 if ($ListItem -eq "Array") {$ifX = "";if ($ListItemX -eq "1") {$global:Array1 = ""};if ($ListItemX -eq "2") {$global:Array2 = ""};if ($ListItemX -eq "3") {$global:Array3 = ""};if ($ListItemX -eq "4") {$global:Array4 = ""};if ($ListItemX -eq "5") {$global:Array5 = ""};if ($ListItemX -eq "6") {$global:Array6 = ""};if ($ListItemX -eq "7") {$global:Array7 = ""};if ($ListItemX -eq "8") {$global:Array8 = ""};if ($ListItemX -eq "9") {$global:Array9 = ""}
-if ($partXc) {if ($partXc -ne "◁Null▷") {$stringX1 = $partXc.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$partXc = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($partXc)) {$partXc = "◁Null▷"}}}
-if ($partXd) {$if1, $if2, $if3, $if4, $if5, $if6, $if7, $if8, $if9, $if10 = $partXd -split "[❗]"
-if ($partXe) {$do1, $do2, $do3, $do4, $do5, $do6, $do7, $do8, $do9, $do10 = $partXe -split "[❗]"
+if ($partXe) {$stringX1 = $partXe.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$partXe = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($partXe)) {$partXe = "◁Null▷"}}
+if ($partXc) {$if1, $if2, $if3, $if4, $if5, $if6, $if7, $if8, $if9, $if10 = $partXc -split "[❗]"
+if ($partXd) {$do1, $do2, $do3, $do4, $do5, $do6, $do7, $do8, $do9, $do10 = $partXd -split "[❗]"
 if ($if1) {if ($do1) {if ($if1 -ne "◁Null▷") {if ($if1 -ne "◁Else▷") {$stringX1 = $if1.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if1 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if1)) {$if1 = "◁Null▷"}}}
-if ($do1 -ne "◁Null▷") {$stringX1 = $do1.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do1 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if1") {$ArrayX = $do1;$ifX = 1} else {if ($if1 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do1;$ifX = 1}}}}}}
+if ($do1 -ne "◁Null▷") {$stringX1 = $do1.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do1 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if1") {$ArrayX = $do1;$ifX = 1} else {if ($if1 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do1;$ifX = 1}}}}}}
 if ($if2) {if ($do2) {if ($if2 -ne "◁Null▷") {if ($if2 -ne "◁Else▷") {$stringX1 = $if2.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if2 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if2)) {$if3 = "◁Null▷"}}}
-if ($do2 -ne "◁Null▷") {$stringX1 = $do2.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do2 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if2") {$ArrayX = $do2;$ifX = 2} else {if ($if2 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do2;$ifX = 2}}}}}}
+if ($do2 -ne "◁Null▷") {$stringX1 = $do2.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do2 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if2") {$ArrayX = $do2;$ifX = 2} else {if ($if2 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do2;$ifX = 2}}}}}}
 if ($if3) {if ($do3) {if ($if3 -ne "◁Null▷") {if ($if3 -ne "◁Else▷") {$stringX1 = $if3.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if3)) {$if3 = "◁Null▷"}}}
-if ($do3 -ne "◁Null▷") {$stringX1 = $do3.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if3") {$ArrayX = $do3;$ifX = 3} else {if ($if3 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do3;$ifX = 3}}}}}}
+if ($do3 -ne "◁Null▷") {$stringX1 = $do3.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do3 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if3") {$ArrayX = $do3;$ifX = 3} else {if ($if3 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do3;$ifX = 3}}}}}}
 if ($if4) {if ($do4) {if ($if4 -ne "◁Null▷") {if ($if4 -ne "◁Else▷") {$stringX1 = $if4.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if4 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if4)) {$if4 = "◁Null▷"}}}
-if ($do4 -ne "◁Null▷") {$stringX1 = $do4.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do4 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if4") {$ArrayX = $do4;$ifX = 4} else {if ($if4 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do4;$ifX = 4}}}}}}
+if ($do4 -ne "◁Null▷") {$stringX1 = $do4.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do4 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if4") {$ArrayX = $do4;$ifX = 4} else {if ($if4 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do4;$ifX = 4}}}}}}
 if ($if5) {if ($do5) {if ($if5 -ne "◁Null▷") {if ($if5 -ne "◁Else▷") {$stringX1 = $if5.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if5 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if5)) {$if5 = "◁Null▷"}}}
-if ($do5 -ne "◁Null▷") {$stringX1 = $do5.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do5 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if5") {$ArrayX = $do5;$ifX = 5} else {if ($if5 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do5;$ifX = 5}}}}}}
+if ($do5 -ne "◁Null▷") {$stringX1 = $do5.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do5 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if5") {$ArrayX = $do5;$ifX = 5} else {if ($if5 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do5;$ifX = 5}}}}}}
 if ($if6) {if ($do6) {if ($if6 -ne "◁Null▷") {if ($if6 -ne "◁Else▷") {$stringX1 = $if6.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if6 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if6)) {$if6 = "◁Null▷"}}}
-if ($do6 -ne "◁Null▷") {$stringX1 = $do6.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do6 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if6") {$ArrayX = $do6;$ifX = 6} else {if ($if6 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do6;$ifX = 6}}}}}}
+if ($do6 -ne "◁Null▷") {$stringX1 = $do6.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do6 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if6") {$ArrayX = $do6;$ifX = 6} else {if ($if6 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do6;$ifX = 6}}}}}}
 if ($if7) {if ($do7) {if ($if7 -ne "◁Null▷") {if ($if7 -ne "◁Else▷") {$stringX1 = $if7.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if7 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if7)) {$if7 = "◁Null▷"}}}
-if ($do7 -ne "◁Null▷") {$stringX1 = $do7.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do7 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if7") {$ArrayX = $do7;$ifX = 7} else {if ($if7 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do7;$ifX = 7}}}}}}
+if ($do7 -ne "◁Null▷") {$stringX1 = $do7.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do7 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if7") {$ArrayX = $do7;$ifX = 7} else {if ($if7 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do7;$ifX = 7}}}}}}
 if ($if8) {if ($do8) {if ($if8 -ne "◁Null▷") {if ($if8 -ne "◁Else▷") {$stringX1 = $if8.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if8 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if8)) {$if8 = "◁Null▷"}}}
-if ($do8 -ne "◁Null▷") {$stringX1 = $do8.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do8 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if8") {$ArrayX = $do8;$ifX = 8} else {if ($if8 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do8;$ifX = 8}}}}}}
+if ($do8 -ne "◁Null▷") {$stringX1 = $do8.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do8 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if8") {$ArrayX = $do8;$ifX = 8} else {if ($if8 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do8;$ifX = 8}}}}}}
 if ($if9) {if ($do9) {if ($if9 -ne "◁Null▷") {if ($if9 -ne "◁Else▷") {$stringX1 = $if9.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$if9 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if (-not ($if9)) {$if9 = "◁Null▷"}}}
-if ($do9 -ne "◁Null▷") {$stringX1 = $do9.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do9 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXc -eq "$if9") {$ArrayX = $do9;$ifX = 9} else {if ($if9 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do9;$ifX = 9}}}}}}
+if ($do9 -ne "◁Null▷") {$stringX1 = $do9.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$do9 = $ExecutionContext.InvokeCommand.ExpandString($stringX2);if ($partXe -eq "$if9") {$ArrayX = $do9;$ifX = 9} else {if ($if9 -eq "◁Else▷") {if (-not ($ifX)) {$ArrayX = $do9;$ifX = 9}}}}}}
 }}
 if ($ifX) {
-if ($ListItemX -eq "1") {$global:Array1 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "2") {$global:Array2 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "3") {$global:Array3 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "4") {$global:Array4 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "5") {$global:Array5 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "6") {$global:Array6 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "7") {$global:Array7 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "8") {$global:Array8 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
-if ($ListItemX -eq "9") {$global:Array9 = [PSCustomObject]@{I = "$ifX";S = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "1") {$global:Array1 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "2") {$global:Array2 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "3") {$global:Array3 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "4") {$global:Array4 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "5") {$global:Array5 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "6") {$global:Array6 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "7") {$global:Array7 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "8") {$global:Array8 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
+if ($ListItemX -eq "9") {$global:Array9 = [PSCustomObject]@{I = "$ifX";V = "$ArrayX";$ifX = "$ArrayX"}}
 }}
 
 if ($ListItem -eq "Routine") {$RoutineX = "";if ($ListItemX -eq "1") {$global:Routine1 = ""};if ($ListItemX -eq "2") {$global:Routine2 = ""};if ($ListItemX -eq "3") {$global:Routine3 = ""};if ($ListItemX -eq "4") {$global:Routine4 = ""};if ($ListItemX -eq "5") {$global:Routine5 = ""};if ($ListItemX -eq "6") {$global:Routine6 = ""};if ($ListItemX -eq "7") {$global:Routine7 = ""};if ($ListItemX -eq "8") {$global:Routine8 = ""};if ($ListItemX -eq "9") {$global:Routine9 = ""}
@@ -4084,7 +4210,6 @@ $scriptblockZ = [scriptblock]::create($scriptblockX)
 $commandX = Invoke-command $scriptblockZ
 $Part1gMatch = "";$XREGTYPX = "";Foreach ($line in $commandX) {
 	
-#Write-Host "$line"
 if (-not ($Part1gMatch)) {$Part1g, $Part3g = $line -split '    REG_SZ    ';if ($Part1g -eq $regvalZ) {$Part1gMatch = 1;$XREGTYPX = "String"}}
 if (-not ($Part1gMatch)) {$Part1g, $Part3g = $line -split '    REG_DWORD    ';if ($Part1g -eq $regvalZ) {$Part1gMatch = 1;$XREGTYPX = "Dword"}}
 if (-not ($Part1gMatch)) {$Part1g, $Part3g = $line -split '    REG_QWORD    ';if ($Part1g -eq $regvalZ) {$Part1gMatch = 1;$XREGTYPX = "Qword"}}
@@ -4097,58 +4222,40 @@ $RoutineZ = "";if ($RoutineX) {$RoutineZ = "1"
 $stringX1 = $RoutineX.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $RoutineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-
 #IF /I NOT "!ROUT2!"=="◁NULL▷" IF /I NOT "!ROUT2!"=="(Default)" SET "$ROUTX$=!$ROUT2$!"
+ForEach ($i in @('Expand','Binary','Multi')) {if ($partXe -eq "$i") {$partXe = 'String'}}
 
-if ($partXe -eq "Dword") {$partXe = 'INT32'}
-if ($partXe -eq "Qword") {$partXe = 'INT64'}
-if ($partXe -eq "Expand") {$partXe = 'STRING'}
-if ($partXe -eq "Binary") {$partXe = 'STRING'}
-if ($partXe -eq "Multi") {$partXe = 'STRING'}
+if ($XREGTYPX -eq "Qword") {
+if ($partXe -eq "Auto") {$OUTTYPE = "Int";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16);if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}}
+if ($partXe -eq "Int") {$OUTTYPE = "Int";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16);if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}}
+if ($partXe -eq "Hex") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16)}
+if ($partXe -eq "String") {$OUTTYPE = "String"}}
 
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+if ($XREGTYPX -eq "Dword") {
+if ($partXe -eq "Auto") {$OUTTYPE = "Int";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16);if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}}
+if ($partXe -eq "Int") {$OUTTYPE = "Int";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16);if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}}
+if ($partXe -eq "Hex") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16)}
+if ($partXe -eq "String") {$OUTTYPE = "String"}}
 
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
+if ($XREGTYPX -eq "String") {
+if ($partXe -eq "Auto") {$OUTTYPE = "String"}
+if ($partXe -eq "Int") {$OUTTYPE = "Int";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16);if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}}
+if ($partXe -eq "Hex") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16)}
+if ($partXe -eq "String") {$OUTTYPE = "String"}}
 
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Auto") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
-if ($XREGTYPX -eq "Qword") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
-
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
-
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
-
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Auto") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
-if ($XREGTYPX -eq "Dword") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
-
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Hex32") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 8) {if ($RoutineX.Length -eq 0) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
-
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Hex64") {$OUTTYPE = "Hex";$RoutineX = [Convert]::ToString("$RoutineX", 16);if ($RoutineX.Length -ne 16) {if ($RoutineX.Length -eq 0) {$RoutineX = "0000000000000000$RoutineX"};if ($RoutineX.Length -eq 1) {$RoutineX = "000000000000000$RoutineX"};if ($RoutineX.Length -eq 2) {$RoutineX = "00000000000000$RoutineX"};if ($RoutineX.Length -eq 3) {$RoutineX = "0000000000000$RoutineX"};if ($RoutineX.Length -eq 4) {$RoutineX = "000000000000$RoutineX"};if ($RoutineX.Length -eq 5) {$RoutineX = "00000000000$RoutineX"};if ($RoutineX.Length -eq 6) {$RoutineX = "0000000000$RoutineX"};if ($RoutineX.Length -eq 7) {$RoutineX = "000000000$RoutineX"};if ($RoutineX.Length -eq 8) {$RoutineX = "00000000$RoutineX"};if ($RoutineX.Length -eq 9) {$RoutineX = "0000000$RoutineX"};if ($RoutineX.Length -eq 10) {$RoutineX = "000000$RoutineX"};if ($RoutineX.Length -eq 11) {$RoutineX = "00000$RoutineX"};if ($RoutineX.Length -eq 12) {$RoutineX = "0000$RoutineX"};if ($RoutineX.Length -eq 13) {$RoutineX = "000$RoutineX"};if ($RoutineX.Length -eq 14) {$RoutineX = "00$RoutineX"};if ($RoutineX.Length -eq 15) {$RoutineX = "0$RoutineX"}};$RoutineX = "0x$RoutineX"}}
-
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "String") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Int32") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt32("$RoutineX", 16)}}
-if ($XREGTYPX -eq "String") {if ($partXe -eq "Int64") {$OUTTYPE = "Integer";$RoutineX = [Convert]::ToUInt64("$RoutineX", 16)}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Hex") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Expand") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Integer") {$OUTTYPE = "String"}}
+if ($XREGTYPX -eq "Expand") {if ($partXe -eq "Int") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Binary") {if ($partXe -eq "Hex") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Binary") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Binary") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Binary") {if ($partXe -eq "Integer") {$OUTTYPE = "String"}}
+if ($XREGTYPX -eq "Binary") {if ($partXe -eq "Int") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Multi") {if ($partXe -eq "Hex") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Multi") {if ($partXe -eq "Auto") {$OUTTYPE = "String"}}
 if ($XREGTYPX -eq "Multi") {if ($partXe -eq "String") {$OUTTYPE = "String"}}
-if ($XREGTYPX -eq "Multi") {if ($partXe -eq "Integer") {$OUTTYPE = "String"}}
-
-if ($RoutineZ) {if (-not ($RoutineX)) {$RoutineX = "0"}}
-
+if ($XREGTYPX -eq "Multi") {if ($partXe -eq "Int") {$OUTTYPE = "String"}}
 }}}
-
 
 if ($partXd -eq "Command") {
 if ($partXc) {$delims, $command, $columntar, $columnstr = $partXc -split "[❗]"}
@@ -4193,18 +4300,53 @@ $stringX2 = $stringX1.Replace("▷", ")")
 $RoutineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
 }}
 if ($RoutineX) {
-if ($ListItemX -eq "1") {$global:Routine1 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "2") {$global:Routine2 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "3") {$global:Routine3 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "4") {$global:Routine4 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "5") {$global:Routine5 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "6") {$global:Routine6 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "7") {$global:Routine7 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "8") {$global:Routine8 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}
-if ($ListItemX -eq "9") {$global:Routine9 = [PSCustomObject]@{I = "1";S = "$RoutineX";1 = "$RoutineX"}}}
+if ($ListItemX -eq "1") {$global:Routine1 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "2") {$global:Routine2 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "3") {$global:Routine3 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "4") {$global:Routine4 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "5") {$global:Routine5 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "6") {$global:Routine6 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "7") {$global:Routine7 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "8") {$global:Routine8 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}
+if ($ListItemX -eq "9") {$global:Routine9 = [PSCustomObject]@{I = "1";V = "$RoutineX";1 = "$RoutineX"}}}
 }
 
-if ($ListItem -eq "String") {$RoutineX = "";if ($ListItemX -eq "1") {$global:String1 = ""};if ($ListItemX -eq "2") {$global:String2 = ""};if ($ListItemX -eq "3") {$global:String3 = ""};if ($ListItemX -eq "4") {$global:String4 = ""};if ($ListItemX -eq "5") {$global:String5 = ""};if ($ListItemX -eq "6") {$global:String6 = ""};if ($ListItemX -eq "7") {$global:String7 = ""};if ($ListItemX -eq "8") {$global:String8 = ""};if ($ListItemX -eq "9") {$global:String9 = ""}
+if ($ListItem -eq "Math") {$MathX = "";if ($ListItemX -eq "1") {$global:Math1 = ""};if ($ListItemX -eq "2") {$global:Math2 = ""};if ($ListItemX -eq "3") {$global:Math3 = ""};if ($ListItemX -eq "4") {$global:Math4 = ""};if ($ListItemX -eq "5") {$global:Math5 = ""};if ($ListItemX -eq "6") {$global:Math6 = ""};if ($ListItemX -eq "7") {$global:Math7 = ""};if ($ListItemX -eq "8") {$global:Math8 = ""};if ($ListItemX -eq "9") {$global:Math9 = ""}
+$stringX1 = $partXc.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$partXc = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$MathX1 = "";if ($partXc) {$MathX1 = $partXc}
+$MathX2 = "";if ($partXd) {$MathX2 = $partXd}
+$MathX3 = "";if ($partXe) {$MathX3 = $partXe}
+$MathZ = "";if ($MathX1) {if ($MathX2) {if ($MathX3) {if ($MathX2 -eq "+") {$MathZ = "1"};if ($MathX2 -eq "-") {$MathZ = "1"};if ($MathX2 -eq "/") {$MathZ = "1"};if ($MathX2 -eq "*") {$MathZ = "1"}}}}
+
+if ($MathZ) {
+$command = "SET /A `"MATH0$MathX2=$MathX3`""
+$scriptblockX = { cmd.exe /c "@ECHO OFF&SET `"MATH0=$MathX1`"&FOR /F `"TOKENS=*`" %1 in ('$command') do (echo %1)" }
+$scriptblockZ = [scriptblock]::create($scriptblockX)
+$commandX = Invoke-command $scriptblockZ
+Foreach ($line in $commandX) {$MathX = "";
+$stringX1 = $line.Replace("◁", "`$(`$")
+$stringX2 = $stringX1.Replace("▷", ")")
+$lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
+$Part1g, $Part2g = $line -split "[]";if ($Part1g) {$MathX = $Part1g}
+}
+
+if ($MathX) {
+if ($ListItemX -eq "1") {$global:Math1 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "2") {$global:Math2 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "3") {$global:Math3 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "4") {$global:Math4 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "5") {$global:Math5 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "6") {$global:Math6 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "7") {$global:Math7 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "8") {$global:Math8 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}
+if ($ListItemX -eq "9") {$global:Math9 = [PSCustomObject]@{I = "1";V = "$MathX";1 = "$MathX"}}}
+}}
+
+if ($ListItem -eq "Branch") {$RoutineX = "";if ($ListItemX -eq "1") {$global:Branch1 = ""};if ($ListItemX -eq "2") {$global:Branch2 = ""};if ($ListItemX -eq "3") {$global:Branch3 = ""};if ($ListItemX -eq "4") {$global:Branch4 = ""};if ($ListItemX -eq "5") {$global:Branch5 = ""};if ($ListItemX -eq "6") {$global:Branch6 = ""};if ($ListItemX -eq "7") {$global:Branch7 = ""};if ($ListItemX -eq "8") {$global:Branch8 = ""};if ($ListItemX -eq "9") {$global:Branch9 = ""}
+if ($partXd) {$partXdX, $uncond = $partXd -split "[❗]"};$partXd = "$partXdX"
+if ($uncond -eq "Uncond") {$uncond = "1"} else {$uncond = ""}
 
 if ($partXd -eq "Split") {
 if ($partXc) {$delims, $command = $partXc -split "[❗]"}
@@ -4218,74 +4360,79 @@ Foreach ($line in $commandX) {
 $stringX1 = $line.Replace("◁", "`$(`$")
 $stringX2 = $stringX1.Replace("▷", ")")
 $lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"
-if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}
-}}
+$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"}
+$RoutineZ = "";$RoutineX = ""}
 
-if ($partXd -ne "Split") {
-$stringX1 = $partXc.Replace("◁", "`$(`$")
-$stringX2 = $stringX1.Replace("▷", ")")
-$command = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-$scriptblockX = { cmd.exe /c "@ECHO OFF&FOR /F `"TOKENS=1-9 DELIMS=❗`" %1 in (`"$command`") do (echo %1%2%3%4%5%6%7%8%9)" }
-$scriptblockZ = [scriptblock]::create($scriptblockX)
-$commandX = Invoke-command $scriptblockZ
-Foreach ($line in $commandX) {
-$stringX1 = $line.Replace("◁", "`$(`$")
-$stringX2 = $stringX1.Replace("▷", ")")
-$lineX = $ExecutionContext.InvokeCommand.ExpandString($stringX2)
-$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g = $lineX -split "[]"
-$RoutineZ = "";$RoutineX = "";if ($partXd -eq "String") {$OUTTYPE = "String"};if ($partXd -eq "Int32") {$OUTTYPE = "Integer"};if ($partXd -eq "Int64") {$OUTTYPE = "Integer"};if ($partXd -eq "Hex32") {$OUTTYPE = "Hex"};if ($partXd -eq "Hex64") {$OUTTYPE = "Hex"}
+if ($partXd -ne "Split") {$RoutineZ = "";$RoutineX = "";
+if ($partXc) {$Part1g, $Part2g, $Part3g, $Part4g, $Part5g, $Part6g, $Part7g, $Part8g, $Part9g= $partXc -split "[❗]"}
+if ($partXd -ne "Raw") {
+if ($Part1g) {$stringX1 = $Part1g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part1g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part2g) {$stringX1 = $Part2g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part2g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part3g) {$stringX1 = $Part3g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part3g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part4g) {$stringX1 = $Part4g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part4g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part5g) {$stringX1 = $Part5g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part5g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part6g) {$stringX1 = $Part6g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part6g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part7g) {$stringX1 = $Part7g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part7g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part8g) {$stringX1 = $Part8g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part8g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}
+if ($Part9g) {$stringX1 = $Part9g.Replace("◁", "`$(`$");$stringX2 = $stringX1.Replace("▷", ")");$Part9g = $ExecutionContext.InvokeCommand.ExpandString($stringX2)}}}
 
-if ($partXd -eq "Int32") {if ($Part1g) {$RoutineZ1 = "1";$Part1g = [Convert]::ToUInt32("$Part1g", 16)};if ($Part2g) {$RoutineZ2 = "1";$Part2g = [Convert]::ToUInt32("$Part2g", 16)};if ($Part3g) {$RoutineZ3 = "1";$Part3g = [Convert]::ToUInt32("$Part3g", 16)};if ($Part4g) {$RoutineZ4 = "1";$Part4g = [Convert]::ToUInt32("$Part4g", 16)};if ($Part5g) {$RoutineZ5 = "1";$Part5g = [Convert]::ToUInt32("$Part5g", 16)};if ($Part6g) {$RoutineZ6 = "1";$Part6g = [Convert]::ToUInt32("$Part6g", 16)};if ($Part7g) {$RoutineZ7 = "1";$Part7g = [Convert]::ToUInt32("$Part7g", 16)};if ($Part8g) {$RoutineZ8 = "1";$Part8g = [Convert]::ToUInt32("$Part8g", 16)};if ($Part9g) {$RoutineZ9 = "1";$Part9g = [Convert]::ToUInt32("$Part9g", 16)}}
+if ($partXd -eq "Hex") {
+#if ($Part1g) {$Part1g = $Part1g.Replace("0x", "")};if ($Part2g) {$Part2g = $Part2g.Replace("0x", "")};if ($Part3g) {$Part3g = $Part3g.Replace("0x", "")};if ($Part4g) {$Part4g = $Part4g.Replace("0x", "")};if ($Part5g) {$Part5g = $Part5g.Replace("0x", "")};if ($Part6g) {$Part6g = $Part6g.Replace("0x", "")};if ($Part7g) {$Part7g = $Part7g.Replace("0x", "")};if ($Part8g) {$Part8g = $Part8g.Replace("0x", "")};if ($Part9g) {$Part9g = $Part9g.Replace("0x", "")}
+if ($Part1g) {$Part1g = [Convert]::ToString("$Part1g", 16)}
+if ($Part2g) {$Part2g = [Convert]::ToString("$Part2g", 16)}
+if ($Part3g) {$Part3g = [Convert]::ToString("$Part3g", 16)}
+if ($Part4g) {$Part4g = [Convert]::ToString("$Part4g", 16)}
+if ($Part5g) {$Part5g = [Convert]::ToString("$Part5g", 16)}
+if ($Part6g) {$Part6g = [Convert]::ToString("$Part6g", 16)}
+if ($Part7g) {$Part7g = [Convert]::ToString("$Part7g", 16)}
+if ($Part8g) {$Part8g = [Convert]::ToString("$Part8g", 16)}
+if ($Part9g) {$Part9g = [Convert]::ToString("$Part9g", 16)}}
 
+if ($partXd -eq "Int") {
+if ($Part1g) {$RoutineZ1 = "1";$Part1g = [Convert]::ToUInt64("$Part1g", 16)};if ($RoutineZ1) {if (-not ($Part1g)) {$Part1g = "0"}}
+if ($Part2g) {$RoutineZ2 = "1";$Part2g = [Convert]::ToUInt64("$Part2g", 16)};if ($RoutineZ2) {if (-not ($Part2g)) {$Part2g = "0"}}
+if ($Part3g) {$RoutineZ3 = "1";$Part3g = [Convert]::ToUInt64("$Part3g", 16)};if ($RoutineZ3) {if (-not ($Part3g)) {$Part3g = "0"}}
+if ($Part4g) {$RoutineZ4 = "1";$Part4g = [Convert]::ToUInt64("$Part4g", 16)};if ($RoutineZ4) {if (-not ($Part4g)) {$Part4g = "0"}}
+if ($Part5g) {$RoutineZ5 = "1";$Part5g = [Convert]::ToUInt64("$Part5g", 16)};if ($RoutineZ5) {if (-not ($Part5g)) {$Part5g = "0"}}
+if ($Part6g) {$RoutineZ6 = "1";$Part6g = [Convert]::ToUInt64("$Part6g", 16)};if ($RoutineZ6) {if (-not ($Part6g)) {$Part6g = "0"}}
+if ($Part7g) {$RoutineZ7 = "1";$Part7g = [Convert]::ToUInt64("$Part7g", 16)};if ($RoutineZ7) {if (-not ($Part7g)) {$Part7g = "0"}}
+if ($Part8g) {$RoutineZ8 = "1";$Part8g = [Convert]::ToUInt64("$Part8g", 16)};if ($RoutineZ8) {if (-not ($Part8g)) {$Part8g = "0"}}
+if ($Part9g) {$RoutineZ9 = "1";$Part9g = [Convert]::ToUInt64("$Part9g", 16)};if ($RoutineZ9) {if (-not ($Part9g)) {$Part9g = "0"}}}
 
-if ($partXd -eq "Int64") {if ($Part1g) {$RoutineZ1 = "1";$Part1g = [Convert]::ToUInt64("$Part1g", 16)};if ($Part2g) {$RoutineZ2 = "1";$Part2g = [Convert]::ToUInt64("$Part2g", 16)};if ($Part3g) {$RoutineZ3 = "1";$Part3g = [Convert]::ToUInt64("$Part3g", 16)};if ($Part4g) {$RoutineZ4 = "1";$Part4g = [Convert]::ToUInt64("$Part4g", 16)};if ($Part5g) {$RoutineZ5 = "1";$Part5g = [Convert]::ToUInt64("$Part5g", 16)};if ($Part6g) {$RoutineZ6 = "1";$Part6g = [Convert]::ToUInt64("$Part6g", 16)};if ($Part7g) {$RoutineZ7 = "1";$Part7g = [Convert]::ToUInt64("$Part7g", 16)};if ($Part8g) {$RoutineZ8 = "1";$Part8g = [Convert]::ToUInt64("$Part8g", 16)};if ($Part9g) {$RoutineZ9 = "1";$Part9g = [Convert]::ToUInt64("$Part9g", 16)}}
+if ($partXd -eq "Match") {if (-not ($Part1g)) {$Part1g = "◁Null▷"};if (-not ($Part2g)) {$Part2g = "◁Null▷"};if (-not ($Part3g)) {$Part3g = "◁Null▷"};if (-not ($Part4g)) {$Part4g = "◁Null▷"};if (-not ($Part5g)) {$Part5g = "◁Null▷"};if (-not ($Part6g)) {$Part6g = "◁Null▷"};if (-not ($Part7g)) {$Part7g = "◁Null▷"};if (-not ($Part8g)) {$Part8g = "◁Null▷"};if (-not ($Part9g)) {$Part9g = "◁Null▷"}
+if (-not ($RoutX)) {if ($partXe -eq "$Part1g") {$RoutineX = $Part1g;$partXe = "1";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part2g") {$RoutineX = $Part2g;$partXe = "2";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part3g") {$RoutineX = $Part3g;$partXe = "3";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part4g") {$RoutineX = $Part4g;$partXe = "4";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part5g") {$RoutineX = $Part5g;$partXe = "5";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part6g") {$RoutineX = $Part6g;$partXe = "6";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part7g") {$RoutineX = $Part7g;$partXe = "7";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part8g") {$RoutineX = $Part8g;$partXe = "8";$RoutX = "1"}}
+if (-not ($RoutX)) {if ($partXe -eq "$Part9g") {$RoutineX = $Part9g;$partXe = "9";$RoutX = "1"}}}
 
-if ($OUTTYPE -eq "Integer") {
-if ($RoutineZ1) {if (-not ($Part1g)) {$Part1g = "0"}}
-if ($RoutineZ2) {if (-not ($Part2g)) {$Part2g = "0"}}
-if ($RoutineZ3) {if (-not ($Part3g)) {$Part3g = "0"}}
-if ($RoutineZ4) {if (-not ($Part4g)) {$Part4g = "0"}}
-if ($RoutineZ5) {if (-not ($Part5g)) {$Part5g = "0"}}
-if ($RoutineZ6) {if (-not ($Part6g)) {$Part6g = "0"}}
-if ($RoutineZ7) {if (-not ($Part7g)) {$Part7g = "0"}}
-if ($RoutineZ8) {if (-not ($Part8g)) {$Part8g = "0"}}
-if ($RoutineZ9) {if (-not ($Part9g)) {$Part9g = "0"}}}
+if ($partXd -ne "Match") {if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}}
 
-if ($OUTTYPE -eq "Hex") {if ($Part1g) {$Part1g = [Convert]::ToString("$Part1g", 16)};if ($Part2g) {$Part2g = [Convert]::ToString("$Part2g", 16)};if ($Part3g) {$Part3g = [Convert]::ToString("$Part3g", 16)};if ($Part4g) {$Part4g = [Convert]::ToString("$Part4g", 16)};if ($Part5g) {$Part5g = [Convert]::ToString("$Part5g", 16)};if ($Part6g) {$Part6g = [Convert]::ToString("$Part6g", 16)};if ($Part7g) {$Part7g = [Convert]::ToString("$Part7g", 16)};if ($Part8g) {$Part8g = [Convert]::ToString("$Part8g", 16)};if ($Part9g) {$Part9g = [Convert]::ToString("$Part9g", 16)}
-if ($Part1g) {if ($partXd -eq "Hex32") {if ($Part1g.Length -ne 8) {if ($Part1g.Length -eq 0) {$Part1g = "00000000$Part1g"};if ($Part1g.Length -eq 1) {$Part1g = "0000000$Part1g"};if ($Part1g.Length -eq 2) {$Part1g = "000000$Part1g"};if ($Part1g.Length -eq 3) {$Part1g = "00000$Part1g"};if ($Part1g.Length -eq 4) {$Part1g = "0000$Part1g"};if ($Part1g.Length -eq 5) {$Part1g = "000$Part1g"};if ($Part1g.Length -eq 6) {$Part1g = "00$Part1g"};if ($Part1g.Length -eq 7) {$Part1g = "0$Part1g"}};$Part1g = "0x$Part1g"}
-if ($partXd -eq "Hex64") {if ($Part1g.Length -ne 16) {if ($Part1g.Length -eq 0) {$Part1g = "0000000000000000$Part1g"};if ($Part1g.Length -eq 1) {$Part1g = "000000000000000$Part1g"};if ($Part1g.Length -eq 2) {$Part1g = "00000000000000$Part1g"};if ($Part1g.Length -eq 3) {$Part1g = "0000000000000$Part1g"};if ($Part1g.Length -eq 4) {$Part1g = "000000000000$Part1g"};if ($Part1g.Length -eq 5) {$Part1g = "00000000000$Part1g"};if ($Part1g.Length -eq 6) {$Part1g = "0000000000$Part1g"};if ($Part1g.Length -eq 7) {$Part1g = "000000000$Part1g"};if ($Part1g.Length -eq 8) {$Part1g = "00000000$Part1g"};if ($Part1g.Length -eq 9) {$Part1g = "0000000$Part1g"};if ($Part1g.Length -eq 10) {$Part1g = "000000$Part1g"};if ($Part1g.Length -eq 11) {$Part1g = "00000$Part1g"};if ($Part1g.Length -eq 12) {$Part1g = "0000$Part1g"};if ($Part1g.Length -eq 13) {$Part1g = "000$Part1g"};if ($Part1g.Length -eq 14) {$Part1g = "00$Part1g"};if ($Part1g.Length -eq 15) {$Part1g = "0$Part1g"}};$Part1g = "0x$Part1g"}}
-if ($Part2g) {if ($partXd -eq "Hex32") {if ($Part2g.Length -ne 8) {if ($Part2g.Length -eq 0) {$Part2g = "00000000$Part2g"};if ($Part2g.Length -eq 1) {$Part2g = "0000000$Part2g"};if ($Part2g.Length -eq 2) {$Part2g = "000000$Part2g"};if ($Part2g.Length -eq 3) {$Part2g = "00000$Part2g"};if ($Part2g.Length -eq 4) {$Part2g = "0000$Part2g"};if ($Part2g.Length -eq 5) {$Part2g = "000$Part2g"};if ($Part2g.Length -eq 6) {$Part2g = "00$Part2g"};if ($Part2g.Length -eq 7) {$Part2g = "0$Part2g"}};$Part2g = "0x$Part2g"}
-if ($partXd -eq "Hex64") {if ($Part2g.Length -ne 16) {if ($Part2g.Length -eq 0) {$Part2g = "0000000000000000$Part2g"};if ($Part2g.Length -eq 1) {$Part2g = "000000000000000$Part2g"};if ($Part2g.Length -eq 2) {$Part2g = "00000000000000$Part2g"};if ($Part2g.Length -eq 3) {$Part2g = "0000000000000$Part2g"};if ($Part2g.Length -eq 4) {$Part2g = "000000000000$Part2g"};if ($Part2g.Length -eq 5) {$Part2g = "00000000000$Part2g"};if ($Part2g.Length -eq 6) {$Part2g = "0000000000$Part2g"};if ($Part2g.Length -eq 7) {$Part2g = "000000000$Part2g"};if ($Part2g.Length -eq 8) {$Part2g = "00000000$Part2g"};if ($Part2g.Length -eq 9) {$Part2g = "0000000$Part2g"};if ($Part2g.Length -eq 10) {$Part2g = "000000$Part2g"};if ($Part2g.Length -eq 11) {$Part2g = "00000$Part2g"};if ($Part2g.Length -eq 12) {$Part2g = "0000$Part2g"};if ($Part2g.Length -eq 13) {$Part2g = "000$Part2g"};if ($Part2g.Length -eq 14) {$Part2g = "00$Part2g"};if ($Part2g.Length -eq 15) {$Part2g = "0$Part2g"}};$Part2g = "0x$Part2g"}}
-if ($Part3g) {if ($partXd -eq "Hex32") {if ($Part3g.Length -ne 8) {if ($Part3g.Length -eq 0) {$Part3g = "00000000$Part3g"};if ($Part3g.Length -eq 1) {$Part3g = "0000000$Part3g"};if ($Part3g.Length -eq 2) {$Part3g = "000000$Part3g"};if ($Part3g.Length -eq 3) {$Part3g = "00000$Part3g"};if ($Part3g.Length -eq 4) {$Part3g = "0000$Part3g"};if ($Part3g.Length -eq 5) {$Part3g = "000$Part3g"};if ($Part3g.Length -eq 6) {$Part3g = "00$Part3g"};if ($Part3g.Length -eq 7) {$Part3g = "0$Part3g"}};$Part3g = "0x$Part3g"}
-if ($partXd -eq "Hex64") {if ($Part3g.Length -ne 16) {if ($Part3g.Length -eq 0) {$Part3g = "0000000000000000$Part3g"};if ($Part3g.Length -eq 1) {$Part3g = "000000000000000$Part3g"};if ($Part3g.Length -eq 2) {$Part3g = "00000000000000$Part3g"};if ($Part3g.Length -eq 3) {$Part3g = "0000000000000$Part3g"};if ($Part3g.Length -eq 4) {$Part3g = "000000000000$Part3g"};if ($Part3g.Length -eq 5) {$Part3g = "00000000000$Part3g"};if ($Part3g.Length -eq 6) {$Part3g = "0000000000$Part3g"};if ($Part3g.Length -eq 7) {$Part3g = "000000000$Part3g"};if ($Part3g.Length -eq 8) {$Part3g = "00000000$Part3g"};if ($Part3g.Length -eq 9) {$Part3g = "0000000$Part3g"};if ($Part3g.Length -eq 10) {$Part3g = "000000$Part3g"};if ($Part3g.Length -eq 11) {$Part3g = "00000$Part3g"};if ($Part3g.Length -eq 12) {$Part3g = "0000$Part3g"};if ($Part3g.Length -eq 13) {$Part3g = "000$Part3g"};if ($Part3g.Length -eq 14) {$Part3g = "00$Part3g"};if ($Part3g.Length -eq 15) {$Part3g = "0$Part3g"}};$Part3g = "0x$Part3g"}}
-if ($Part4g) {if ($partXd -eq "Hex32") {if ($Part4g.Length -ne 8) {if ($Part4g.Length -eq 0) {$Part4g = "00000000$Part4g"};if ($Part4g.Length -eq 1) {$Part4g = "0000000$Part4g"};if ($Part4g.Length -eq 2) {$Part4g = "000000$Part4g"};if ($Part4g.Length -eq 3) {$Part4g = "00000$Part4g"};if ($Part4g.Length -eq 4) {$Part4g = "0000$Part4g"};if ($Part4g.Length -eq 5) {$Part4g = "000$Part4g"};if ($Part4g.Length -eq 6) {$Part4g = "00$Part4g"};if ($Part4g.Length -eq 7) {$Part4g = "0$Part4g"}};$Part4g = "0x$Part4g"}
-if ($partXd -eq "Hex64") {if ($Part4g.Length -ne 16) {if ($Part4g.Length -eq 0) {$Part4g = "0000000000000000$Part4g"};if ($Part4g.Length -eq 1) {$Part4g = "000000000000000$Part4g"};if ($Part4g.Length -eq 2) {$Part4g = "00000000000000$Part4g"};if ($Part4g.Length -eq 3) {$Part4g = "0000000000000$Part4g"};if ($Part4g.Length -eq 4) {$Part4g = "000000000000$Part4g"};if ($Part4g.Length -eq 5) {$Part4g = "00000000000$Part4g"};if ($Part4g.Length -eq 6) {$Part4g = "0000000000$Part4g"};if ($Part4g.Length -eq 7) {$Part4g = "000000000$Part4g"};if ($Part4g.Length -eq 8) {$Part4g = "00000000$Part4g"};if ($Part4g.Length -eq 9) {$Part4g = "0000000$Part4g"};if ($Part4g.Length -eq 10) {$Part4g = "000000$Part4g"};if ($Part4g.Length -eq 11) {$Part4g = "00000$Part4g"};if ($Part4g.Length -eq 12) {$Part4g = "0000$Part4g"};if ($Part4g.Length -eq 13) {$Part4g = "000$Part4g"};if ($Part4g.Length -eq 14) {$Part4g = "00$Part4g"};if ($Part4g.Length -eq 15) {$Part4g = "0$Part4g"}};$Part4g = "0x$Part4g"}}
-if ($Part5g) {if ($partXd -eq "Hex32") {if ($Part5g.Length -ne 8) {if ($Part5g.Length -eq 0) {$Part5g = "00000000$Part5g"};if ($Part5g.Length -eq 1) {$Part5g = "0000000$Part5g"};if ($Part5g.Length -eq 2) {$Part5g = "000000$Part5g"};if ($Part5g.Length -eq 3) {$Part5g = "00000$Part5g"};if ($Part5g.Length -eq 4) {$Part5g = "0000$Part5g"};if ($Part5g.Length -eq 5) {$Part5g = "000$Part5g"};if ($Part5g.Length -eq 6) {$Part5g = "00$Part5g"};if ($Part5g.Length -eq 7) {$Part5g = "0$Part5g"}};$Part5g = "0x$Part5g"}
-if ($partXd -eq "Hex64") {if ($Part5g.Length -ne 16) {if ($Part5g.Length -eq 0) {$Part5g = "0000000000000000$Part5g"};if ($Part5g.Length -eq 1) {$Part5g = "000000000000000$Part5g"};if ($Part5g.Length -eq 2) {$Part5g = "00000000000000$Part5g"};if ($Part5g.Length -eq 3) {$Part5g = "0000000000000$Part5g"};if ($Part5g.Length -eq 4) {$Part5g = "000000000000$Part5g"};if ($Part5g.Length -eq 5) {$Part5g = "00000000000$Part5g"};if ($Part5g.Length -eq 6) {$Part5g = "0000000000$Part5g"};if ($Part5g.Length -eq 7) {$Part5g = "000000000$Part5g"};if ($Part5g.Length -eq 8) {$Part5g = "00000000$Part5g"};if ($Part5g.Length -eq 9) {$Part5g = "0000000$Part5g"};if ($Part5g.Length -eq 10) {$Part5g = "000000$Part5g"};if ($Part5g.Length -eq 11) {$Part5g = "00000$Part5g"};if ($Part5g.Length -eq 12) {$Part5g = "0000$Part5g"};if ($Part5g.Length -eq 13) {$Part5g = "000$Part5g"};if ($Part5g.Length -eq 14) {$Part5g = "00$Part5g"};if ($Part5g.Length -eq 15) {$Part5g = "0$Part5g"}};$Part5g = "0x$Part5g"}}
-if ($Part6g) {if ($partXd -eq "Hex32") {if ($Part6g.Length -ne 8) {if ($Part6g.Length -eq 0) {$Part6g = "00000000$Part6g"};if ($Part6g.Length -eq 1) {$Part6g = "0000000$Part6g"};if ($Part6g.Length -eq 2) {$Part6g = "000000$Part6g"};if ($Part6g.Length -eq 3) {$Part6g = "00000$Part6g"};if ($Part6g.Length -eq 4) {$Part6g = "0000$Part6g"};if ($Part6g.Length -eq 5) {$Part6g = "000$Part6g"};if ($Part6g.Length -eq 6) {$Part6g = "00$Part6g"};if ($Part6g.Length -eq 7) {$Part6g = "0$Part6g"}};$Part6g = "0x$Part6g"}
-if ($partXd -eq "Hex64") {if ($Part6g.Length -ne 16) {if ($Part6g.Length -eq 0) {$Part6g = "0000000000000000$Part6g"};if ($Part6g.Length -eq 1) {$Part6g = "000000000000000$Part6g"};if ($Part6g.Length -eq 2) {$Part6g = "00000000000000$Part6g"};if ($Part6g.Length -eq 3) {$Part6g = "0000000000000$Part6g"};if ($Part6g.Length -eq 4) {$Part6g = "000000000000$Part6g"};if ($Part6g.Length -eq 5) {$Part6g = "00000000000$Part6g"};if ($Part6g.Length -eq 6) {$Part6g = "0000000000$Part6g"};if ($Part6g.Length -eq 7) {$Part6g = "000000000$Part6g"};if ($Part6g.Length -eq 8) {$Part6g = "00000000$Part6g"};if ($Part6g.Length -eq 9) {$Part6g = "0000000$Part6g"};if ($Part6g.Length -eq 10) {$Part6g = "000000$Part6g"};if ($Part6g.Length -eq 11) {$Part6g = "00000$Part6g"};if ($Part6g.Length -eq 12) {$Part6g = "0000$Part6g"};if ($Part6g.Length -eq 13) {$Part6g = "000$Part6g"};if ($Part6g.Length -eq 14) {$Part6g = "00$Part6g"};if ($Part6g.Length -eq 15) {$Part6g = "0$Part6g"}};$Part6g = "0x$Part6g"}}
-if ($Part7g) {if ($partXd -eq "Hex32") {if ($Part7g.Length -ne 8) {if ($Part7g.Length -eq 0) {$Part7g = "00000000$Part7g"};if ($Part7g.Length -eq 1) {$Part7g = "0000000$Part7g"};if ($Part7g.Length -eq 2) {$Part7g = "000000$Part7g"};if ($Part7g.Length -eq 3) {$Part7g = "00000$Part7g"};if ($Part7g.Length -eq 4) {$Part7g = "0000$Part7g"};if ($Part7g.Length -eq 5) {$Part7g = "000$Part7g"};if ($Part7g.Length -eq 6) {$Part7g = "00$Part7g"};if ($Part7g.Length -eq 7) {$Part7g = "0$Part7g"}};$Part7g = "0x$Part7g"}
-if ($partXd -eq "Hex64") {if ($Part7g.Length -ne 16) {if ($Part7g.Length -eq 0) {$Part7g = "0000000000000000$Part7g"};if ($Part7g.Length -eq 1) {$Part7g = "000000000000000$Part7g"};if ($Part7g.Length -eq 2) {$Part7g = "00000000000000$Part7g"};if ($Part7g.Length -eq 3) {$Part7g = "0000000000000$Part7g"};if ($Part7g.Length -eq 4) {$Part7g = "000000000000$Part7g"};if ($Part7g.Length -eq 5) {$Part7g = "00000000000$Part7g"};if ($Part7g.Length -eq 6) {$Part7g = "0000000000$Part7g"};if ($Part7g.Length -eq 7) {$Part7g = "000000000$Part7g"};if ($Part7g.Length -eq 8) {$Part7g = "00000000$Part7g"};if ($Part7g.Length -eq 9) {$Part7g = "0000000$Part7g"};if ($Part7g.Length -eq 10) {$Part7g = "000000$Part7g"};if ($Part7g.Length -eq 11) {$Part7g = "00000$Part7g"};if ($Part7g.Length -eq 12) {$Part7g = "0000$Part7g"};if ($Part7g.Length -eq 13) {$Part7g = "000$Part7g"};if ($Part7g.Length -eq 14) {$Part7g = "00$Part7g"};if ($Part7g.Length -eq 15) {$Part7g = "0$Part7g"}};$Part7g = "0x$Part7g"}}
-if ($Part8g) {if ($partXd -eq "Hex32") {if ($Part8g.Length -ne 8) {if ($Part8g.Length -eq 0) {$Part8g = "00000000$Part8g"};if ($Part8g.Length -eq 1) {$Part8g = "0000000$Part8g"};if ($Part8g.Length -eq 2) {$Part8g = "000000$Part8g"};if ($Part8g.Length -eq 3) {$Part8g = "00000$Part8g"};if ($Part8g.Length -eq 4) {$Part8g = "0000$Part8g"};if ($Part8g.Length -eq 5) {$Part8g = "000$Part8g"};if ($Part8g.Length -eq 6) {$Part8g = "00$Part8g"};if ($Part8g.Length -eq 7) {$Part8g = "0$Part8g"}};$Part8g = "0x$Part8g"}
-if ($partXd -eq "Hex64") {if ($Part8g.Length -ne 16) {if ($Part8g.Length -eq 0) {$Part8g = "0000000000000000$Part8g"};if ($Part8g.Length -eq 1) {$Part8g = "000000000000000$Part8g"};if ($Part8g.Length -eq 2) {$Part8g = "00000000000000$Part8g"};if ($Part8g.Length -eq 3) {$Part8g = "0000000000000$Part8g"};if ($Part8g.Length -eq 4) {$Part8g = "000000000000$Part8g"};if ($Part8g.Length -eq 5) {$Part8g = "00000000000$Part8g"};if ($Part8g.Length -eq 6) {$Part8g = "0000000000$Part8g"};if ($Part8g.Length -eq 7) {$Part8g = "000000000$Part8g"};if ($Part8g.Length -eq 8) {$Part8g = "00000000$Part8g"};if ($Part8g.Length -eq 9) {$Part8g = "0000000$Part8g"};if ($Part8g.Length -eq 10) {$Part8g = "000000$Part8g"};if ($Part8g.Length -eq 11) {$Part8g = "00000$Part8g"};if ($Part8g.Length -eq 12) {$Part8g = "0000$Part8g"};if ($Part8g.Length -eq 13) {$Part8g = "000$Part8g"};if ($Part8g.Length -eq 14) {$Part8g = "00$Part8g"};if ($Part8g.Length -eq 15) {$Part8g = "0$Part8g"}};$Part8g = "0x$Part8g"}}
-if ($Part9g) {if ($partXd -eq "Hex32") {if ($Part9g.Length -ne 8) {if ($Part9g.Length -eq 0) {$Part9g = "00000000$Part9g"};if ($Part9g.Length -eq 1) {$Part9g = "0000000$Part9g"};if ($Part9g.Length -eq 2) {$Part9g = "000000$Part9g"};if ($Part9g.Length -eq 3) {$Part9g = "00000$Part9g"};if ($Part9g.Length -eq 4) {$Part9g = "0000$Part9g"};if ($Part9g.Length -eq 5) {$Part9g = "000$Part9g"};if ($Part9g.Length -eq 6) {$Part9g = "00$Part9g"};if ($Part9g.Length -eq 7) {$Part9g = "0$Part9g"}};$Part9g = "0x$Part9g"}
-if ($partXd -eq "Hex64") {if ($Part9g.Length -ne 16) {if ($Part9g.Length -eq 0) {$Part9g = "0000000000000000$Part9g"};if ($Part9g.Length -eq 1) {$Part9g = "000000000000000$Part9g"};if ($Part9g.Length -eq 2) {$Part9g = "00000000000000$Part9g"};if ($Part9g.Length -eq 3) {$Part9g = "0000000000000$Part9g"};if ($Part9g.Length -eq 4) {$Part9g = "000000000000$Part9g"};if ($Part9g.Length -eq 5) {$Part9g = "00000000000$Part9g"};if ($Part9g.Length -eq 6) {$Part9g = "0000000000$Part9g"};if ($Part9g.Length -eq 7) {$Part9g = "000000000$Part9g"};if ($Part9g.Length -eq 8) {$Part9g = "00000000$Part9g"};if ($Part9g.Length -eq 9) {$Part9g = "0000000$Part9g"};if ($Part9g.Length -eq 10) {$Part9g = "000000$Part9g"};if ($Part9g.Length -eq 11) {$Part9g = "00000$Part9g"};if ($Part9g.Length -eq 12) {$Part9g = "0000$Part9g"};if ($Part9g.Length -eq 13) {$Part9g = "000$Part9g"};if ($Part9g.Length -eq 14) {$Part9g = "00$Part9g"};if ($Part9g.Length -eq 15) {$Part9g = "0$Part9g"}};$Part9g = "0x$Part9g"}}
-}
-
-if ($partXe -eq 1) {$RoutineX = $Part1g};if ($partXe -eq 2) {$RoutineX = $Part2g};if ($partXe -eq 3) {$RoutineX = $Part3g};if ($partXe -eq 4) {$RoutineX = $Part4g};if ($partXe -eq 5) {$RoutineX = $Part5g};if ($partXe -eq 6) {$RoutineX = $Part6g};if ($partXe -eq 7) {$RoutineX = $Part7g};if ($partXe -eq 8) {$RoutineX = $Part8g};if ($partXe -eq 9) {$RoutineX = $Part9g}
-}}
-
-if ($RoutineX) {
-if ($ListItemX -eq "1") {$global:String1 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "2") {$global:String2 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "3") {$global:String3 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "4") {$global:String4 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "5") {$global:String5 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "6") {$global:String6 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "7") {$global:String7 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "8") {$global:String8 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
-if ($ListItemX -eq "9") {$global:String9 = [PSCustomObject]@{I = "$partXe";S = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}}
+if ($uncond -ne 1) {if ($RoutineX) {if ($RoutineX -eq "◁Null▷") {$RoutineX = ""}
+if ($ListItemX -eq "1") {$global:Branch1 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "2") {$global:Branch2 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "3") {$global:Branch3 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "4") {$global:Branch4 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "5") {$global:Branch5 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "6") {$global:Branch6 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "7") {$global:Branch7 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "8") {$global:Branch8 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}
+if ($ListItemX -eq "9") {$global:Branch9 = [PSCustomObject]@{I = "$partXe";V = "$RoutineX";$partXe = "$RoutineX"}}}}
+if ($uncond -eq 1) {if ($RoutineX) {$PartIndex = $partXe};if ($RoutineX -eq "◁Null▷") {$RoutineX = ""}
+if ($Part1g -eq "◁Null▷") {$Part1g = ""};if ($Part2g -eq "◁Null▷") {$Part2g = ""};if ($Part3g -eq "◁Null▷") {$Part3g = ""};if ($Part4g -eq "◁Null▷") {$Part4g = ""};if ($Part5g -eq "◁Null▷") {$Part5g = ""};if ($Part6g -eq "◁Null▷") {$Part6g = ""};if ($Part7g -eq "◁Null▷") {$Part7g = ""};if ($Part8g -eq "◁Null▷") {$Part8g = ""};if ($Part9g -eq "◁Null▷") {$Part9g = ""};
+if ($ListItemX -eq "1") {$global:Branch1 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "2") {$global:Branch2 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "3") {$global:Branch3 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "4") {$global:Branch4 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "5") {$global:Branch5 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "6") {$global:Branch6 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "7") {$global:Branch7 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "8") {$global:Branch8 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}
+if ($ListItemX -eq "9") {$global:Branch9 = [PSCustomObject]@{I = "$PartIndex";V = "$RoutineX";1 = "$Part1g";2 = "$Part2g";3 = "$Part3g";4 = "$Part4g";5 = "$Part5g";6 = "$Part6g";7 = "$Part7g";8 = "$Part8g";9 = "$Part9g"}}}
 }}
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 function MOUNT_INT {$global:UsrSid = "";$global:UsrTar = "";
@@ -4782,8 +4929,7 @@ $ListViewBox.HideSelection = $true
 if ($GUI_LVFONTSIZE -eq 'Default') {$fontX = [int]($GUI_SCALE / $DpiCur * 21 * $ScaleRef);$fontX = [Math]::Floor($fontX);}
 if ($GUI_LVFONTSIZE -ne 'Default') {$fontX = [int]($GUI_SCALE / $DpiCur * $GUI_LVFONTSIZE * $ScaleRef);$fontX = [Math]::Floor($fontX)}
 $ListViewBox.Font = New-Object System.Drawing.Font("", $fontX,[System.Drawing.FontStyle]::Regular)
-#if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
-#if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
+if ($Headers) {$ListViewBox.HeaderStyle = "$Headers"} else {$ListViewBox.HeaderStyle = 'None'}
 $ListViewBox.BackColor = [System.Drawing.Color]::FromArgb("0X$GUI_TXT_BACK")
 $ListViewBox.ForeColor = [System.Drawing.Color]::FromArgb("0X$GUI_TXT_FORE")
 $ListViewBox.Visible = $true
@@ -5872,8 +6018,10 @@ if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.Too
 }
 $global:GroupLast = $partXc;$global:SubGroupLast = $partXd;$global:ToolTipLast = $partXf}
 $global:Array1 = "";$global:Array2 = "";$global:Array3 = "";$global:Array4 = "";$global:Array5 = "";$global:Array6 = "";$global:Array7 = "";$global:Array8 = "";$global:Array9 = "";
+$global:Branch1 = "";$global:Branch2 = "";$global:Branch3 = "";$global:Branch4 = "";$global:Branch5 = "";$global:Branch6 = "";$global:Branch7 = "";$global:Branch8 = "";$global:Branch9 = "";
+$global:Condit1 = "";$global:Condit2 = "";$global:Condit3 = "";$global:Condit4 = "";$global:Condit5 = "";$global:Condit6 = "";$global:Condit7 = "";$global:Condit8 = "";$global:Condit9 = "";
+$global:Math1 = "";$global:Math2 = "";$global:Math3 = "";$global:Math4 = "";$global:Math5 = "";$global:Math6 = "";$global:Math7 = "";$global:Math8 = "";$global:Math9 = "";
 $global:Routine1 = "";$global:Routine2 = "";$global:Routine3 = "";$global:Routine4 = "";$global:Routine5 = "";$global:Routine6 = "";$global:Routine7 = "";$global:Routine8 = "";$global:Routine9 = "";
-$global:String1 = "";$global:String2 = "";$global:String3 = "";$global:String4 = "";$global:String5 = "";$global:String6 = "";$global:String7 = "";$global:String8 = "";$global:String9 = "";
 }
 }}
 if ($SubGroupLast) {$SubGroupLastOG = $SubGroupLast
@@ -5887,8 +6035,10 @@ $item1.SubItems.Add("$SubGroupLast2");$item1.SubItems.Add("$SubGroupLastOG");
 if ($ToolTipLast) {$ToolTip1, $ToolTip2 = $ToolTipLast -split "[❗]";$item1.ToolTipText = "$ToolTip2"}
 [void]$ListView1_PageLBWiz.Items.Add($item1)}
 $global:Array1 = "";$global:Array2 = "";$global:Array3 = "";$global:Array4 = "";$global:Array5 = "";$global:Array6 = "";$global:Array7 = "";$global:Array8 = "";$global:Array9 = "";
+$global:Branch1 = "";$global:Branch2 = "";$global:Branch3 = "";$global:Branch4 = "";$global:Branch5 = "";$global:Branch6 = "";$global:Branch7 = "";$global:Branch8 = "";$global:Branch9 = "";
+$global:Condit1 = "";$global:Condit2 = "";$global:Condit3 = "";$global:Condit4 = "";$global:Condit5 = "";$global:Condit6 = "";$global:Condit7 = "";$global:Condit8 = "";$global:Condit9 = "";
+$global:Math1 = "";$global:Math2 = "";$global:Math3 = "";$global:Math4 = "";$global:Math5 = "";$global:Math6 = "";$global:Math7 = "";$global:Math8 = "";$global:Math9 = "";
 $global:Routine1 = "";$global:Routine2 = "";$global:Routine3 = "";$global:Routine4 = "";$global:Routine5 = "";$global:Routine6 = "";$global:Routine7 = "";$global:Routine8 = "";$global:Routine9 = "";
-$global:String1 = "";$global:String2 = "";$global:String3 = "";$global:String4 = "";$global:String5 = "";$global:String6 = "";$global:String7 = "";$global:String8 = "";$global:String9 = "";
 $Label2_PageLBWiz.Text = "$ListViewChoiceS3";
 }
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
@@ -6002,13 +6152,13 @@ $global:GUI_FONTSIZE = $Settings.GUI_FONTSIZE
 $global:GUI_CONCONFIRM = $Settings.GUI_CONCONFIRM
 $global:GUI_CONFONTSIZE = $Settings.GUI_CONFONTSIZE
 $global:GUI_LVFONTSIZE = $Settings.GUI_LVFONTSIZE
-$global:GUI_LVWIDTH = $Settings.GUI_LVWIDTH
 $global:GUI_HLT_COLOR = $Settings.GUI_HLT_COLOR
 $global:GUI_BTN_COLOR = $Settings.GUI_BTN_COLOR
 $global:GUI_BG_COLOR = $Settings.GUI_BG_COLOR
 $global:GUI_PAG_COLOR = $Settings.GUI_PAG_COLOR
 $global:GUI_TXT_FORE = $Settings.GUI_TXT_FORE
 $global:GUI_TXT_BACK = $Settings.GUI_TXT_BACK
+$global:LIST_WIDTH = $Settings.LIST_WIDTH
 $global:BOOTLOADER = $Settings.BOOTLOADER
 }
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FUNCTION◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
@@ -6153,7 +6303,7 @@ if ($GUI_LVFONTSIZE) {$null} else {$global:GUI_LVFONTSIZE = 'Default'}
 if ($GUI_CONFONTSIZE) {$null} else {$global:GUI_CONFONTSIZE = 'Default'}
 if ($GUI_CONFONTSIZE -eq 'Default') {$global:CFSIZE0 = 28} else {$global:CFSIZE0 = $GUI_CONFONTSIZE}
 if ($GUI_SCALE -lt 0.5) {$global:GUI_SCALE = 1.00};if ($GUI_SCALE -gt 1.5) {$global:GUI_SCALE = 1.00}
-if (5 -gt $GUI_LVWIDTH) {$global:GUI_LVWIDTH = 50};if (95 -lt $GUI_LVWIDTH) {$global:GUI_LVWIDTH = 50}
+if (5 -gt $LIST_WIDTH) {$global:LIST_WIDTH = 50};if (95 -lt $LIST_WIDTH) {$global:LIST_WIDTH = 50}
 $SplashSize = [int](500 * $ScaleRef * $GUI_SCALE);$SplashSize = [Math]::Floor($SplashSize);$SplashScreen = SplashScreen
 #$ScaleFont = $CFSIZE0 * $ScaleRef * $GUI_SCALE
 $ScaleFont = $GUI_SCALE / $DpiCur * $CFSIZE0 * $ScaleRef
@@ -6392,7 +6542,7 @@ $Label2_PageLBWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Te
 $Button1_PageLBWiz = NewButton -X '180' -Y '585' -W '300' -H '60' -Text '◀ Back' -Hover_Text 'Back' -Add_Click {
 if ($LBWiz_Stage -eq '1') {$global:LBWiz_Stage = $null;$global:marked = $null;Button_PageLB
 $ListViewLBWidthTest = $ListView1_PageLBWiz.Columns[0].Width;$ListViewGetWidthX = [int]($ListViewLBWidthTest / $ScaleRef / $GUI_SCALE / 940 * 100);
-if (-not ($ListViewGetWidthX -eq "$GUI_LVWIDTH")) {$global:GUI_LVWIDTH = $ListViewGetWidthX;ForEach ($i in @("","GUI_LVWIDTH=$GUI_LVWIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
+if (-not ($ListViewGetWidthX -eq "$LIST_WIDTH")) {$global:LIST_WIDTH = $ListViewGetWidthX;ForEach ($i in @("","LIST_WIDTH=$LIST_WIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
 if ($LBWiz_Stage -eq '2') {
 if ($LBWiz_Type -eq 'MENU-SCRIPT') {if ($REFERENCE -ne 'LIVE') {if ($REFERENCE -ne "Disabled") {$Label1_PageLBWiz.Text = "";$Label2_PageLBWiz.Text = "Unmounting Reference Image...";VDISK_DETACH}}}
 if ($ListMode -eq 'Builder') {LBWiz_Stage1}
@@ -6415,7 +6565,7 @@ if ($LBWiz_Stage -eq '3') {if ($ListView1_PageLBWiz.CheckedItems) {$global:marke
 if ($LBWiz_Stage -eq '2') {if ($ListView1_PageLBWiz.SelectedItems) {$global:marked = $null;LBWiz_Stage3GRP} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
 if ($LBWiz_Stage -eq '1') {if ($ListView1_PageLBWiz.SelectedItems) {$global:marked = $null;LBWiz_Stage2} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
 
-$ListView1_PageLBWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $GUI_LVWIDTH);$WSIZXX = [int]($WSIZ * 4);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZX);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZXX)
+$ListView1_PageLBWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $LIST_WIDTH);$WSIZXX = [int]($WSIZ * 4);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZX);[void]$ListView1_PageLBWiz.Columns.Add(" ", $WSIZXX)
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FORM◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 $Page = 'PageLEWiz';$Label1_PageLEWiz = NewLabel -X '0' -Y '5' -W '1000' -H '60' -Bold 'True' -TextSize '36' -Text "📜 List Execute" -TextAlign 'X'
 $Label2_PageLEWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Text "" -TextAlign 'X'
@@ -6423,7 +6573,7 @@ $Label2_PageLEWiz = NewLabel -X '0' -Y '70' -W '1000' -H '50' -TextSize '24' -Te
 $Button1_PageLEWiz = NewButton -X '180' -Y '585' -W '300' -H '60' -Text '◀ Back' -Hover_Text 'Back' -Add_Click {
 if ($LEWiz_Stage -eq '1') {$global:LEWiz_Stage = $null;$global:marked = $null;Button_PageLB
 $ListViewLEWidthTest = $ListView1_PageLBWiz.Columns[0].Width;$ListViewGetWidthX = [int]($ListViewLEWidthTest / $ScaleRef / $GUI_SCALE / 940 * 100);
-if (-not ($ListViewGetWidthX -eq "$GUI_LVWIDTH")) {$global:GUI_LVWIDTH = $ListViewGetWidthX;ForEach ($i in @("","GUI_LVWIDTH=$GUI_LVWIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
+if (-not ($ListViewGetWidthX -eq "$LIST_WIDTH")) {$global:LIST_WIDTH = $ListViewGetWidthX;ForEach ($i in @("","LIST_WIDTH=$LIST_WIDTH")) {Add-Content -Path "$PSScriptRootX\winploy.ini" -Value "$i" -Encoding UTF8}}}
 if ($LEWiz_Stage -eq '2') {LEWiz_Stage1}
 if ($LEWiz_Stage -eq '3') {$global:marked = $ListViewSelectS2;LEWiz_Stage2}
 if ($LEWiz_Stage -eq '4') {$global:marked = $ListViewSelectS3;LEWiz_Stage3}
@@ -6431,7 +6581,7 @@ if ($LEWiz_Stage -eq '4') {$global:marked = $ListViewSelectS3;LEWiz_Stage3}
 $Button2_PageLEWiz = NewButton -X '520' -Y '585' -W '300' -H '60' -Text 'Next ▶' -Hover_Text 'Next' -Add_Click {
 if ($LEWiz_Stage -eq '2') {if ($ListView1_PageLEWiz.SelectedItems) {$global:marked = $null;LEWiz_Stage3} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}
 if ($LEWiz_Stage -eq '1') {if ($ListView1_PageLEWiz.SelectedItems) {$global:marked = $null;LEWiz_Stage2} else {MessageBox -MessageBoxType 'Info' -MessageBoxTitle 'Info' -MessageBoxText 'Select an option.'}}}
-$ListView1_PageLEWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $GUI_LVWIDTH);$WSIZXXX = [int]($WSIZ * 4 + $WSIZX);[void]$ListView1_PageLEWiz.Columns.Add(" ", $WSIZXXX);
+$ListView1_PageLEWiz = NewListView -X '25' -Y '135' -W '950' -H '425' -Headers 'NonClickable';$WSIZ = [int](940 * $ScaleRef * $GUI_SCALE);$WSIZX = [int]($WSIZ / 100 * $LIST_WIDTH);$WSIZXXX = [int]($WSIZ * 4 + $WSIZX);[void]$ListView1_PageLEWiz.Columns.Add(" ", $WSIZXXX);
 
 #▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶FORM◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀◀
 $Page = 'PagePBWiz';$Label1_PagePBWiz = NewLabel -X '0' -Y '5' -W '1000' -H '60' -Bold 'True' -TextSize '36' -Text '' -TextAlign 'X'

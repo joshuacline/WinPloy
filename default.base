@@ -2,727 +2,690 @@
 
 ❕Note❕Some settings may require restarting explorer.exe or a reboot to take effect. Schedule items for RunOnce 'RO' if having issues.❕
 ❕Group❕🪟Initial Setup❕🪪Skip OOBE setup (create unattend.xml)❕Normal❕Initial deployment setup settings❗Generates unattend.xml for an unattended installation, creates a new user, and skips the out of box setup prompts. Note: You will need to set a password after the initial boot❕
-❕Prompt❕Enter Username: 0-9 A-Z - No Spaces❕Alpha❗3-20❕VolaTILE❕
+❕Prompt1❕Enter Username: 0-9 A-Z - No Spaces❕Alpha❗3-20❕VolaTILE❕
 ❕Prompt2❕Enter Computer Name: 0-9 A-Z - No Spaces❕Alpha❗3-20❕VolaTILE❕
-❕Choice❕Select an edition❕Bypass Initial Setup❕VolaTILE❕
+❕Choice1❕Select an edition❕Bypass Initial Setup❕VolaTILE❕
 ❕Choice2❕Select a locale❕en-US❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❕DX❕
-❕Array2❕◁Choice2.S▷❕en-US❕0409:00000409❕
+❕Array1❕1❕DX❕◁Choice1.I▷❕
+❕Array2❕en-US❕0409:00000409❕◁Choice2.V▷❕
+❕Branch1❕◁WinTar▷\Panther\unattend.xml❕String❕1❕
 ❕Condit❕◁WinTar▷\Panther❗Nexist❕DX❕◁Null▷❕
 ❕Command❕MD "◁WinTar▷\Panther" >NUL❕Normal❕◁Condit1.1▷❕
-❕Condit❕◁WinTar▷\Panther\unattend.xml❗Exist❕DX❕◁Null▷❕
+❕Condit❕◁Branch1.V▷❗Exist❕DX❕◁Null▷❕
 ❕TextHost❕Overwriting existing unattend.xml❕Screen❕◁Condit1.1▷❕
-❕Command❕TAKEOWN /F "◁WinTar▷\Panther\unattend.xml" >NUL❕Normal❕◁Condit1.1▷❕
-❕Command❕ICACLS "◁WinTar▷\Panther\unattend.xml" /grant ◁USERNAME▷:F >NUL❕Normal❕◁Condit1.1▷❕
+❕Command❕TAKEOWN /F "◁Branch1.V▷" >NUL❕Normal❕◁Condit1.1▷❕
+❕Command❕ICACLS "◁Branch1.V▷" /grant ◁USERNAME▷:F >NUL❕Normal❕◁Condit1.1▷❕
+❕FileOper❕◁Branch1.V▷❕Delete❕◁Condit1.1▷❕
 ❕TextHost❕Generating unattend.xml, 00 percent complete❕Screen❕DX❕
-❕FileOper❕◁WinTar▷\Panther\unattend.xml❕Delete❕◁Condit1.1▷❕
-❕String1❕◁WinTar▷\Panther\unattend.xml❕String❕1❕
-❕TextHost❕<?xml version="1.0" encoding="utf-8"?>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕<unattend xmlns="urn:schemas-microsoft-com:unattend">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	<settings pass="oobeSystem">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<InputLocale>◁Array2.S▷</InputLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<SystemLocale>◁Choice2.S▷</SystemLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UILanguage>◁Choice2.S▷</UILanguage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UILanguageFallback>◁Choice2.S▷</UILanguageFallback>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UserLocale>◁Choice2.S▷</UserLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<TimeZone>Mountain Standard Time</TimeZone>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<AutoLogon>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<Enabled>true</Enabled>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<LogonCount>9999999</LogonCount>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<Username>◁Prompt1.S▷</Username>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<Password>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<PlainText>true</PlainText>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<Value></Value>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				</Password>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</AutoLogon>❕File❗◁String1.S▷❕DX❕
+❕TextHost❕<?xml version="1.0" encoding="utf-8"?>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕<unattend xmlns="urn:schemas-microsoft-com:unattend">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	<settings pass="oobeSystem">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<InputLocale>◁Array2.V▷</InputLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<SystemLocale>◁Choice2.V▷</SystemLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UILanguage>◁Choice2.V▷</UILanguage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UILanguageFallback>◁Choice2.V▷</UILanguageFallback>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UserLocale>◁Choice2.V▷</UserLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<TimeZone>Mountain Standard Time</TimeZone>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<AutoLogon>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<Enabled>true</Enabled>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<LogonCount>9999999</LogonCount>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<Username>◁Prompt1.V▷</Username>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<Password>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<PlainText>true</PlainText>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<Value></Value>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				</Password>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</AutoLogon>❕File❗◁Branch1.V▷❕DX❕
 ❕TextHost❕Generating unattend.xml, 25 percent complete.❕Screen❕DX❕
-❕TextHost❕			<OOBE>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<HideEULAPage>true</HideEULAPage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<HideLocalAccountScreen>true</HideLocalAccountScreen>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<HideOnlineAccountScreens>true</HideOnlineAccountScreens>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<NetworkLocation>Other</NetworkLocation>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<ProtectYourPC>3</ProtectYourPC>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<SkipMachineOOBE>true</SkipMachineOOBE>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<SkipUserOOBE>true</SkipUserOOBE>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</OOBE>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UserAccounts>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<LocalAccounts>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<LocalAccount wcm:action="add">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						<Group>Administrators</Group>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						<Name>◁Prompt1.S▷</Name>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						<Password>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕							<PlainText>true</PlainText>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕							<Value></Value>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						</Password>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					</LocalAccount>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				</LocalAccounts>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</UserAccounts>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	</settings>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	<settings pass="specialize">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-Security-SPP-UX" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<SkipAutoActivation>true</SkipAutoActivation>❕File❗◁String1.S▷❕DX❕
+❕TextHost❕			<OOBE>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<HideEULAPage>true</HideEULAPage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<HideLocalAccountScreen>true</HideLocalAccountScreen>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<HideOnlineAccountScreens>true</HideOnlineAccountScreens>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<NetworkLocation>Other</NetworkLocation>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<ProtectYourPC>3</ProtectYourPC>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<SkipMachineOOBE>true</SkipMachineOOBE>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<SkipUserOOBE>true</SkipUserOOBE>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</OOBE>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UserAccounts>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<LocalAccounts>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<LocalAccount wcm:action="add">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						<Group>Administrators</Group>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						<Name>◁Prompt1.V▷</Name>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						<Password>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕							<PlainText>true</PlainText>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕							<Value></Value>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						</Password>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					</LocalAccount>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				</LocalAccounts>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</UserAccounts>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	</settings>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	<settings pass="specialize">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-Security-SPP-UX" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<SkipAutoActivation>true</SkipAutoActivation>❕File❗◁Branch1.V▷❕DX❕
 ❕TextHost❕Generating unattend.xml, 50 percent complete..❕Screen❕DX❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<ComputerName>◁Prompt2.S▷</ComputerName>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<CopyProfile>false</CopyProfile>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<ProductKey>92NFX-8DJQP-P6BBQ-THF9C-7CG2H</ProductKey>❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	</settings>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	<settings pass="windowsPE">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<InputLocale>◁Array2.S▷</InputLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<SystemLocale>◁Choice2.S▷</SystemLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UILanguage>◁Choice2.S▷</UILanguage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UILanguageFallback>◁Choice2.S▷</UILanguageFallback>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UserLocale>◁Choice2.S▷</UserLocale>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<SetupUILanguage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<UILanguage>◁Choice2.S▷</UILanguage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</SetupUILanguage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		<component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁String1.S▷❕DX❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<ComputerName>◁Prompt2.V▷</ComputerName>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<CopyProfile>false</CopyProfile>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<ProductKey>92NFX-8DJQP-P6BBQ-THF9C-7CG2H</ProductKey>❕File❗◁Branch1.V▷❕◁Array1.1▷❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	</settings>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	<settings pass="windowsPE">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<InputLocale>◁Array2.V▷</InputLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<SystemLocale>◁Choice2.V▷</SystemLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UILanguage>◁Choice2.V▷</UILanguage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UILanguageFallback>◁Choice2.V▷</UILanguageFallback>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UserLocale>◁Choice2.V▷</UserLocale>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<SetupUILanguage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<UILanguage>◁Choice2.V▷</UILanguage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</SetupUILanguage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		<component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">❕File❗◁Branch1.V▷❕DX❕
 ❕TextHost❕Generating unattend.xml, 75 percent complete...❕Screen❕DX❕
-❕TextHost❕			<Diagnostics>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<OptIn>false</OptIn>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</Diagnostics>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<DynamicUpdate>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<Enable>false</Enable>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<WillShowUI>OnError</WillShowUI>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</DynamicUpdate>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<ImageInstall>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<OSImage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<Compact>true</Compact>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<WillShowUI>OnError</WillShowUI>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<InstallFrom>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						<MetaData wcm:action="add">❕File❗◁String1.S▷❕DX❕
-❕TextHost❕							<Key>/IMAGE/INDEX</Key>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕							<Value>1</Value>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕						</MetaData>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					</InstallFrom>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				</OSImage>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</ImageInstall>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			<UserData>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<AcceptEula>true</AcceptEula>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				<ProductKey>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕					<Key>92NFX-8DJQP-P6BBQ-THF9C-7CG2H</Key>❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕					<WillShowUI>OnError</WillShowUI>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕				</ProductKey>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕			</UserData>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕		</component>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕	</settings>❕File❗◁String1.S▷❕DX❕
-❕TextHost❕</unattend>❕File❗◁String1.S▷❕DX❕
+❕TextHost❕			<Diagnostics>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<OptIn>false</OptIn>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</Diagnostics>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<DynamicUpdate>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<Enable>false</Enable>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<WillShowUI>OnError</WillShowUI>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</DynamicUpdate>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<ImageInstall>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<OSImage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<Compact>true</Compact>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<WillShowUI>OnError</WillShowUI>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<InstallFrom>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						<MetaData wcm:action="add">❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕							<Key>/IMAGE/INDEX</Key>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕							<Value>1</Value>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕						</MetaData>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					</InstallFrom>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				</OSImage>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</ImageInstall>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			<UserData>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<AcceptEula>true</AcceptEula>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				<ProductKey>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕					<Key>92NFX-8DJQP-P6BBQ-THF9C-7CG2H</Key>❕File❗◁Branch1.V▷❕◁Array1.1▷❕
+❕TextHost❕					<WillShowUI>OnError</WillShowUI>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕				</ProductKey>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕			</UserData>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕		</component>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕	</settings>❕File❗◁Branch1.V▷❕DX❕
+❕TextHost❕</unattend>❕File❗◁Branch1.V▷❕DX❕
 ❕TextHost❕Generating unattend.xml, 100 percent complete...❕Screen❕DX❕
-❕Condit❕◁String1.S▷❗Exist❕DX❕DX❕
+❕Condit❕◁Branch1.V▷❗Exist❕DX❕DX❕
 ❕TextHost❕unattend.xml located at ◁WinTar▷\Panther.❕Screen❕◁Condit1.1▷❕
 ❕TextHost❕◁Color4▷ERROR:◁ColorT▷ Unable to create unattend.xml at ◁WinTar▷\Panther.❕Screen❕◁Condit1.2▷❕
 
 ❕Group❕🪟Initial Setup❕🪪Create new user❕Normal❕Initial deployment setup settings❗Create a new user during the pre-boot phase (SetupComplete) or next user login (RunOnce)❕
 ❕Prompt❕Enter the user name 0-9 A-Z - No Spaces❕Alpha❗3-20❕VolaTILE❕
-❕Choice❕Select user type❕🪪Standard❗🪪Administrator❕VolaTILE❕
+❕Choice1❕Select user type❕🪪Standard❗🪪Administrator❕VolaTILE❕
 ❕Choice2❕Has the initial Windows setup been completed on the target❕❎No❗✅Yes❕VolaTILE❕
-❕Array❕◁Choice2.I▷❕1❗2❕SC❗RO❕
-❕Array2❕◁Choice1.I▷❕1❗2❕◁Null▷❗◁Array1.S▷❕
-❕Command❕Net User ◁Prompt1.S▷ /add >NUL❕Normal❕◁Array1.S▷❕
-❕Command❕Net User ◁Prompt1.S▷ /passwordreq:No >NUL❕Normal❕◁Array1.S▷❕
-❕Command❕Net User ◁Prompt1.S▷ /passwordchg:No >NUL❕Normal❕◁Array1.S▷❕
-❕Command❕Net Accounts /maxpwage:unlimited >NUL❕Normal❕◁Array1.S▷❕
-❕Command❕Net localgroup Administrators ◁Prompt1.S▷ /add >NUL❕Normal❕◁Array2.2▷❕
-❕TextHost❕🪪Create new user applied.❕Screen❕◁Array1.S▷❕
+❕Branch1❕SC❗RO❕String❕◁Choice2.I▷❕
+❕Branch2❕◁Null▷❗◁Branch1.V▷❕String❕◁Choice1.I▷❕
+❕Command❕Net User ◁Prompt1.V▷ /add >NUL❕Normal❕◁Branch1.V▷❕
+❕Command❕Net User ◁Prompt1.V▷ /passwordreq:No >NUL❕Normal❕◁Branch1.V▷❕
+❕Command❕Net User ◁Prompt1.V▷ /passwordchg:No >NUL❕Normal❕◁Branch1.V▷❕
+❕Command❕Net Accounts /maxpwage:unlimited >NUL❕Normal❕◁Branch1.V▷❕
+❕Command❕Net localgroup Administrators ◁Prompt1.V▷ /add >NUL❕Normal❕◁String2.2▷❕
+❕TextHost❕🪪Create new user applied.❕Screen❕◁Branch1.V▷❕
 ❕TextHost❕🪪Create new user scheduled.❕Screen❕DX❕
 
-❕Group❕🪟Initial Setup❕🪛First logon waiting screen❗◁Array1.S▷❕Normal❕Initial deployment setup settings❗Enable or disable the initial waiting screen❕
+❕Group❕🪟Initial Setup❕🪛First logon waiting screen❗◁Array1.V▷❕Normal❕Initial deployment setup settings❗Enable or disable the initial waiting screen❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗EnableFirstLogonAnimation❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗EnableFirstLogonAnimation❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛First Logon Waiting Screen ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗EnableFirstLogonAnimation❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛First Logon Waiting Screen ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Initial Setup❕🪛Bypass SecureBoot check❗◁Array1.S▷❕Normal❕Initial deployment setup settings❗Enable or disable SecureBoot Check❕
+❕Group❕🪟Initial Setup❕🪛Bypass SecureBoot check❗◁Array1.V▷❕Normal❕Initial deployment setup settings❗Enable or disable SecureBoot Check❕
 ❕📜Routine❕◁HiveSystem▷\Setup\LabConfig❗BypassSecureBootCheck❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassSecureBootCheck❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassSecureBootCheck❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Bypass SecureBoot Check ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassSecureBootCheck❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassSecureBootCheck❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Bypass SecureBoot Check ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Initial Setup❕🪛Bypass CPU check❗◁Array1.S▷❕Normal❕Initial deployment setup settings❗Enable or disable CPU Check❕
+❕Group❕🪟Initial Setup❕🪛Bypass CPU check❗◁Array1.V▷❕Normal❕Initial deployment setup settings❗Enable or disable CPU Check❕
 ❕📜Routine❕◁HiveSystem▷\Setup\LabConfig❗BypassCPUCheck❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassCPUCheck❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassCPUCheck❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Bypass CPU Check ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassCPUCheck❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassCPUCheck❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Bypass CPU Check ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Initial Setup❕🪛Bypass RAM check❗◁Array1.S▷❕Normal❕Initial deployment setup settings❗Enable or disable RAM Check❕
+❕Group❕🪟Initial Setup❕🪛Bypass RAM check❗◁Array1.V▷❕Normal❕Initial deployment setup settings❗Enable or disable RAM Check❕
 ❕📜Routine❕◁HiveSystem▷\Setup\LabConfig❗BypassRAMCheck❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassRAMCheck❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassRAMCheck❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Bypass RAM Check ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassRAMCheck❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassRAMCheck❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Bypass RAM Check ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Initial Setup❕🪛Bypass TPM check❗◁Array1.S▷❕Normal❕Initial deployment setup settings❗Enable or disable TPM Check❕
+❕Group❕🪟Initial Setup❕🪛Bypass TPM check❗◁Array1.V▷❕Normal❕Initial deployment setup settings❗Enable or disable TPM Check❕
 ❕📜Routine❕◁HiveSystem▷\Setup\LabConfig❗BypassTPMCheck❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassTPMCheck❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassTPMCheck❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Bypass TPM Check ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassTPMCheck❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSystem▷\Setup\LabConfig❗BypassTPMCheck❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Bypass TPM Check ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🎨Appearance❕🪛Accent color❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable accent color❕
+❕Group❕🎨Appearance❕🪛Accent color❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable accent color❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗ColorPrevalence❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗ColorPrevalence❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Accent Color ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗ColorPrevalence❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Accent Color ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Screen saver❗◁Array1.S▷❕Normal❕
+❕Group❕🎨Appearance❕🪛Screen saver❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\Control Panel\Desktop❗ScreenSaveActive❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Control Panel\Desktop❗ScreenSaveActive❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Control Panel\Desktop❗ScreenSaveActive❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛ScreenSaver ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Control Panel\Desktop❗ScreenSaveActive❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Control Panel\Desktop❗ScreenSaveActive❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛ScreenSaver ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Show hidden files❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable hidden files in explorer❕
+❕Group❕🎨Appearance❕🪛Show hidden files❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable hidden files in explorer❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Hidden❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗2❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗2❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗2❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Hidden❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Show Hidden Files ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗2❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Hidden❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Show Hidden Files ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Show super-hidden files❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable hidden system files in explorer❕
+❕Group❕🎨Appearance❕🪛Show super-hidden files❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable hidden system files in explorer❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowSuperHidden❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowSuperHidden❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Show SuperHidden Files ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowSuperHidden❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Show SuperHidden Files ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Show file extensions❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable file extensions in explorer❕
+❕Group❕🎨Appearance❕🪛Show file extensions❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable file extensions in explorer❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗HideFileExt❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❎Disabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗HideFileExt❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Show File Extensions ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗HideFileExt❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Show File Extensions ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Show TaskView Button❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable taskview button on taskbar❕
+❕Group❕🎨Appearance❕🪛Show TaskView Button❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable taskview button on taskbar❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowTaskViewButton❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowTaskViewButton❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowTaskViewButton❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Show TaskView Button ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowTaskViewButton❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowTaskViewButton❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Show TaskView Button ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Taskbar animations❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable taskbar animations❕
+❕Group❕🎨Appearance❕🪛Taskbar animations❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable taskbar animations❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarAnimations❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarAnimations❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕❎Taskbar Animations ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarAnimations❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕❎Taskbar Animations ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Taskbar icons size❗◁Array1.S▷❕Normal❕Change appearance settings❗Change the size of the icons on the taskbar❕
+❕Group❕🎨Appearance❕🪛Taskbar icons size❗◁Array1.V▷❕Normal❕Change appearance settings❗Change the size of the icons on the taskbar❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSmallIcons❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Normal❗✅Small❗✅Normal❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Normal❗✅Small❗✅Normal❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Small❗✅Normal❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSmallIcons❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSmallIcons❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Taskbar Icons Size☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSmallIcons❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSmallIcons❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Taskbar Icons Size☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Taskbar size❗◁Array1.S▷❕Normal❕Change appearance settings❗Change the size of taskbar❕
+❕Group❕🎨Appearance❕🪛Taskbar size❗◁Array1.V▷❕Normal❕Change appearance settings❗Change the size of taskbar❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSi❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗2❗◁Else▷❕❔Unconfigured❗✅Small❗✅Medium❗✅Large❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗2❗◁Else▷❕❔Unconfigured❗✅Small❗✅Medium❗✅Large❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Small❗✅Medium❗✅Large❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❗3❕0❗1❗2❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSi❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕◁Choice1.S▷ Taskbar ☆ applied.❕Screen❕DX❕
+❕Branch❕0❗1❗2❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗TaskbarSi❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕◁Choice1.V▷ Taskbar ☆ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Theme❗◁Array1.S▷❕Normal❕Change appearance settings❗Choose Light or Dark theme❕
+❕Group❕🎨Appearance❕🪛Theme❗◁Array1.V▷❕Normal❕Change appearance settings❗Choose Light or Dark theme❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗🌑Dark❗🌕Light❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕🌕Light theme❗🌑Dark theme❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗AppsUseLightTheme❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize❗SystemUsesLightTheme❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕◁Choice1.V▷ ☆ applied.❕Screen❕DX❕
 
-❕Group❕🎨Appearance❕🪛Window shaking❗◁Array1.S▷❕Normal❕Change appearance settings❗Enable or disable window shaking❕
+❕Group❕🎨Appearance❕🪛Window shaking❗◁Array1.V▷❕Normal❕Change appearance settings❗Enable or disable window shaking❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗DisallowShaking❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗DisallowShaking❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗DisallowShaking❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Window Shaking ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗DisallowShaking❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗DisallowShaking❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Window Shaking ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🪟Audio / Video❕🪛Audio effects❗◁Array1.S▷❕Normal❕Change audio/videos related settings❗Enable or disable audio effects❕
+❕Group❕🪟Audio / Video❕🪛Audio effects❗◁Array1.V▷❕Normal❕Change audio/videos related settings❗Enable or disable audio effects❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableEffects❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableEffects❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableEffects❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Audio Effects ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableEffects❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableEffects❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Audio Effects ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Audio / Video❕🪛Audio enhancements❗◁Array1.S▷❕Normal❕Change audio/videos related settings❗Enable or disable audio enhancements❕
+❕Group❕🪟Audio / Video❕🪛Audio enhancements❗◁Array1.V▷❕Normal❕Change audio/videos related settings❗Enable or disable audio enhancements❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableAllEnhancements❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Multimedia\Audio❗DisableAllEnhancements❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Multimedia\Audio❗DisableAllEnhancements❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Audio Enhancements ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Multimedia\Audio❗DisableAllEnhancements❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Multimedia\Audio❗DisableAllEnhancements❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Audio Enhancements ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Audio / Video❕🪛Content adaptive brightness❗◁Array1.S▷❕Normal❕Change audio/videos related settings❗Enable or disable content adaptive brightness❕
+❕Group❕🪟Audio / Video❕🪛Content adaptive brightness❗◁Array1.V▷❕Normal❕Change audio/videos related settings❗Enable or disable content adaptive brightness❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\GraphicsDrivers❗CABCOption❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\GraphicsDrivers❗CABCOption❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\GraphicsDrivers❗CABCOption❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Content Adaptive Brightness ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\GraphicsDrivers❗CABCOption❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\GraphicsDrivers❗CABCOption❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Content Adaptive Brightness ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Audio / Video❕🪛Spatial audio❗◁Array1.S▷❕Normal❕Change audio/videos related settings❗Enable or disable spacial audio❕
+❕Group❕🪟Audio / Video❕🪛Spatial audio❗◁Array1.V▷❕Normal❕Change audio/videos related settings❗Enable or disable spacial audio❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableSpatialAudio❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableSpatialAudio❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableSpatialAudio❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Spatial Audio ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableSpatialAudio❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Audio❗DisableSpatialAudio❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Spatial Audio ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🔏Consent Store❕🪛activity❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛activity❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store activity ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store activity ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛accessoryManager❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛accessoryManager❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\accessoryManager❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\accessoryManager❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store accessoryManager ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\accessoryManager❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store accessoryManager ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛appDiagnostics❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛appDiagnostics❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store appDiagnostics ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store appDiagnostics ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛appointments❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛appointments❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store appointments ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store appointments ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛backgroundSpatialPerception❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛backgroundSpatialPerception❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\backgroundSpatialPerception❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\backgroundSpatialPerception❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store backgroundSpatialPerception ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\backgroundSpatialPerception❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store backgroundSpatialPerception ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛bluetooth❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛bluetooth❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetooth❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetooth❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store bluetooth ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetooth❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store bluetooth ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛bluetoothSync❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛bluetoothSync❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store bluetoothSync ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store bluetoothSync ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛broadFileSystemAccess❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛broadFileSystemAccess❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store broadFileSystemAccess ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store broadFileSystemAccess ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛cellularData❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛cellularData❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store cellularData ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store cellularData ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛chat❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛chat❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store chat ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store chat ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛contacts❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛contacts❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store contacts ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store contacts ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛documentsLibrary❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛documentsLibrary❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store documentsLibrary ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store documentsLibrary ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛email❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛email❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store email ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store email ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛internetClient❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛internetClient❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\internetClient❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\internetClient❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store internetClient ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\internetClient❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store internetClient ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛location❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛location❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store location ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store location ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛locationHistory❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛locationHistory❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\locationHistory❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\locationHistory❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store locationHistory ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\locationHistory❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store locationHistory ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛microphone❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛microphone❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store microphone ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store microphone ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛phoneCall❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛phoneCall❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store phoneCall ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store phoneCall ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛phoneCallHistory❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛phoneCallHistory❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store phoneCallHistory ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store phoneCallHistory ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛picturesLibrary❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛picturesLibrary❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store picturesLibrary ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store picturesLibrary ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛proximity❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛proximity❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\proximity❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\proximity❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store proximity ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\proximity❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store proximity ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛radios❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛radios❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store radios ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store radios ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛sms❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛sms❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\sms❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\sms❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store sms ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\sms❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store sms ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛userAccountInformation❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛userAccountInformation❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store userAccountInformation ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store userAccountInformation ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛userDataTasks❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛userDataTasks❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store userDataTasks ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store userDataTasks ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛userNotificationListener❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛userNotificationListener❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store userNotificationListener ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store userNotificationListener ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛videosLibrary❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛videosLibrary❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store videosLibrary ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store videosLibrary ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔏Consent Store❕🪛webcam❗◁Array1.S▷❕Normal❕Change consent store permissions❗Enable or Disable❕
+❕Group❕🔏Consent Store❕🪛webcam❗◁Array1.V▷❕Normal❕Change consent store permissions❗Enable or Disable❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam❗Value❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕
+❕📜Array❕◁Null▷❗Allow❗Deny❗◁Else▷❕❔Unconfigured❗✅Allow❗❎Deny❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Allow❗❎Deny❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕Allow❗Deny❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam❗Value❗◁Array1.S▷❗String❕Create❕DX❕
-❕TextHost❕🔏Consent Store webcam ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕Allow❗Deny❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam❗Value❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕🔏Consent Store webcam ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🖯️Context Menu❕🪛Copy as path❗◁Array1.S▷❕Normal❕Right-click context menu settings❕Copy as path context menu❕
+❕Group❕🖯️Context Menu❕🪛Copy as path❗◁Array1.V▷❕Normal❕Right-click context menu settings❕Copy as path context menu❕
 ❕📜Routine❕◁HiveSoftware▷\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\CopyAsPathMenu❗◁Null▷❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}❗◁Null▷❕✅Enabled❗❎Disabled❕
+❕📜Array❕{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}❗◁Null▷❕✅Enabled❗❎Disabled❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\CopyAsPathMenu❗◁Null▷❗{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}❗String❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\CopyAsPathMenu❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Copy As Path Context Menu ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\CopyAsPathMenu❗◁Null▷❗{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}❗String❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\CopyAsPathMenu❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Copy As Path Context Menu ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🖯️Context Menu❕🪛Take ownership❗◁Array1.S▷❕Normal❕Right-click context menu settings❕Take ownership context menu❕
+❕Group❕🖯️Context Menu❕🪛Take ownership❗◁Array1.V▷❕Normal❕Right-click context menu settings❕Take ownership context menu❕
 ❕Created by: Shawn Brink; Created on: September 6, 2021; Updated on: January 7, 2024; Tutorial: https://www.elevenforum.com/t/add-take-ownership-to-context-menu-in-windows-11.1230/❕
 ❕📜Routine❕◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership❗◁Null▷❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗Take Ownership❕❎Disabled❗✅Enabled❕
+❕📜Array❕◁Null▷❗Take Ownership❕❎Disabled❗✅Enabled❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕String1❕◁CacheFolder▷\TakeOwnershipContextMenu.reg❕String❕1❕
-❕TextHost❕Windows Registry Editor Version 5.00❕File❗◁String1.S▷❕DX❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\runas]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="Take Ownership"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"Extended"=-❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"HasLUAShield"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"NeverDefault"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\*\shell\TakeOwnership\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="powershell -windowstyle hidden -command \"Start-Process cmd -ArgumentList '/c takeown /f \\\"%1\\\" && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l' -Verb runAs\""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"IsolatedCommand"= "powershell -windowstyle hidden -command \"Start-Process cmd -ArgumentList '/c takeown /f \\\"%1\\\" && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l' -Verb runAs\""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="Take Ownership"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"AppliesTo"="NOT (System.ItemPathDisplay:=\"C:\\Users\" OR System.ItemPathDisplay:=\"C:\\ProgramData\" OR System.ItemPathDisplay:=\"C:\\Windows\" OR System.ItemPathDisplay:=\"C:\\Windows\\System32\" OR System.ItemPathDisplay:=\"C:\\Program Files\" OR System.ItemPathDisplay:=\"C:\\Program Files (x86)\")"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"Extended"=-❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"HasLUAShield"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"Position"="middle"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="powershell -windowstyle hidden -command \"$Y = ($null | choice).Substring(1,1); Start-Process cmd -ArgumentList ('/c takeown /f \\\"%1\\\" /r /d ' + $Y + ' && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l /q') -Verb runAs\""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"IsolatedCommand"="powershell -windowstyle hidden -command \"$Y = ($null | choice).Substring(1,1); Start-Process cmd -ArgumentList ('/c takeown /f \\\"%1\\\" /r /d ' + $Y + ' && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l /q') -Verb runAs\""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\runas]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="Take Ownership"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"Extended"=-❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"HasLUAShield"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"Position"="middle"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"AppliesTo"="NOT (System.ItemPathDisplay:=\"C:\\\")"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\runas\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕@="cmd.exe /c takeown /f \"%1\\\" /r /d y && icacls \"%1\\\" /grant *S-1-3-4:F /t /c"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕"IsolatedCommand"="cmd.exe /c takeown /f \"%1\\\" /r /d y && icacls \"%1\\\" /grant *S-1-3-4:F /t /c"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\runas]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕TextHost❕[-◁HiveSoftware▷\Classes\Drive\shell\runas]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕Condit❕◁String1.S▷❗Exist❕DX❕◁Null▷❕
-❕Registry❕◁String1.S▷❕Import❗RATI❕◁Condit1.1▷❕
-❕FileOper❕◁String1.S▷❕Delete❕◁Condit1.1▷❕
-❕TextHost❕🪛Add Take Ownership Context Menu ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
-
-❕X❕Group❕🖯️Context Menu❕🪛Open PowerShell here❗◁Array1.S▷❕Normal❕Right-click context menu settings❕Open powershell here context menu❕
-❕X❕Created by: Shawn Brink; Created on: December 19, 2023; Tutorial: https://www.elevenforum.com/t/add-or-remove-open-powershell-window-here-context-menu-in-windows-11.20899/❕
-❕X❕📜Routine❕◁HiveSoftware▷\Classes\Directory\Background\shell\Powershell❗◁Null▷❕Registry❕Auto❕
-❕X❕📜Array❕◁Routine1.S▷❕◁Null▷❗@shell32.dll,-8508❕❎Disabled❗✅Enabled❕
-❕X❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕X❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕X❕String1❕◁CacheFolder▷\OpenPowershellContextMenu.reg❕String❕1❕
-❕X❕TextHost❕Windows Registry Editor Version 5.00❕File❗◁String1.S▷❕DX❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Directory\Background\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="@shell32.dll,-8508"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"Extended"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"ShowBasedOnVelocityId"=dword:00639bc8❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Directory\Background\shell\Powershell\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="powershell.exe -noexit -command Set-Location -literalPath "%V"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="@shell32.dll,-8508"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"Extended"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"ShowBasedOnVelocityId"=dword:00639bc8❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\Powershell\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="powershell.exe -noexit -command Set-Location -literalPath '%V'"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="@shell32.dll,-8508"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"Extended"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"NoWorkingDirectory"=""❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕"ShowBasedOnVelocityId"=dword:00639bc8❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\Powershell\command]❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕@="powershell.exe -noexit -command Set-Location -literalPath '%V'"❕File❗◁String1.S▷❕◁Array1.1▷❕
-❕X❕TextHost❕[-◁HiveSoftware▷\Classes\Directory\Background\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕X❕TextHost❕[-◁HiveSoftware▷\Classes\Directory\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕X❕TextHost❕[-◁HiveSoftware▷\Classes\Drive\shell\Powershell]❕File❗◁String1.S▷❕◁Array1.2▷❕
-❕X❕Condit❕◁String1.S▷❗Exist❕DX❕◁Null▷❕
-❕X❕Registry❕◁String1.S▷❕Import❗RATI❕◁Condit1.1▷❕
-❕X❕FileOper❕◁String1.S▷❕Delete❕◁Condit1.1▷❕
-❕X❕TextHost❕🪛Add Open PowerShell Here Context Menu ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch1❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Branch2❕◁CacheFolder▷\TakeOwnershipContextMenu.reg❕String❕1❕
+❕TextHost❕Windows Registry Editor Version 5.00❕File❗◁Branch2.V▷❕DX❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\runas]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="Take Ownership"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"Extended"=-❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"HasLUAShield"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"NoWorkingDirectory"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"NeverDefault"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\*\shell\TakeOwnership\command]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="powershell -windowstyle hidden -command \"Start-Process cmd -ArgumentList '/c takeown /f \\\"%1\\\" && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l' -Verb runAs\""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"IsolatedCommand"= "powershell -windowstyle hidden -command \"Start-Process cmd -ArgumentList '/c takeown /f \\\"%1\\\" && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l' -Verb runAs\""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="Take Ownership"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"AppliesTo"="NOT (System.ItemPathDisplay:=\"C:\\Users\" OR System.ItemPathDisplay:=\"C:\\ProgramData\" OR System.ItemPathDisplay:=\"C:\\Windows\" OR System.ItemPathDisplay:=\"C:\\Windows\\System32\" OR System.ItemPathDisplay:=\"C:\\Program Files\" OR System.ItemPathDisplay:=\"C:\\Program Files (x86)\")"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"Extended"=-❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"HasLUAShield"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"NoWorkingDirectory"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"Position"="middle"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership\command]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="powershell -windowstyle hidden -command \"$Y = ($null | choice).Substring(1,1); Start-Process cmd -ArgumentList ('/c takeown /f \\\"%1\\\" /r /d ' + $Y + ' && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l /q') -Verb runAs\""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"IsolatedCommand"="powershell -windowstyle hidden -command \"$Y = ($null | choice).Substring(1,1); Start-Process cmd -ArgumentList ('/c takeown /f \\\"%1\\\" /r /d ' + $Y + ' && icacls \\\"%1\\\" /grant *S-1-3-4:F /t /c /l /q') -Verb runAs\""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\runas]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="Take Ownership"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"Extended"=-❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"HasLUAShield"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"NoWorkingDirectory"=""❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"Position"="middle"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"AppliesTo"="NOT (System.ItemPathDisplay:=\"C:\\\")"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[◁HiveSoftware▷\Classes\Drive\shell\runas\command]❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕@="cmd.exe /c takeown /f \"%1\\\" /r /d y && icacls \"%1\\\" /grant *S-1-3-4:F /t /c"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕"IsolatedCommand"="cmd.exe /c takeown /f \"%1\\\" /r /d y && icacls \"%1\\\" /grant *S-1-3-4:F /t /c"❕File❗◁Branch2.V▷❕◁Branch1.1▷❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\TakeOwnership]❕File❗◁Branch2.V▷❕◁Branch1.2▷❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\*\shell\runas]❕File❗◁Branch2.V▷❕◁Branch1.2▷❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\Directory\shell\TakeOwnership]❕File❗◁Branch2.V▷❕◁Branch1.2▷❕
+❕TextHost❕[-◁HiveSoftware▷\Classes\Drive\shell\runas]❕File❗◁Branch2.V▷❕◁Branch1.2▷❕
+❕Condit❕◁Branch2.V▷❗Exist❕DX❕◁Null▷❕
+❕Registry❕◁Branch2.V▷❕Import❗RATI❕◁Condit1.1▷❕
+❕FileOper❕◁Branch2.V▷❕Delete❕◁Condit1.1▷❕
+❕TextHost❕🪛Add Take Ownership Context Menu ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🪛Miscellaneous❕🪛Apps for websites❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Apps for websites❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\System❗EnableAppUriHandlers❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\System❗EnableAppUriHandlers❗1❗Dword❕Create❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\System❗EnableAppUriHandlers❕Delete❕◁Array1.2▷❕
-❕TextHost❕🪛Apps for Websites ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\System❗EnableAppUriHandlers❗1❗Dword❕Create❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\System❗EnableAppUriHandlers❕Delete❕◁Branch1.2▷❕
+❕TextHost❕🪛Apps for Websites ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪛Miscellaneous❕🪛Auto rotation❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Auto rotation❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\AutoRotation❗Enable❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\AutoRotation❗Enable❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Auto Rotation ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\AutoRotation❗Enable❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Auto Rotation ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪛Miscellaneous❕🪛Background applications❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Background applications❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications❗GlobalUserDisabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications❗GlobalUserDisabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications❗GlobalUserDisabled❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Background applications ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications❗GlobalUserDisabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications❗GlobalUserDisabled❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Background applications ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕X❕Group❕🪛Miscellaneous❕🪛DCOM❗◁Array1.S▷❕Normal❕
+❕X❕Group❕🪛Miscellaneous❕🪛DCOM❗◁Array1.V▷❕Normal❕
 ❕X❕📜Routine❕◁HiveSoftware▷\Microsoft\Ole❗EnableDCOM❕Registry❕Auto❕
-❕X❕📜Array❕◁Routine1.S▷❕◁Null▷❗Y❗N❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕X❕📜Array❕◁Null▷❗Y❗N❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕X❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕X❕Array❕◁Choice1.I▷❕1❗2❕Y❗N❕
-❕X❕Registry❕◁HiveSoftware▷\Microsoft\Ole❗EnableDCOM❗◁Array1.S▷❗String❕Create❕DX❕
-❕X❕TextHost❕🪛DCOM ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕X❕Branch❕Y❗N❕String❕◁Choice1.I▷❕
+❕X❕Registry❕◁HiveSoftware▷\Microsoft\Ole❗EnableDCOM❗◁Branch1.V▷❗String❕Create❕DX❕
+❕X❕TextHost❕🪛DCOM ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕🪛Miscellaneous❕🪛Driver updates❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Driver updates❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\WindowsUpdate❗ExcludeWUDriversInQualityUpdate❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\WindowsUpdate❗ExcludeWUDriversInQualityUpdate❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\WindowsUpdate❗ExcludeWUDriversInQualityUpdate❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Driver updates ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\WindowsUpdate❗ExcludeWUDriversInQualityUpdate❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\WindowsUpdate❗ExcludeWUDriversInQualityUpdate❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Driver updates ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪛Miscellaneous❕🪛Driver updates search❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Driver updates search❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\DriverSearching❗DriverUpdateWizardWuSearchEnabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DriverSearching❗DriverUpdateWizardWuSearchEnabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DriverSearching❗DriverUpdateWizardWuSearchEnabled❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Driver updates search ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DriverSearching❗DriverUpdateWizardWuSearchEnabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DriverSearching❗DriverUpdateWizardWuSearchEnabled❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Driver updates search ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪛Miscellaneous❕🪛Notification center❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Notification center❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableNotificationCenter❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableNotificationCenter❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableNotificationCenter❗1 ❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Notification center ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableNotificationCenter❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableNotificationCenter❗1 ❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Notification center ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕🪛Miscellaneous❕🪛Reset widgets❕Normal❕Miscellaneous related settings❗Resets widgets. Still remains useful for offline images (VHDX)❕
 ❕PowerShell❕Get-AppxPackage Microsoft.WidgetsPlatformRuntime -AllUsers | Reset-AppxPackage❕NoMount❕RO❕
 ❕TextHost❕🪛Reset Widgets ☆ scheduled for RunOnce (next boot).❕Screen❕DX❕
 ❕TextHost❕🪛Reset Widgets ☆ applied.❕Screen❕RO❕
 
-❕Group❕🪛Miscellaneous❕🪛Windows backup❗◁Array1.S▷❕Normal❕
+❕Group❕🪛Miscellaneous❕🪛Windows backup❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup❗DisableBackupUI❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup❗DisableBackupUI❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup❗DisableBackupUI❗1 ❗Dword❕Create❕◁Array1.2▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup\Client❗NoBackupBalloonNotifications❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup\Client❗NoBackupBalloonNotifications❗1 ❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Windows Backup ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup❗DisableBackupUI❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup❗DisableBackupUI❗1 ❗Dword❕Create❕◁Branch1.2▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup\Client❗NoBackupBalloonNotifications❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Backup\Client❗NoBackupBalloonNotifications❗1 ❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Windows Backup ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕🪛Miscellaneous❕🛠️DISM operations❕Normal❕
 ❕Choice❕Generally it's best to leave these for last when finalizing an image. Select an option❕🪛AnalyzeComponentStore❗🪛CheckHealth❗🪛ResetBase❗🪛RestoreHealth❗🪛SPSuperseded❗🪛StartComponentCleanup❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❗3❗4❗5❗6❗7❗8❗9❕DX❗DX❗DX❗DX❗DX❗DX❗DX❗DX❗DX❕
+❕Branch❕DX❗DX❗DX❗DX❗DX❗DX❗DX❗DX❗DX❕String❕◁Choice1.I▷❕
 ❕NOTE❕DISM needs access to the registry hive files for external operations (eg. offline vhdx). Use the NOMOUNT option for DISM.❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /AnalyzeComponentStore❕NoMount❕◁Array1.1▷❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /CheckHealth❕NoMount❕◁Array1.2▷❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /StartComponentCleanup /ResetBase❕NoMount❕◁Array1.3▷❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /RestoreHealth❕NoMount❕◁Array1.4▷❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /SPSuperseded❕NoMount❕◁Array1.5▷❕
-❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /StartComponentCleanup❕NoMount❕◁Array1.6▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /AnalyzeComponentStore❕NoMount❕◁Branch1.1▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /CheckHealth❕NoMount❕◁Branch1.2▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /StartComponentCleanup /ResetBase❕NoMount❕◁Branch1.3▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /RestoreHealth❕NoMount❕◁Branch1.4▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /SPSuperseded❕NoMount❕◁Branch1.5▷❕
+❕📢Command❕DISM /ENGLISH /◁ApplyTarget▷ /NORESTART /CLEANUP-IMAGE /StartComponentCleanup❕NoMount❕◁Branch1.6▷❕
 
 ❕X❕Group❕🛠️DISM operations❕Delete WinRE❕Normal❕
 ❕X❕Condit❕◁WinTar▷\SYSTEM32\Recovery❗Exist❕DX❕DX❕
@@ -753,66 +716,66 @@
 
 
 
-❕Group❕🛜Network❕📵Airplane mode❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable airplane mode❕
+❕Group❕🛜Network❕📵Airplane mode❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable airplane mode❕
 ❕📜Routine❕◁HiveSystem▷\CurrentControlSet\Control\RadioManagement\SystemRadioState❗◁Null▷❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\CurrentControlSet\Control\RadioManagement\SystemRadioState❗◁Null▷❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📵Airplane Mode  ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\CurrentControlSet\Control\RadioManagement\SystemRadioState❗◁Null▷❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📵Airplane Mode  ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🛜Network❕🛜Bluetooth discovery❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable bluetooth discovery❕
+❕Group❕🛜Network❕🛜Bluetooth discovery❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable bluetooth discovery❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\Bluetooth❗AllowAdvertising❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\Bluetooth❗AllowAdvertising❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\Browser❗AllowAddressBarDropdown❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\SYSTEM❗AllowExperimentation❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\SmartGlass❗BluetoothPolicy❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🛜Bluetooth discovery ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\Bluetooth❗AllowAdvertising❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\Browser❗AllowAddressBarDropdown❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\SYSTEM❗AllowExperimentation❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕X❕Registry❕◁HiveSoftware▷\Microsoft\PolicyManager\current\device\SmartGlass❗BluetoothPolicy❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🛜Bluetooth discovery ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🛜Network❕🪛Link layer topology discovery❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable link layer topology discovery❕
+❕Group❕🛜Network❕🪛Link layer topology discovery❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable link layer topology discovery❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\LLTD❗EnableRspndr❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\LLTD❗EnableRspndr❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Link layer topology discovery ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\LLTD❗EnableRspndr❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Link layer topology discovery ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🛜Network❕🪛Network access for explorer.exe❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable network access for explorer.exe❕
+❕Group❕🛜Network❕🪛Network access for explorer.exe❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable network access for explorer.exe❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer❗NoInternetOpenWith❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer❗NoInternetOpenWith❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Assistance\Client\1.0❗NoOnlineAssist❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Network access for explorer.exe ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer❗NoInternetOpenWith❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Assistance\Client\1.0❗NoOnlineAssist❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Network access for explorer.exe ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🛜Network❕🪛Network access for driver search❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable network access for driver search❕
+❕Group❕🛜Network❕🪛Network access for driver search❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable network access for driver search❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\DriverSearching❗SearchOrderConfig❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\DriverSearching❗SearchOrderConfig❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Network access for driver search ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\DriverSearching❗SearchOrderConfig❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Network access for driver search ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🛜Network❕🪛Network access for Windows store❗◁Array1.S▷❕Normal❕Network related settings❗Enable or disable network access for Windows store❕
+❕Group❕🛜Network❕🪛Network access for Windows store❗◁Array1.V▷❕Normal❕Network related settings❗Enable or disable network access for Windows store❕
 ❕📜Routine❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗NoUseStoreOpenWith❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\WindowsStore❗RemoveWindowsStore❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗NoUseStoreOpenWith❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Network access for Windows store ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\WindowsStore❗RemoveWindowsStore❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗NoUseStoreOpenWith❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Network access for Windows store ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕🛜Network❕🪛Prioritize traffic❕Normal❕Network related settings❗Prioritize Traffic❕
 ❕Choice❕Select an option❕🪛Ethernet❗🪛WiFi❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕5❗10❕
-❕Array2❕◁Choice1.I▷❕1❗2❕10❗5❕
-❕Command❕NETSH interface ipv4 SET interface "Ethernet" metric=◁Array1.S▷ >NUL❕Normal❕RO❕
-❕Command❕NETSH interface ipv4 SET interface "Wi-Fi" metric=◁Array2.S▷ >NUL❕Normal❕RO❕
-❕TextHost❕🪛Prioritize Traffic ☆ ◁Choice1.S▷ Traffic applied.❕Screen❕RO❕
+❕Branch1❕5❗10❕String❕◁Choice1.I▷❕
+❕Branch2❕10❗5❕String❕◁Choice1.I▷❕
+❕Command❕NETSH interface ipv4 SET interface "Ethernet" metric=◁Branch1.V▷ >NUL❕Normal❕RO❕
+❕Command❕NETSH interface ipv4 SET interface "Wi-Fi" metric=◁String2.V▷ >NUL❕Normal❕RO❕
+❕TextHost❕🪛Prioritize Traffic ☆ ◁Choice1.V▷ Traffic applied.❕Screen❕RO❕
 
 ❕Group❕🛜Network❕🔄Export firewallrules.xml❕Normal❕Network related settings❗Export firewallrules.xml from the live system❕
 ❕Condit❕◁CacheFolder▷\firewallrules.xml❗Exist❕DX❕◁Null▷❕
@@ -834,51 +797,51 @@
 
 
 
-❕Group❕⚡Power❕🪛Active power scheme❗◁String1.S▷❕Normal❕Power related settings❗Choose the active power scheme❕🔋🔌
+❕Group❕⚡Power❕🪛Active power scheme❗◁Branch1.V▷❕Normal❕Power related settings❗Choose the active power scheme❕🔋🔌
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗◁Else▷❕381b4222-f694-41f0-9685-ff5bb260df2e❗◁Routine1.S▷❕
-❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes\◁Array1.S▷❗FriendlyName❕Registry❕Auto❕
-❕📜String❕@,❗◁Routine1.S▷❕Split❕3❕
+❕📜Array❕◁Null▷❗◁Else▷❕381b4222-f694-41f0-9685-ff5bb260df2e❗◁Routine1.V▷❕◁Routine1.V▷❕
+❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes\◁Array1.V▷❗FriendlyName❕Registry❕Auto❕
+❕📜Branch❕@,❗◁Routine1.V▷❕Split❕3❕
 ❕Choice❕Select an option❕🔋Balanced❗🍃️Power Saver❗🏍️High Performance❗🚀Ultimate Performance❕VolaTILE❕
-❕String❕381b4222-f694-41f0-9685-ff5bb260df2e❗a1841308-3541-4fab-bc81-f71556f20b4a❗8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c❗e9a42b02-d5df-448d-aa00-03f14749eb61❕String❕◁Choice1.I▷❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❗◁String1.S▷❗String❕Create❗RAS❕DX❕
-❕TextHost❕🪛Active power scheme ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕381b4222-f694-41f0-9685-ff5bb260df2e❗a1841308-3541-4fab-bc81-f71556f20b4a❗8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c❗e9a42b02-d5df-448d-aa00-03f14749eb61❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\User\PowerSchemes❗ActivePowerScheme❗◁Branch1.V▷❗String❕Create❗RAS❕DX❕
+❕TextHost❕🪛Active power scheme ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕⚡Power❕🪛Connected standby❗◁Array1.S▷❕Normal❕Power related settings❗Enable or disable connected standby❕
+❕Group❕⚡Power❕🪛Connected standby❗◁Array1.V▷❕Normal❕Power related settings❗Enable or disable connected standby❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power❗CsEnabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗CsEnabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Connected Standby ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗CsEnabled❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Connected Standby ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕⚡Power❕🪛Hibernation❗◁Array1.S▷❕Normal❕Power related settings❗Enable or disable hibernation❕
+❕Group❕⚡Power❕🪛Hibernation❗◁Array1.V▷❕Normal❕Power related settings❗Enable or disable hibernation❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power❗HibernateEnabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Array2❕◁Choice1.I▷❕1❗2❕50❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗HibernateEnabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗HiberFileSizePercent❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Hibernation ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch1❕1❗0❕String❕◁Choice1.I▷❕
+❕Branch2❕50❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗HibernateEnabled❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power❗HiberFileSizePercent❗◁String2.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Hibernation ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕⚡Power❕🪛Wakelocks network❗◁Array1.S▷❕Normal❕
+❕Group❕⚡Power❕🪛Wakelocks network❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\F15576E8-98B7-4186-B944-EAFA664402D9\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\F15576E8-98B7-4186-B944-EAFA664402D9\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\F15576E8-98B7-4186-B944-EAFA664402D9\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗DcSettingIndex❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Wakelocks network ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\F15576E8-98B7-4186-B944-EAFA664402D9\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\F15576E8-98B7-4186-B944-EAFA664402D9\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗DcSettingIndex❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Wakelocks network ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕⚡Power❕🪛Wakelocks other❗◁Array1.S▷❕Normal❕
+❕Group❕⚡Power❕🪛Wakelocks other❗◁Array1.V▷❕Normal❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗DcSettingIndex❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Wakelocks other ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗AcSettingIndex❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Power\PowerSettings\238C9FA8-0AAD-41ED-83F4-97BE242C8F20\bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e❗DcSettingIndex❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Wakelocks other ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕⚡Power❕🔄Export power schemes to xml❕Normal❕Power related settings ❗Exports power settings to power-plan files from the live system❕
 ❕TextHost❕Exporting min, max, and balanced power schemes to xml...❕Screen❕DX❕
@@ -921,407 +884,377 @@
 
 
 
-❕Group❕🔰Privacy❕🪛Advertising ID❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable advertising ID❕
+❕Group❕🔰Privacy❕🪛Advertising ID❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable advertising ID❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo❗Enabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo❗Enabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo❗Enabled❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Advertising ID ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo❗Enabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo❗Enabled❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Advertising ID ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Bing searchbox❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable the Bing searchbox❕
+❕Group❕🔰Privacy❕🪛Bing searchbox❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable the Bing searchbox❕
 ❕📜Routine❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableSearchSuggestions❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableSearchSuggestions❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableSearchSuggestions❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Bing Searchbox ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableSearchSuggestions❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\Explorer❗DisableSearchSuggestions❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Bing Searchbox ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Cloud content❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable cloud content❕
+❕Group❕🔰Privacy❕🪛Cloud content❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable cloud content❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗SearchSuggestions❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Array2❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗SearchSuggestions❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableWindowsConsumerFeatures❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableSoftLanding❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableWindowsSpotlightFeatures❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Cloud content ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch1❕1❗0❕String❕◁Choice1.I▷❕
+❕Branch2❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗SearchSuggestions❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableWindowsConsumerFeatures❗◁String2.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableSoftLanding❗◁String2.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\CloudContent❗DisableWindowsSpotlightFeatures❗◁String2.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Cloud content ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Copilot❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable Copilot❕
+❕Group❕🔰Privacy❕🪛Copilot❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable Copilot❕
 ❕📜Routine❕◁HiveUser▷\Software\Policies\Microsoft\Windows\WindowsCopilot❗TurnOffWindowsCopilot❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\WindowsCopilot❗TurnOffWindowsCopilot❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowCopilotButton❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\WindowsCopilot❗TurnOffWindowsCopilot❗1❗Dword❕Create❕◁Array1.2▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowCopilotButton❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Copilot ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\WindowsCopilot❗TurnOffWindowsCopilot❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowCopilotButton❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Policies\Microsoft\Windows\WindowsCopilot❗TurnOffWindowsCopilot❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗ShowCopilotButton❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Copilot ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Data collection❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable data collection❕
+❕Group❕🔰Privacy❕🪛Data collection❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable data collection❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowTelemetry❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowTelemetry❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowDesktopAnalyticsProcessing❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowDeviceNameInTelemetry❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowWUfBCloudProcessing❗◁Array1.S▷❗Dword❕Create❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowTelemetry❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowDesktopAnalyticsProcessing❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowDeviceNameInTelemetry❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowWUfBCloudProcessing❗◁Branch1.V▷❗Dword❕Create❕DX❕
 ❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowUpdateComplianceProcessing❗0❗Dword❕Create❕DX❕
 ❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗AllowCommercialDataPipeline❗0❗Dword❕Create❕DX❕
 ❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗DisableEnterpriseAuthProxy❗1❗Dword❕Create❕DX❕
 ❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗DisableOneSettingsDownloads❗1❗Dword❕Create❕DX❕
 ❕X❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\DataCollection❗DoNotShowFeedbackNotifications❗1❗Dword❕Create❕DX❕
-❕TextHost❕🪛Data Collection ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕TextHost❕🪛Data Collection ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Error reporting❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable error reporting❕
+❕Group❕🔰Privacy❕🪛Error reporting❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable error reporting❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗Disabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗Disabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗DontSendAdditionalData❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗LoggingDisabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Error Reporting ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗Disabled❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗DontSendAdditionalData❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Windows Error Reporting❗LoggingDisabled❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Error Reporting ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛File history❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable file history❕
+❕Group❕🔰Privacy❕🪛File history❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable file history❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\FileHistory❗Disabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\FileHistory❗Disabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\FileHistory❗Disabled❗1❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛File History ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\FileHistory❗Disabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\FileHistory❗Disabled❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛File History ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Setting sync❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable settings sync❕
+❕Group❕🔰Privacy❕🪛Setting sync❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable settings sync❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\SettingSync❗DisableSettingSync❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗2❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗2❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\SettingSync❗DisableSettingSync❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\SettingSync❗DisableSettingSync❗2❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Setting Sync ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\SettingSync❗DisableSettingSync❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\SettingSync❗DisableSettingSync❗2❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Setting Sync ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Spotlight ads❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable advertisements on the lockscreen❕
+❕Group❕🔰Privacy❕🪛Spotlight ads❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable advertisements on the lockscreen❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗RotatingLockScreenOverlayEnabled❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗RotatingLockScreenOverlayEnabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗SubscribedContent-338387Enabled❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗RotatingLockScreenOverlayEnabled❗0❗Dword❕Create❕◁Array1.2▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗SubscribedContent-338387Enabled❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Spotlight Ads ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗RotatingLockScreenOverlayEnabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗SubscribedContent-338387Enabled❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗RotatingLockScreenOverlayEnabled❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager❗SubscribedContent-338387Enabled❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Spotlight Ads ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🔰Privacy❕🪛Start menu ads❗◁Array1.S▷❕Normal❕Privacy related settings❗Enable or disable advertisements on the start menu❕
+❕Group❕🔰Privacy❕🪛Start menu ads❗◁Array1.V▷❕Normal❕Privacy related settings❗Enable or disable advertisements on the start menu❕
 ❕📜Routine❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Start_IrisRecommendations❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Start_IrisRecommendations❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Start_IrisRecommendations❗0❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Start Menu Ads ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Start_IrisRecommendations❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced❗Start_IrisRecommendations❗0❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Start Menu Ads ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕🛡️Security❕🪛Administrator approval mode❗◁Array1.S▷❕Normal❕Security related settings❗Enable or disable administrator approval mode ❕
+❕Group❕🛡️Security❕🪛Administrator approval mode❗◁Array1.V▷❕Normal❕Security related settings❗Enable or disable administrator approval mode ❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗TypeOfAdminApprovalMode❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗2❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗2❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗2❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗TypeOfAdminApprovalMode❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Administrator Approval Mode ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗2❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗TypeOfAdminApprovalMode❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Administrator Approval Mode ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕🛡️Security❕🪛Built-in administrator❕Normal❕Security related settings❗Enable or disable the built-in administrator❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕RO❗RO❕
-❕Command❕net user Administrator /active:yes❕Normal❕◁Array1.1▷❕
-❕Command❕net user Administrator /active:no❕Normal❕◁Array1.2▷❕
-❕TextHost❕🪛Built-In Administrator ☆ ◁Choice1.S▷ scheduled for RunOnce (next boot)..❕Screen❕DX❕
-❕TextHost❕🪛Built-In Administrator ☆ ◁Choice1.S▷ applied.❕Screen❕RO❕
+❕Branch❕RO❗RO❕String❕◁Choice1.I▷❕
+❕Command❕net user Administrator /active:yes❕Normal❕◁Branch1.1▷❕
+❕Command❕net user Administrator /active:no❕Normal❕◁Branch1.2▷❕
+❕TextHost❕🪛Built-In Administrator ☆ ◁Choice1.V▷ scheduled for RunOnce (next boot)..❕Screen❕DX❕
+❕TextHost❕🪛Built-In Administrator ☆ ◁Choice1.V▷ applied.❕Screen❕RO❕
 
-❕Group❕🛡️Security❕🪛Inactivity lockout timeout❗◁Array1.S▷❕Normal❕Security related settings❗Set the inactivity lockout timeout in seconds❕
+❕Group❕🛡️Security❕🪛Inactivity lockout timeout❗◁Array1.V▷❕Normal❕Security related settings❗Set the inactivity lockout timeout in seconds❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗InactivityTimeoutSecs❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗◁Else▷❕❎Disabled❗❎Disabled❗◁Routine1.S▷ seconds❕
+❕📜Array❕◁Null▷❗0❗◁Else▷❕❎Disabled❗❎Disabled❗◁Routine1.V▷ seconds❕◁Routine1.V▷❕
 ❕Prompt❕Enter inactivity lockout timeout in seconds: 0-500000 (Disabled=0)❕Number❗0-500000❕VolaTILE❕
-❕Array❕◁Prompt1.S▷❕0❗◁Else▷❕DX❗DX❕
+❕Array❕0❗◁Else▷❕DX❗DX❕◁Prompt1.V▷❕
 ❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗InactivityTimeoutSecs❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗InactivityTimeoutSecs❗◁Prompt1.S▷❗Dword❕Create❕◁Array1.2▷❕
-❕TextHost❕🪛Inactivity Lockout Timeout ◁Prompt1.S▷ ☆ applied.❕Screen❕DX❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\System❗InactivityTimeoutSecs❗◁Prompt1.V▷❗Dword❕Create❕◁Array1.2▷❕
+❕TextHost❕🪛Inactivity Lockout Timeout ◁Prompt1.V▷ ☆ applied.❕Screen❕DX❕
 
-❕Group❕🛡️Security❕🪛Lockscreen❗◁Array1.S▷❕Normal❕Security related settings❗Enable or disable the lockscreen ❕
+❕Group❕🛡️Security❕🪛Lockscreen❗◁Array1.V▷❕Normal❕Security related settings❗Enable or disable the lockscreen ❕
 ❕📜Routine❕◁HiveSoftware▷\Policies\Microsoft\Windows\Personalization❗NoLockScreen❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕✅Enabled❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕DX❗DX❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Personalization❗NoLockScreen❕Delete❕◁Array1.1▷❕
-❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Personalization❗NoLockScreen❗1❗Dword❕Create❕◁Array2.1▷❕
-❕TextHost❕🪛Lockscreen ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕DX❗DX❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Personalization❗NoLockScreen❕Delete❕◁Branch1.1▷❕
+❕Registry❕◁HiveSoftware▷\Policies\Microsoft\Windows\Personalization❗NoLockScreen❗1❗Dword❕Create❕◁Branch1.2▷❕
+❕TextHost❕🪛Lockscreen ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 ❕Group❕🛡️Security❕🪛UAC prompt❕Normal❕Security related settings❗Enable or disable the UAC prompt❕
 ❕Choice❕Select an option❕🛡️UAC always prompt❗🛡️UAC never prompt❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗ConsentPromptBehaviorAdmin❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗ConsentPromptBehaviorUser❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗FilterAdministratorToken❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕◁Choice1.S▷ applied.❕Screen❕DX❕
-
-❕X❕Group❕🛡️Security❕🪛Strict rule set for LSA❕Normal❕Security related settings❗ ❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗LimitBlankPasswordUse❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗LsaCfgFlags❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗LsaPid❗632❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗ProductType❗125❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗RunAsPPL❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗SubmitControl❗0❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗disabledomaincreds❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗everyoneincludesanonymous❗0❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗forceguest❗0❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗NoLmHash❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗restrictanonymous❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗restrictanonymoussam❗1❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗RestrictRemoteSAM❗O:BAG:BAD:(A;;RC;;;BA)❗String❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\Lsa❗allownullsessionfallback❗0❗Dword❕Create❕DX❕
-❕X❕TextHost🪛Strict rule set for LSA ☆ applied.❕Screen❕DX❕
-❕X❕Group❕🛡️Security❕🪛Virtualization based security❕Normal❕
-❕X❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕X❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕X❕Array2❕◁Choice1.I▷❕1❗2❕1❗2❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard❗EnableVirtualizationBasedSecurity❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard❗RequirePlatformSecurityFeatures❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity❗Enabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\LSA❗LsaCfgFlags❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard❗Locked❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity❗Locked❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕Registry❕◁HiveSystem▷\ControlSet001\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity❗Enabled❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕X❕TextHost❕🪛Virtualization based security ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗ConsentPromptBehaviorAdmin❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗ConsentPromptBehaviorUser❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗FilterAdministratorToken❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
 ❕Group❕🪟Startup❕⏳Boot menu timeout❕Normal❕Boot related settings❗Choose the boot menu timeout❕
 ❕Choice❕Select an option❕5❗10❗20❗30❗45❗60❗90❗120❗180❕VolaTILE❕
-❕TextHost❕⏳Boot Menu Timeout ◁Choice1.S▷ scheduled for RunOnce.❕Screen❕DX❕
-❕Command❕bcdedit /timeout ◁Choice1.S▷ >NUL❕Normal❕RO❕
-❕TextHost❕⏳Boot Menu Timeout ☆ ◁Choice1.S▷s applied.❕Screen❕RO❕
+❕TextHost❕⏳Boot Menu Timeout ◁Choice1.V▷ scheduled for RunOnce.❕Screen❕DX❕
+❕Command❕bcdedit /timeout ◁Choice1.V▷ >NUL❕Normal❕RO❕
+❕TextHost❕⏳Boot Menu Timeout ☆ ◁Choice1.V▷s applied.❕Screen❕RO❕
 
-❕Group❕🪟Startup❕🪛RunOnce initialization❗◁Array1.S▷❕Normal❕Boot related settings❗Choose whether runonce or the desktop opens first ❕
+❕Group❕🪟Startup❕🪛RunOnce initialization❗◁Array1.V▷❕Normal❕Boot related settings❗Choose whether runonce or the desktop opens first ❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Explorer❗AsyncRunOnce❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗RunOnce first❗Desktop first❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗RunOnce first❗Desktop first❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕🪛RunOnce initializes first❗🪛Desktop initializes first❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Explorer❗AsyncRunOnce❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕◁Choice1.S▷ ☆ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Explorer❗AsyncRunOnce❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕◁Choice1.V▷ ☆ applied.❕Screen❕DX❕
 
-❕Group❕🪟Startup❕🪛Skip preparing desktop❗◁Array1.S▷❕Normal❕Boot related settings❗Enable or disable the preparing desktop screen❕
+❕Group❕🪟Startup❕🪛Skip preparing desktop❗◁Array1.V▷❕Normal❕Boot related settings❗Enable or disable the preparing desktop screen❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗DelayedDesktopSwitchTimeout❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗DelayedDesktopSwitchTimeout❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Skip preparing desktop ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗DelayedDesktopSwitchTimeout❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Skip preparing desktop ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Startup❕🪛Startup sound❗◁Array1.S▷❕Normal❕Boot related settings❗Enable or disable the startup sound❕
+❕Group❕🪟Startup❕🪛Startup sound❗◁Array1.V▷❕Normal❕Boot related settings❗Enable or disable the startup sound❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation❗DisableStartupSound❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗0❗1❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation❗DisableStartupSound❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛Startup Sound ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation❗DisableStartupSound❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛Startup Sound ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕🪟Startup❕🪛WinLogon verbose output❗◁Array1.S▷❕Normal❕Boot related settings❗Enable or disable the display of detailed winlogon messages during boot❕
+❕Group❕🪟Startup❕🪛WinLogon verbose output❗◁Array1.V▷❕Normal❕Boot related settings❗Enable or disable the display of detailed winlogon messages during boot❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗VerboseStatus❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗VerboseStatus❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕🪛WinLogon verbose output ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Policies\SYSTEM❗VerboseStatus❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕🪛WinLogon verbose output ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
 
 
-❕Group❕📋Trackers / Loggers❕🪛Boot diagnostics❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Boot diagnostics❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\BootCKCLSettings❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Array2❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\BootCKCLSettings❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\SecondaryLogonCKCLSettings❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Siuf\Rules❗PeriodInNanoSeconds❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveUser▷\Software\Microsoft\Siuf\Rules❗NumberOfSIUFInPeriod❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Boot  Diagnostics ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch1❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\BootCKCLSettings❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\SecondaryLogonCKCLSettings❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Siuf\Rules❗PeriodInNanoSeconds❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveUser▷\Software\Microsoft\Siuf\Rules❗NumberOfSIUFInPeriod❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Boot  Diagnostics ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Shutdown diagnostics❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Shutdown diagnostics❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\ShutdownCKCLSettings❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\ShutdownCKCLSettings"❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Shutdown Diagnostics ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance\ShutdownCKCLSettings"❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Shutdown Diagnostics ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Component based servicing❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Component based servicing❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Component Based Servicing❗EnableLog❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Component Based Servicing❗EnableLog❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Component Based Servicing ☆ ◁Choice1.S▷ applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\Windows\CurrentVersion\Component Based Servicing❗EnableLog❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Component Based Servicing ☆ ◁Choice1.V▷ applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Circular kernel context❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Circular kernel context❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Circular Kernel Context Logger❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Circular Kernel Context Logger❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Circular Kernel Context ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Circular Kernel Context Logger❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Circular Kernel Context ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛CloudExperienceHostOobe❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛CloudExperienceHostOobe❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\CloudExperienceHostOobe❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\CloudExperienceHostOobe❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋CloudExperienceHostOobe ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\CloudExperienceHostOobe❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋CloudExperienceHostOobe ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛DiagLog❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛DiagLog❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\DiagLog❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Array2❕◁Choice1.I▷❕1❗2❕0❗1❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\DiagLog❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance❗DisableDiagnosticTracing❗◁Array2.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋DiagLog ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch1❕1❗0❕String❕◁Choice1.I▷❕
+❕Branch2❕0❗1❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\DiagLog❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\Diagnostics\Performance❗DisableDiagnosticTracing❗◁Branch2.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋DiagLog ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Diagtrack listener❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Diagtrack listener❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Diagtrack Listener ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Diagtrack Listener ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛FaceTel❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛FaceTel❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\FaceTel❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\FaceTel❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋FaceTel ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\FaceTel❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋FaceTel ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Graphics rdpIdd trace❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Graphics rdpIdd trace❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Microsoft-Windows-Rdp-Graphics-RdpIdd-Trace❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Microsoft-Windows-Rdp-Graphics-RdpIdd-Trace❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Graphics RdpIdd Trace ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\Microsoft-Windows-Rdp-Graphics-RdpIdd-Trace❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Graphics RdpIdd Trace ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Holographic device❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Holographic device❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\HolographicDevice❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\HolographicDevice❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋HolographicDevice ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\HolographicDevice❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋HolographicDevice ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛LwtNetLog❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛LwtNetLog❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\LwtNetLog❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\LwtNetLog❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋LwtNetLog Disable ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\LwtNetLog❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋LwtNetLog Disable ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛NetCore❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛NetCore❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NetCore❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NetCore❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋NetCore ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NetCore❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋NetCore ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛NtfsLog❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛NtfsLog❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NtfsLog❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NtfsLog❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋NtfsLog ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\NtfsLog❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋NtfsLog ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛RadioMgr❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛RadioMgr❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\RadioMgr❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\RadioMgr❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋RadioMgr ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\RadioMgr❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋RadioMgr ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛ReadyBoot❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛ReadyBoot❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReadyBoot❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReadyBoot❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋ReadyBoot ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReadyBoot❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋ReadyBoot ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛ReFSLog❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛ReFSLog❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReFSLog❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReFSLog❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋ReFSLog ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\ReFSLog❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋ReFSLog ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛Spooler❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛Spooler❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SpoolerLogger❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SpoolerLogger❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋Spooler ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SpoolerLogger❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋Spooler ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛SQM❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛SQM❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SQMLogger❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SQMLogger❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋SQM ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\SQMLogger❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋SQM ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛UBPM❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛UBPM❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\UBPM❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\UBPM❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋UBPM ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\UBPM❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋UBPM ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛WdiContextLog❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛WdiContextLog❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WdiContextLog❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WdiContextLog❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WdiContextLog❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
 ❕TextHost❕📋WdiContextLog ☆ Disable applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛WiFiSession❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛WiFiSession❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WiFiSession❗Start❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WiFiSession❗Start❗◁Array1.S▷❗Dword❕Create❕DX❕
-❕TextHost❕📋WiFiSession ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSystem▷\ControlSet001\Control\WMI\Autologger\WiFiSession❗Start❗◁Branch1.V▷❗Dword❕Create❕DX❕
+❕TextHost❕📋WiFiSession ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
-❕Group❕📋Trackers / Loggers❕🪛WMI - WBEM❗◁Array1.S▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
+❕Group❕📋Trackers / Loggers❕🪛WMI - WBEM❗◁Array1.V▷❕Normal❕Trackers and loggers related settings❗For advanced users❕
 ❕📜Routine❕◁HiveSoftware▷\Microsoft\WBEM\CIMOM❗Logging❕Registry❕Auto❕
-❕📜Array❕◁Routine1.S▷❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕
+❕📜Array❕◁Null▷❗1❗0❗◁Else▷❕❔Unconfigured❗✅Enabled❗❎Disabled❗❔Unspecified❕◁Routine1.V▷❕
 ❕Choice❕Select an option❕✅Enable❗❎Disable❕VolaTILE❕
-❕Array❕◁Choice1.I▷❕1❗2❕1❗0❕
-❕Registry❕◁HiveSoftware▷\Microsoft\WBEM\CIMOM❗Logging❗0❗String❕Create❕DX❕
-❕TextHost❕📋WMI - WBEM ☆ ◁Choice1.S▷  applied.❕Screen❕DX❕
+❕Branch❕1❗0❕String❕◁Choice1.I▷❕
+❕Registry❕◁HiveSoftware▷\Microsoft\WBEM\CIMOM❗Logging❗◁Branch1.V▷❗String❕Create❕DX❕
+❕TextHost❕📋WMI - WBEM ☆ ◁Choice1.V▷  applied.❕Screen❕DX❕
 
 
 
